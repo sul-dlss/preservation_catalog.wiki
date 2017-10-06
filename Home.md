@@ -1,1 +1,10 @@
-Welcome to the preservation_core_catalog wiki!
+A list of docs (besides the ones in this wiki space)
+
+* MVP google doc (Lynn and Julian) https://docs.google.com/document/d/1jmmTQnHaaKnC1dubXrnvdSPpuFQs1KHGnWe9DSv_u_U
+  * Audit functionality (Julian) https://docs.google.com/document/d/1QdsQyR40l6_ykcibJ4OxxFCs1-KiGmdTzzpw0J2Telg
+  * TCR API (Lynn and Julian) https://docs.google.com/document/d/18MPHfUtEwNrCp2idmSt-TvDnxF3P0Kt3WWWnN5pBZ7M
+
+* MVP / API drawing (engineers) https://docs.google.com/drawings/d/1MYKaYwq7h2Zw4gBTnI-q0GOWfTx_rGvXS08JiQ1nCu8
+
+* Waffle board (engineers): https://waffle.io/sul-dlss/preservation_core_catalog
+* Story board (Lynn and Julian): https://github.com/orgs/sul-dlss/projects/5
