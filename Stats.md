@@ -23,4 +23,4 @@ The table below holds checksumming test results from the `checksum_testing.rb` b
 |:----:|-----:|------:|------:|------:|-------:|-------:|
 | 249s | 224s | 215s  | 225s  | 254s  | 210s   | 244s   |
 | 214s | 226s | 206s  | 209s  | 231s  | 208s   | 213s   |
-| 214s | 215s | 210s  | 229s  | 216s  | 225s   | 208s   |
+| 214s | 215s | 209s  | 229s  | 216s  | 225s   | 208s   |
