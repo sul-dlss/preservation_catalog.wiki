@@ -13,8 +13,8 @@ As of October 2017:
 | 09           |  39.532     |   2,543,627 |    709s /  11m            |
 | 10           |  53,407     |   1,970,529 |    472s /   8m            |
 | 11           |   9,122     |     369,459 |    179s /   3m            |
-| 12           | 172,858     |   4,800,348 |                           |
-| 13           |             |     742,950 |                           |
+| 12           | 172,858     |   4,800,348 |  3,396s /  57m            |
+| 13           | 31807       |     742,950 |    426s /   7m            |
 
 
 The table below holds checksumming test results from the `checksum_testing.rb` benchmarking script. This script computes MD-5, SHA-1 and SHA-256 on a given file with a user-configurable file input buffer size. The test file was the 15G file `/services-disk12/sdr2objects/jf/215/hj/1444/jf215hj1444/v0001/data/content/jf215hj1444_1_pm.mxf`.
