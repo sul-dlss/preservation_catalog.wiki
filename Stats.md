@@ -1,6 +1,6 @@
 As of October 2017:
 
-| Storage root | Druid count | File count  | moab_enumeration_benchmark| moab_to_catalog_existence_check (Created at)| moab_to_catalog_existence_check (Updated at) |
+| Storage root | Druid count | File count  | moab_enumeration_benchmark| 
 |:------------:| -----------:|------------:|--------------------------:|
 | 01           |             | 179,503,384 |                           |
 | 02           | 132,718     |   9,510,618 |  4,205s /  70m            |
@@ -26,3 +26,24 @@ The header column shows the file input buffer size in bytes, and the results are
 | 249s | 224s | 215s  | 225s  | 254s  | 210s   | 244s   |
 | 214s | 226s | 206s  | 209s  | 231s  | 208s   | 213s   |
 | 214s | 215s | 209s  | 229s  | 216s  | 225s   | 208s   |
+
+
+
+
+
+|Storage Root | moab_to_catalog_existence_check (Created at)  | moab_to_catalog_existence_check (Updated at)| 
+|:-----------:|----------------------------------------------:|--------------------------------------------:|
+| 01          |                                               |                                             |
+| 02          |                                               |                                             |
+| 03          |                                               |                                             |
+| 04          |                                               |                                             |
+| 05          |                                               |                                             |
+| 06          |                                               |                                             |
+| 07          |                                               |                                             |
+| 08          |                                               |                                             |
+| 09          |                                               |                                             |
+| 10          |                                               |                                             |
+| 11          | 35m                                           | 17m                                         |
+| 12          |                                               |                                             |
+| 13          |                                               |                                             |
+ 
