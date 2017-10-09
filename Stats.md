@@ -1,6 +1,6 @@
 As of October 2017:
 
-| Storage root | Druid count | File count  | moab_enumeration_benchmark|
+| Storage root | Druid count | File count  | moab_enumeration_benchmark| moab_to_catalog_existence_check (Created at)| moab_to_catalog_existence_check (Updated at) |
 |:------------:| -----------:|------------:|--------------------------:|
 | 01           |             | 179,503,384 |                           |
 | 02           | 132,718     |   9,510,618 |  4,205s /  70m            |
