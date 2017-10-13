@@ -1,12 +1,13 @@
 As of October 2017:
 
-Total Druids: 1,100,585 (excluding old druids on storage root 01)
-Average Druid size: 313 MB
-Average number of files per Druid: 42
-Average Druid version: 2.41 (mean) 1 (mode) 2 (median)
-Highest Druid version: 20
-95% of all Druids are of version 5 or less.
-Total number of druid-versions (sum of all versions of all druids): 2,660,774
+* Total Druids: 1,100,585 (excluding old druids on storage root 01)
+* Average Druid size: 313 MB
+* Average number of files per Druid: 42
+* Average Druid version: 2.41 (mean) 1 (mode) 2 (median)
+* Highest Druid version: 20
+* 95% of all Druids are of version 5 or less.
+* Total number of druid-versions (sum of all versions of all druids): 2,660,774
+
 
 | Storage root | Druid count | File count  | moab_enumeration_benchmark| 
 |:------------:| -----------:|------------:|--------------------------:|
