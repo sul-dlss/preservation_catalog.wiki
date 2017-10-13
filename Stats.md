@@ -42,8 +42,8 @@ Seeding/Updating the DB
 | 07          |                                               |                                             |
 | 08          |                                               |                                             |
 | 09          |                                               |                                             |
-| 10          |  6190seconds                                  |                                             |
-| 11          |  35m                                          |  17m                                        |
+| 10          | 103m                                          |                                             |
+| 11          |  35m/28m(create/update separate)              |  17m                                        |
 | 12          | 214m                                          | 196m                                        |
 | 13          |  66m                                          |  21m                                        |
  
