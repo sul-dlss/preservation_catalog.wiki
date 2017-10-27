@@ -31,8 +31,8 @@ As of October 2017:
 
 #### additional catalog seeding/updating stats
 
-
-|Storage Root | seeding catalog (with update script) (minutes) | M2C - updating catalog (minutes) | 
+# This is the old benchmarking code without Logging statements and without the ``` seed.catalog ```. 
+|Storage Root | check_existence (create) (minutes)            | check_existence (update) (minutes) .        | 
 |:-----------:|-----------------------------------------------:|--------------------------------------------:|
 | 01          |                                               |                                             |
 | 02          |                                               |                                             |
