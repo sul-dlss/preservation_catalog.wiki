@@ -10,7 +10,7 @@ As of October 2017:
 
 ### Seeding/Updating the DB
 
-| Storage root |  Druids  | File count  | enumerating moabs | seeding catalog (minutes) |  
+| Storage root |  Druids  |    Files    | enumerating moabs | seeding catalog (minutes) |  
 |:------------:| --------:|------------:|------------------:|--------------------------:|
 | 01           |  88,398  | 179,503,384 |                   |                           |
 | 02           | 132,718  |   9,510,618 |  4,205s /  70m    | 958                       | 
