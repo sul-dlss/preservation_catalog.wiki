@@ -12,7 +12,7 @@ As of October 2017:
 
 ### Seeding/Updating the DB
 
-| Storage root |  Druids  |    Files    | enumerating moabs | seeding catalog (minutes) |  
+| Storage root |  Druids  |    Files    | enumerating moabs | seeding catalog (via update script) (minutes) |  
 |:------------:| --------:|------------:|------------------:|--------------------------:|
 | 01           |  88,398  | 179,503,384 |                   |                           |
 | 02           | 132,718  |   9,510,618 |  4,205s /  70m    | 958                       | 
@@ -32,21 +32,21 @@ As of October 2017:
 #### old stuff
 
 
-|Storage Root | moab_to_catalog_existence_check (Created at)  | moab_to_catalog_existence_check (Updated at)| 
-|:-----------:|----------------------------------------------:|--------------------------------------------:|
+|Storage Root | seeding catalog (with update script) (minutes) | M2C - updating catalog (minutes) | 
+|:-----------:|-----------------------------------------------:|--------------------------------------------:|
 | 01          |                                               |                                             |
 | 02          |                                               |                                             |
 | 03          |                                               |                                             |
 | 04          |                                               |                                             |
-| 05          | 470m                                          | 401m                                        |
+| 05          | 470                                           | 401                                         |
 | 06          |                                               |                                             |
 | 07          |                                               |                                             |
 | 08          |                                               |                                             |
 | 09          |                                               |                                             |
-| 10          | 103m                                          |                                             |
-| 11          |  35m/28m(create/update separate)              |  17m                                        |
-| 12          | 214m                                          | 196m                                        |
-| 13          |  66m                                          |  21m                                        |
+| 10          | 103                                           |                                             |
+| 11          |  35m/28m(create/update separate)              |  17                                         |
+| 12          | 214                                           | 196                                         |
+| 13          |  66                                           |  21                                         |
 
  
 ### Checksum computation
