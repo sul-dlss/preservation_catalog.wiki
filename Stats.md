@@ -31,8 +31,8 @@ As of October 2017:
 
 #### additional catalog seeding/updating stats
 
-# This is the old benchmarking code without Logging statements and without the ``` seed.catalog ```. 
-|Storage Root | check_existence (create) (minutes)            | check_existence (update) (minutes) .        | 
+#### This is the old benchmarking code without Logging statements and without the ``` seed.catalog ```. This is when we had a ``` .update_or_create ``` as one method. 
+|Storage Root | check_existence (create in db) (minutes)      | check_existence (update db) (minutes) .     | 
 |:-----------:|-----------------------------------------------:|--------------------------------------------:|
 | 01          |                                               |                                             |
 | 02          |                                               |                                             |
