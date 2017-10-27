@@ -29,7 +29,7 @@ As of October 2017:
 | 13           |  31,807  |     742,950 |    426s /   7m    | 121                       | 
 
 
-#### old stuff
+#### additional catalog seeding/updating stats
 
 
 |Storage Root | seeding catalog (with update script) (minutes) | M2C - updating catalog (minutes) | 
