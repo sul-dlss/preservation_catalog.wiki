@@ -1,3 +1,5 @@
+### Moab sizes, number of versions
+
 As of October 2017:
 
 * Total Druids: 1,100,585 (excluding old druids on storage root 01)
