@@ -1,3 +1,16 @@
+
+### Moab sizes, number of versions
+
+As of October 2017:
+
+* Total Druids: 1,100,585 (excluding old druids on storage root 01)
+* Average Druid size: 313 MB
+* Average number of files per Druid: 42
+* Average Druid version: 2.41 (mean) 1 (mode) 2 (median)
+* Highest Druid version: 20
+* 95% of all Druids are of version 5 or less.
+* Total number of druid-versions (sum of all versions of all druids): 2,660,774
+
 ### Seeding the DB
 * storage roots 02 through 13 (1150471 moabs in total)
 * deployed code was WIP branch `68-basic-rake` (`7ddcc7d1083af564c853b614ff9641f90a6f1aa2`)
@@ -29,19 +42,6 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 ```sql
 SELECT "endpoints"."endpoint_name", min(preserved_copies.created_at), max(preserved_copies.created_at), (max(preserved_copies.created_at)-min(preserved_copies.created_at)), count(preserved_copies.id), round(avg(preserved_copies.size)) FROM "endpoints" INNER JOIN "preserved_copies" ON "preserved_copies"."endpoint_id" = "endpoints"."id" GROUP BY "endpoints"."endpoint_name" ORDER BY endpoint_name asc
 ```
-
-
-### Moab sizes, number of versions
-
-As of October 2017:
-
-* Total Druids: 1,100,585 (excluding old druids on storage root 01)
-* Average Druid size: 313 MB
-* Average number of files per Druid: 42
-* Average Druid version: 2.41 (mean) 1 (mode) 2 (median)
-* Highest Druid version: 20
-* 95% of all Druids are of version 5 or less.
-* Total number of druid-versions (sum of all versions of all druids): 2,660,774
 
 ### Seeding/Updating the DB
 
