@@ -1,5 +1,5 @@
 ### Seeding the DB
-* storage roots 02 through 13
+* storage roots 02 through 13 (1150471 moabs in total)
 * deployed code was WIP branch `68-basic-rake` (`7ddcc7d1083af564c853b614ff9641f90a6f1aa2`)
 * run was started at 10:26 PM pacific sat nov 5
 * run finished at 6:33 am pacific wed nov 8 (for a total run time of 3.34 days)
@@ -23,6 +23,11 @@
 * the active record method call that was used to query for the above was: 
 ```ruby
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'round(avg(preserved_copies.size))')
+```
+
+* generated sql:
+```sql
+SELECT "endpoints"."endpoint_name", min(preserved_copies.created_at), max(preserved_copies.created_at), (max(preserved_copies.created_at)-min(preserved_copies.created_at)), count(preserved_copies.id), round(avg(preserved_copies.size)) FROM "endpoints" INNER JOIN "preserved_copies" ON "preserved_copies"."endpoint_id" = "endpoints"."id" GROUP BY "endpoints"."endpoint_name" ORDER BY endpoint_name asc
 ```
 
 
