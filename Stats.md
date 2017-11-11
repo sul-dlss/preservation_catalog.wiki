@@ -14,7 +14,7 @@ As of October 2017:
 ### Seeding the DB
 * storage roots 02 through 13 (1150471 moabs in total)
 * deployed code was WIP branch `68-basic-rake` (`7ddcc7d1083af564c853b614ff9641f90a6f1aa2`)
-* run was started at 10:26 PM pacific sat nov 5
+* run was started at 10:26 PM pacific sat nov 5 2017
 * run finished at 6:33 am pacific wed nov 8 (for a total run time of 3.34 days)
 * ran on our prod VM (5 GB RAM, 5 CPUs)
 
