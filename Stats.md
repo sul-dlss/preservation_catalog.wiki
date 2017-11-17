@@ -1,3 +1,61 @@
+### small test run with profiling and an early iteration of moab validation hooked up (which was too strict, see sul-dlss/moab-versioning#89)
+
+this was about 3X faster on disk 11 than the prior seeding run was.  the code used was the current master at the time of the run (eb0b1914ce1e37c8b8cd877020c1e412396c747d).  prov logging was disabled.  this was done on stage, which has 5 GB of RAM and 5 CPUs.
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
+|:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
+| 11 | 2017-11-15 02:08:32 | 2017-11-15 02:23:12 | 00:14:40 | 9,122 | 313 |
+
+
+* 8288 moabs ended up with the `invalid_moab` status
+* 834 ended up being `ok`
+
+We were not yet capturing specific validation failure messages at the time of the run.
+
+here are the top resource users based on the profiling done in this run:
+```
+Measure Mode: wall_time
+Thread ID: 17379360
+Fiber ID: 36756740
+Total: 880.629244
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 36.17    318.532   318.532     0.000     0.000   488412   <Module::FileTest>#directory?
+
+ 19.88    175.124   175.087     0.000     0.037   214012   <Class::Dir>#open
+
+  6.87     60.484    60.484     0.000     0.000   100360   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesu
+pport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  3.48     30.659    30.659     0.000     0.000    36850   <Class::File>#directory?
+
+  1.24     10.941    10.941     0.000     0.000      834   IO#eof?
+      called from:
+          <Class::Nokogiri::XML::Document>#empty_doc? (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/nokogiri-1.8.1/
+lib/nokogiri/xml/document.rb:271)
+
+  0.62      5.458     5.458     0.000     0.000   516068   <Class::File>#lstat
+
+  0.59      5.211     5.211     0.000     0.000   369596   <Module::FileTest>#size
+
+  0.44      7.808     3.916     0.000     3.891   739003   ActiveRecord::QueryMethods#default_value_for
+      defined at:
+          /opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.
+rb:1180
+      called from:
+          ActiveRecord::QueryMethods#get_value (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib
+/active_record/relation/query_methods.rb:922)
+
+  0.42      3.664     3.664     0.000     0.000  8767833   Symbol#===
+      called from:
+          ERB::Compiler#compile_stag (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/erb.rb:632)
+          ActiveRecord::QueryMethods#default_value_for (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5
+.1.4/lib/active_record/relation/query_methods.rb:1180)
+```
+
 
 ### Moab sizes, number of versions
 
