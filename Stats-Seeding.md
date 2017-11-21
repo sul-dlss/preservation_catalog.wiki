@@ -2,7 +2,7 @@
 
 ## Run started 2017-11-18
 
-Moab validation hooked up; moab-versioning gem v3.0.0 used
+Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing specific validation failure messages yet.
 
 * storage roots 02 through 13 (1150471 moabs in total)
 * deployed code was moab-to-catalog-touchups branch (at 433cb2a3)
