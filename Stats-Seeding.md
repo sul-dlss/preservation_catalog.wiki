@@ -27,7 +27,7 @@ from rails console:
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
 ```
 
-#### to get invalid moab druids
+#### to get invalid moab druids for a particular endpoint
 from rails console:
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok' and endpoints.storage_location = '/services-disk02/sdr2objects'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').first(20)
