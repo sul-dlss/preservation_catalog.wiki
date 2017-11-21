@@ -1,20 +1,37 @@
-### Moab sizes, number of versions
+# Seeding the Catalog
 
-## Seeding the Catalog
+## Run started 2017-11-18
 
-### Run started 2017-11-18
+Moab validation hooked up; moab-versioning gem v3.0.0 used
 
-Moab validation hooked up;  approx 4% of moabs coming up invalid.  moab-versioning gem v3.0.0 used
+* storage roots 02 through 13 (1150471 moabs in total)
+* deployed code was moab-to-catalog-touchups branch (at 433cb2a3)
+* run was started Sat, 2017-11-18 08:36:14 UTC
+* run finished 2017-11-xx   (for a total run time of xx days)
+* ran on our stage VM (xxx GB RAM, xxx CPUs)
 
 
-### Run started 2017-11-05
+### Invalid Moabs
 
-Moab validation not hooked up yet;  profiling 
+;  approx 4% of moabs coming up invalid.  
+
+### Performance Data
+
+### Profiling
+
+
+## Run started 2017-11-05
+
+Moab validation not hooked up yet.
+
 * storage roots 02 through 13 (1150471 moabs in total)
 * deployed code was WIP branch `68-basic-rake` (`7ddcc7d1083af564c853b614ff9641f90a6f1aa2`)
 * run was started at 10:26 PM pacific sat nov 5 2017
 * run finished at 6:33 am pacific wed nov 8 (for a total run time of 3.34 days)
 * ran on our prod VM (5 GB RAM, 5 CPUs)
+
+### Performance Data
+
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
 |:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
@@ -41,7 +58,7 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 SELECT "endpoints"."endpoint_name", min(preserved_copies.created_at), max(preserved_copies.created_at), (max(preserved_copies.created_at)-min(preserved_copies.created_at)), count(preserved_copies.id), round(avg(preserved_copies.size)) FROM "endpoints" INNER JOIN "preserved_copies" ON "preserved_copies"."endpoint_id" = "endpoints"."id" GROUP BY "endpoints"."endpoint_name" ORDER BY endpoint_name asc
 ```
 
-#### Profiling
+### Profiling
 
 test run on smallest root, with profiling and an early iteration of moab validation hooked up (which was too strict, see sul-dlss/moab-versioning#89)
 
@@ -101,7 +118,7 @@ rb:1180
 .1.4/lib/active_record/relation/query_methods.rb:1180)
 ```
 
-### Seeding/Updating the DB 2017-10-?
+## Seeding/Updating the DB 2017-10-?
 
 When we were combining "seeding" and "check_existence" into a single job;  before moab validation hooked up
 
@@ -122,9 +139,10 @@ When we were combining "seeding" and "check_existence" into a single job;  befor
 | 13           |  31,807  |     742,950 |   7    | 121                       | 
 
 
-#### additional catalog seeding/updating stats
+## This is the old benchmarking code without Logging statements and without the ``` seed.catalog ```. 
 
-#### This is the old benchmarking code without Logging statements and without the ``` seed.catalog ```. This is when we had a ``` .update_or_create ``` as one method. 
+This is when we had a ``` .update_or_create ``` as one method. 
+
 |Storage Root | check_existence (create in db) (minutes)      | check_existence (update db) (minutes) .     | 
 |:-----------:|-----------------------------------------------:|--------------------------------------------:|
 | 01          |                                               |                                             |
