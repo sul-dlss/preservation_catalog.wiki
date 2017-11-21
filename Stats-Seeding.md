@@ -20,59 +20,23 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used
 ### Profiling
 
 
-## Run started 2017-11-05
-
-Moab validation not hooked up yet.
-
-* storage roots 02 through 13 (1150471 moabs in total)
-* deployed code was WIP branch `68-basic-rake` (`7ddcc7d1083af564c853b614ff9641f90a6f1aa2`)
-* run was started at 10:26 PM pacific sat nov 5 2017
-* run finished at 6:33 am pacific wed nov 8 (for a total run time of 3.34 days)
-* ran on our prod VM (5 GB RAM, 5 CPUs)
-
-### Performance Data
-
-
-| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
-|:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
-| 02 | 2017-11-05 05:26:13 | 2017-11-05 21:41:46 | 16:15:33 | 132,718 | 241 |
-| 03 | 2017-11-05 21:41:50 | 2017-11-06 07:33:12 | 9:51:21 | 116,884 | 184 |
-| 04 | 2017-11-06 07:33:18 | 2017-11-06 15:41:51 | 8:08:32 | 129,243 | 211 |
-| 05 | 2017-11-06 15:41:57 | 2017-11-06 23:29:47 | 7:47:50 | 153,504 | 198 |
-| 06 | 2017-11-06 23:29:51 | 2017-11-07 05:23:40 | 5:53:48 | 88,692 | 366 |
-| 07 | 2017-11-07 05:23:44 | 2017-11-07 15:11:05 | 9:47:21 | 108,799 | 262 |
-| 08 | 2017-11-07 15:11:08 | 2017-11-07 21:52:47 | 6:41:39 | 64,019 | 399 |
-| 09 | 2017-11-07 21:52:48 | 2017-11-07 23:02:24 | 1:09:36 | 39,532 | 660 |
-| 10 | 2017-11-07 23:02:25 | 2017-11-07 23:58:33 | 56:07 | 53,407 | 393 |
-| 11 | 2017-11-07 23:58:34 | 2017-11-08 00:47:26 | 48:52 | 9,122 | 313 |
-| 12 | 2017-11-08 00:47:29 | 2017-11-08 11:34:44 | 10:47:14 | 172,858 | 284 |
-| 13 | 2017-11-08 11:34:44 | 2017-11-08 13:33:44 | 1:59:00 | 81,693 | 626 |
-
-* the active record method call that was used to query for the above was: 
-```ruby
-Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'round(avg(preserved_copies.size))')
-```
-
-* generated sql:
-```sql
-SELECT "endpoints"."endpoint_name", min(preserved_copies.created_at), max(preserved_copies.created_at), (max(preserved_copies.created_at)-min(preserved_copies.created_at)), count(preserved_copies.id), round(avg(preserved_copies.size)) FROM "endpoints" INNER JOIN "preserved_copies" ON "preserved_copies"."endpoint_id" = "endpoints"."id" GROUP BY "endpoints"."endpoint_name" ORDER BY endpoint_name asc
-```
-
-### Profiling
+## Run started  2017-11-15 (Storage root 11 only)
 
 test run on smallest root, with profiling and an early iteration of moab validation hooked up (which was too strict, see sul-dlss/moab-versioning#89)
+
+### Invalid moabs
+We were not yet capturing specific validation failure messages at the time of the run.
+
+* 8288 moabs ended up with the `invalid_moab` status
+* 834 ended up being `ok`
+
+### Profiling
 
 This was about 3X faster on disk 11 than the prior seeding run was.  the code used was the current master at the time of the run (eb0b1914ce1e37c8b8cd877020c1e412396c747d).  prov logging was disabled.  this was done on stage, which has 5 GB of RAM and 5 CPUs.
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
 |:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
 | 11 | 2017-11-15 02:08:32 | 2017-11-15 02:23:12 | 00:14:40 | 9,122 | 313 |
-
-
-* 8288 moabs ended up with the `invalid_moab` status
-* 834 ended up being `ok`
-
-We were not yet capturing specific validation failure messages at the time of the run.
 
 here are the top resource users based on the profiling done in this run:
 ```
@@ -116,6 +80,47 @@ rb:1180
           ERB::Compiler#compile_stag (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/erb.rb:632)
           ActiveRecord::QueryMethods#default_value_for (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5
 .1.4/lib/active_record/relation/query_methods.rb:1180)
+```
+
+
+
+
+## Run started 2017-11-05
+
+Moab validation not hooked up yet.
+
+* storage roots 02 through 13 (1150471 moabs in total)
+* deployed code was WIP branch `68-basic-rake` (`7ddcc7d1083af564c853b614ff9641f90a6f1aa2`)
+* run was started at 10:26 PM pacific sat nov 5 2017
+* run finished at 6:33 am pacific wed nov 8 (for a total run time of 3.34 days)
+* ran on our prod VM (5 GB RAM, 5 CPUs)
+
+### Performance Data
+
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
+|:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
+| 02 | 2017-11-05 05:26:13 | 2017-11-05 21:41:46 | 16:15:33 | 132,718 | 241 |
+| 03 | 2017-11-05 21:41:50 | 2017-11-06 07:33:12 | 9:51:21 | 116,884 | 184 |
+| 04 | 2017-11-06 07:33:18 | 2017-11-06 15:41:51 | 8:08:32 | 129,243 | 211 |
+| 05 | 2017-11-06 15:41:57 | 2017-11-06 23:29:47 | 7:47:50 | 153,504 | 198 |
+| 06 | 2017-11-06 23:29:51 | 2017-11-07 05:23:40 | 5:53:48 | 88,692 | 366 |
+| 07 | 2017-11-07 05:23:44 | 2017-11-07 15:11:05 | 9:47:21 | 108,799 | 262 |
+| 08 | 2017-11-07 15:11:08 | 2017-11-07 21:52:47 | 6:41:39 | 64,019 | 399 |
+| 09 | 2017-11-07 21:52:48 | 2017-11-07 23:02:24 | 1:09:36 | 39,532 | 660 |
+| 10 | 2017-11-07 23:02:25 | 2017-11-07 23:58:33 | 56:07 | 53,407 | 393 |
+| 11 | 2017-11-07 23:58:34 | 2017-11-08 00:47:26 | 48:52 | 9,122 | 313 |
+| 12 | 2017-11-08 00:47:29 | 2017-11-08 11:34:44 | 10:47:14 | 172,858 | 284 |
+| 13 | 2017-11-08 11:34:44 | 2017-11-08 13:33:44 | 1:59:00 | 81,693 | 626 |
+
+* the active record method call that was used to query for the above was: 
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'round(avg(preserved_copies.size))')
+```
+
+* generated sql:
+```sql
+SELECT "endpoints"."endpoint_name", min(preserved_copies.created_at), max(preserved_copies.created_at), (max(preserved_copies.created_at)-min(preserved_copies.created_at)), count(preserved_copies.id), round(avg(preserved_copies.size)) FROM "endpoints" INNER JOIN "preserved_copies" ON "preserved_copies"."endpoint_id" = "endpoints"."id" GROUP BY "endpoints"."endpoint_name" ORDER BY endpoint_name asc
 ```
 
 ## Seeding/Updating the DB 2017-10-?
