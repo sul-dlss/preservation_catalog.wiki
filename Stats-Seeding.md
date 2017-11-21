@@ -15,6 +15,13 @@
 
 xxx invalid Moabs out of xxx total;  approx xx% of moabs coming up invalid.  
 
+(Example:)
+
+| Storage root | total number of moabs | invalid |   ok   | % invalid |
+|:------------:| ---------------------:|--------:|-------:|----------:|
+| 2 | 132,718 | 1 | 132,717 |
+
+
 ##### to get invalid moab counts
 from rails console:
 ```ruby
