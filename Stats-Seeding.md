@@ -1,5 +1,58 @@
 # Seeding the Catalog
 
+## (Template) Run started 20xx-xx-xx
+
+(Description of what is diff since last run and what is NOT included but is in progress)
+
+* storage roots xx through xx (xxx moabs in total)
+* deployed xxxx branch (at 433cb2a3)
+* prov logging disabled/enabled
+* started xxx, 20xx-xx-xx xx:xx:xx UTC (or local time)
+* finished xxx 20xx-xx-xx   (for a total run time of xx days)
+* stage/prod VM (5 GB RAM, 5 CPUs)
+
+### Invalid Moabs
+
+xxx invalid Moabs out of xxx total;  approx xx% of moabs coming up invalid.  
+
+#### to get invalid moab counts
+from rails console:
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
+```
+
+#### to get valid moab counts
+from rails console:
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
+```
+
+#### to get invalid moab druids
+from rails console:
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok' and endpoints.storage_location = '/services-disk02/sdr2objects'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').first(20)
+```
+
+
+### Performance Data
+
+Possibly:
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
+|:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
+| 02 | 2017-11-05 05:26:13 | 2017-11-05 21:41:46 | 16:15:33 | 132,718 | 241 |
+
+#### to get this data
+from rails console:
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'round(avg(preserved_copies.size))')
+```
+
+### Profiling
+
+
+
+
 ## Run started 2017-11-18
 
 Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing specific validation failure messages yet.
