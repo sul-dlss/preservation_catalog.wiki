@@ -79,6 +79,23 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 
 ;  approx 4% of moabs coming up invalid.  
 
+| Storage root | total number of moabs | invalid |   ok   | % invalid |
+|:------------:| ---------------------:|--------:|-------:|----------:|
+| 2 | 132,718 | 1 | 132,717 |
+| 3 |  | 5,412 | 111,472 |
+| 4 |  | 127 | 129,116 |
+| 5 |  | 363 | 153,141 |
+| 6 |  | 0 | 88,692 | 0 |
+| 7 |  | 19,522 | 89,277 |
+| 8 |  | 9,147 | 54,872 |
+| 9 |  | 769 | 38,763 |
+| 10 |  | 39 | 53,368 |
+| 11 |  | 0 | 9,122 | 0 |
+| 12 |  | x | x |
+| 13 |  | x | x |
+| 14 |  | x | x |
+
+
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
