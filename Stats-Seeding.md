@@ -33,6 +33,11 @@ from rails console:
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok' and endpoints.storage_location = '/services-disk02/sdr2objects'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').first(20)
 ```
 
+#### to get invalid moab counts by endpoint
+from rails console:
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").group('statuses.status_text, endpoints.storage_location').order('statuses.status_text asc, endpoints.storage_location asc').pluck('statuses.status_text, endpoints.storage_location, count(preserved_objects.druid)')
+```
 
 ### Performance Data
 
