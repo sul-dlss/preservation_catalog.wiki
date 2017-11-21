@@ -21,6 +21,12 @@ from rails console:
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
 ```
 
+#### to get invalid moab counts by endpoint
+from rails console:
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").group('statuses.status_text, endpoints.storage_location').order('statuses.status_text asc, endpoints.storage_location asc').pluck('statuses.status_text, endpoints.storage_location, count(preserved_objects.druid)')
+```
+
 #### to get valid moab counts
 from rails console:
 ```ruby
@@ -33,19 +39,26 @@ from rails console:
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok' and endpoints.storage_location = '/services-disk02/sdr2objects'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').first(20)
 ```
 
-#### to get invalid moab counts by endpoint
-from rails console:
-```ruby
-PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").group('statuses.status_text, endpoints.storage_location').order('statuses.status_text asc, endpoints.storage_location asc').pluck('statuses.status_text, endpoints.storage_location, count(preserved_objects.druid)')
-```
-
 ### Performance Data
 
 Possibly:
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
 |:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
-| 02 | 2017-11-05 05:26:13 | 2017-11-05 21:41:46 | 16:15:33 | 132,718 | 241 |
+| 2 | 2017-11-18 08:36:14 UTC | 2017-11-19 01:48:55 UTC | 17:12:40 | 132,718 | 242 |
+| 3 | 2017-11-19 01:48:59 UTC | 2017-11-19 12:25:01 UTC | 10:36:01 | 116,884 | 185 |
+| 4 | 2017-11-19 12:25:07 UTC | 2017-11-19 20:26:41 UTC | 08:01:34 | 129,243 | 212 |
+| 5 | 2017-11-19 20:26:46 UTC | 2017-11-20 05:19:04 UTC | 08:52:17 | 153,504 | 199 |
+| 6 | 2017-11-20 05:19:10 UTC | 2017-11-20 12:12:54 UTC | 06:53:43 | 88,692 | 366 |
+| 7 | 2017-11-20 12:13:00 UTC | 2017-11-20 22:22:03 UTC | 10:09:03 | 108,799 | 263 |
+| 8 | 2017-11-20 22:22:05 UTC | 2017-11-21 05:25:37 UTC | 07:03:32 | 64,019 | 399 |
+| 9 | 2017-11-21 05:25:38 UTC | 2017-11-21 07:00:15 UTC | 01:34:37 | 39,532 | 660 |
+| 10 | 2017-11-21 07:00:15 UTC | 2017-11-21 08:30:00 UTC | 01:29:44 | 53,407 | 394 |
+| 11 | 2017-11-21 08:30:02 UTC | 2017-11-21 09:15:37 UTC | 00:45:35 | 9,122 | 313 |
+| 12 |
+| 13 |
+| 14 |
+
 
 #### to get this data
 from rails console:
