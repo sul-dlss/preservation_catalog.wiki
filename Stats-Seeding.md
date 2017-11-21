@@ -6,10 +6,10 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 
 * storage roots 02 through 13 (1150471 moabs in total)
 * deployed code was moab-to-catalog-touchups branch (at 433cb2a3)
-* run was started Sat, 2017-11-18 08:36:14 UTC
-* run finished 2017-11-xx   (for a total run time of xx days)
-* ran on our stage VM (xxx GB RAM, xxx CPUs)
-
+* prov logging disabled
+* started Sat, 2017-11-18 08:36:14 UTC
+* finished 2017-11-xx   (for a total run time of xx days)
+* stage VM (5 GB RAM, 5 CPUs)
 
 ### Invalid Moabs
 
@@ -24,19 +24,29 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 
 test run on smallest root, with profiling and an early iteration of moab validation hooked up (which was too strict, see sul-dlss/moab-versioning#89)
 
+* storage roots 11 only (9,122 moabs)
+* deployed code was master (eb0b1914ce1e37c8b8cd877020c1e412396c747d)
+* prov logging disabled
+* started Wed, 2017-11-15 02:08:32
+* finished Wed, 2017-11-15 02:23:12   (for a total run time of 15 min)
+* stage VM (5 GB RAM, 5 CPUs)
+
 ### Invalid moabs
+
 We were not yet capturing specific validation failure messages at the time of the run.
 
 * 8288 moabs ended up with the `invalid_moab` status
 * 834 ended up being `ok`
 
-### Profiling
+### Performance Data
 
-This was about 3X faster on disk 11 than the prior seeding run was.  the code used was the current master at the time of the run (eb0b1914ce1e37c8b8cd877020c1e412396c747d).  prov logging was disabled.  this was done on stage, which has 5 GB of RAM and 5 CPUs.
+This was about 3X faster on disk 11 than the prior seeding run was.   
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
 |:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
 | 11 | 2017-11-15 02:08:32 | 2017-11-15 02:23:12 | 00:14:40 | 9,122 | 313 |
+
+### Profiling
 
 here are the top resource users based on the profiling done in this run:
 ```
@@ -91,6 +101,7 @@ Moab validation not hooked up yet.
 
 * storage roots 02 through 13 (1150471 moabs in total)
 * deployed code was WIP branch `68-basic-rake` (`7ddcc7d1083af564c853b614ff9641f90a6f1aa2`)
+* prov logging enabled
 * run was started at 10:26 PM pacific sat nov 5 2017
 * run finished at 6:33 am pacific wed nov 8 (for a total run time of 3.34 days)
 * ran on our prod VM (5 GB RAM, 5 CPUs)
