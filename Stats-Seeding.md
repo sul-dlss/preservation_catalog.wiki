@@ -15,25 +15,31 @@
 
 xxx invalid Moabs out of xxx total;  approx xx% of moabs coming up invalid.  
 
-#### to get invalid moab counts
+##### to get invalid moab counts
 from rails console:
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
 ```
 
-#### to get invalid moab counts by endpoint
+##### to get invalid moab counts by endpoint
 from rails console:
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").group('statuses.status_text, endpoints.storage_location').order('statuses.status_text asc, endpoints.storage_location asc').pluck('statuses.status_text, endpoints.storage_location, count(preserved_objects.druid)')
 ```
 
-#### to get valid moab counts
+##### to get valid moab counts
 from rails console:
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
 ```
 
-#### to get invalid moab druids for a particular endpoint
+##### to get valid and invalid moab counts by endpoint
+from rails console:
+```
+PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.storage_location', 'statuses.status_text').order('endpoints.storage_location asc, statuses.status_text asc').pluck('endpoints.storage_location, statuses.status_text, count(preserved_objects.druid)')
+```
+
+##### to get invalid moab druids for a particular endpoint
 from rails console:
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok' and endpoints.storage_location = '/services-disk02/sdr2objects'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').first(20)
@@ -47,7 +53,7 @@ PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.statu
 |:------------:| ------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 2 | 2017-11-18 08:36:14 UTC | 2017-11-19 01:48:55 UTC | 17:12:40 | 132,718 | 5.2 | 242 |
 
-#### to get this data
+##### to get this data
 from rails console:
 ```ruby
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
@@ -91,7 +97,7 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 | 13 |
 | 14 |
 
-#### to get this data
+##### to get storage root performance data
 from rails console:
 ```ruby
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
