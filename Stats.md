@@ -12,7 +12,7 @@ As of October 2017:
  
 ## Seeding the Catalog
 
-(Moved Seeding Stats to separate wiki page.)
+Moved Seeding Stats to separate wiki page:  https://github.com/sul-dlss/preservation_catalog/wiki/Stats-Seeding
 
 ## Checksum computation
 
