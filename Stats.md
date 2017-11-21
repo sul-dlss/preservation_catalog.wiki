@@ -103,6 +103,8 @@ SELECT "endpoints"."endpoint_name", min(preserved_copies.created_at), max(preser
 
 ### Seeding/Updating the DB
 
+before moab validation
+
 | Storage root |  Druids  |    Files    | enumerating moabs (minutes) | seeding catalog (via update script) (minutes) |  
 |:------------:| --------:|------------:|------------------:|--------------------------:|
 | 01           |  88,398  | 179,503,384 |                   |                           |
