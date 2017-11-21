@@ -41,29 +41,16 @@ PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.statu
 
 ### Performance Data
 
-Possibly:
+(Example):
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:| ------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 2 | 2017-11-18 08:36:14 UTC | 2017-11-19 01:48:55 UTC | 17:12:40 | 132,718 | 5.2 | 242 |
-| 3 | 2017-11-19 01:48:59 UTC | 2017-11-19 12:25:01 UTC | 10:36:01 | 116,884 | 2.8 | 185 |
-| 4 | 2017-11-19 12:25:07 UTC | 2017-11-19 20:26:41 UTC | 08:01:34 | 129,243 | 2.0 | 212 |
-| 5 | 2017-11-19 20:26:46 UTC | 2017-11-20 05:19:04 UTC | 08:52:17 | 153,504 | 1.4 | 199 |
-| 6 | 2017-11-20 05:19:10 UTC | 2017-11-20 12:12:54 UTC | 06:53:43 | 88,692 | 2.1 | 366 |
-| 7 | 2017-11-20 12:13:00 UTC | 2017-11-20 22:22:03 UTC | 10:09:03 | 108,799 | 2.9 | 263 |
-| 8 | 2017-11-20 22:22:05 UTC | 2017-11-21 05:25:37 UTC | 07:03:32 | 64,019 | 2.8 | 399 |
-| 9 | 2017-11-21 05:25:38 UTC | 2017-11-21 07:00:15 UTC | 01:34:37 | 39,532 | 1.9 | 660 |
-| 10 | 2017-11-21 07:00:15 UTC | 2017-11-21 08:30:00 UTC | 01:29:44 | 53,407 | 2.8 | 394 |
-| 11 | 2017-11-21 08:30:02 UTC | 2017-11-21 09:15:37 UTC | 00:45:35 | 9,122 | 2.7 | 313 |
-| 12 |
-| 13 |
-| 14 |
-
 
 #### to get this data
 from rails console:
 ```ruby
-Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'round(avg(preserved_copies.size))')
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
 
 ### Profiling
@@ -87,6 +74,28 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 ;  approx 4% of moabs coming up invalid.  
 
 ### Performance Data
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:| ------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 2 | 2017-11-18 08:36:14 UTC | 2017-11-19 01:48:55 UTC | 17:12:40 | 132,718 | 5.2 | 242 |
+| 3 | 2017-11-19 01:48:59 UTC | 2017-11-19 12:25:01 UTC | 10:36:01 | 116,884 | 2.8 | 185 |
+| 4 | 2017-11-19 12:25:07 UTC | 2017-11-19 20:26:41 UTC | 08:01:34 | 129,243 | 2.0 | 212 |
+| 5 | 2017-11-19 20:26:46 UTC | 2017-11-20 05:19:04 UTC | 08:52:17 | 153,504 | 1.4 | 199 |
+| 6 | 2017-11-20 05:19:10 UTC | 2017-11-20 12:12:54 UTC | 06:53:43 | 88,692 | 2.1 | 366 |
+| 7 | 2017-11-20 12:13:00 UTC | 2017-11-20 22:22:03 UTC | 10:09:03 | 108,799 | 2.9 | 263 |
+| 8 | 2017-11-20 22:22:05 UTC | 2017-11-21 05:25:37 UTC | 07:03:32 | 64,019 | 2.8 | 399 |
+| 9 | 2017-11-21 05:25:38 UTC | 2017-11-21 07:00:15 UTC | 01:34:37 | 39,532 | 1.9 | 660 |
+| 10 | 2017-11-21 07:00:15 UTC | 2017-11-21 08:30:00 UTC | 01:29:44 | 53,407 | 2.8 | 394 |
+| 11 | 2017-11-21 08:30:02 UTC | 2017-11-21 09:15:37 UTC | 00:45:35 | 9,122 | 2.7 | 313 |
+| 12 | 2017-11-21 09:15:40 UTC |
+| 13 |
+| 14 |
+
+#### to get this data
+from rails console:
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
 
 ### Profiling
 
