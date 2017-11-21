@@ -85,15 +85,21 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 | 3 |  | 5,412 | 111,472 |
 | 4 |  | 127 | 129,116 |
 | 5 |  | 363 | 153,141 |
-| 6 |  | 0 | 88,692 | 0 |
+| 6 | 88,692 | 0 | 88,692 | 0 |
 | 7 |  | 19,522 | 89,277 |
 | 8 |  | 9,147 | 54,872 |
 | 9 |  | 769 | 38,763 |
 | 10 |  | 39 | 53,368 |
-| 11 |  | 0 | 9,122 | 0 |
+| 11 | 9,122 | 0 | 9,122 | 0 |
 | 12 |  | x | x |
 | 13 |  | x | x |
 | 14 |  | x | x |
+
+##### to get valid and invalid moab counts by endpoint
+from rails console:
+```
+PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.storage_location', 'statuses.status_text').order('endpoints.storage_location asc, statuses.status_text asc').pluck('endpoints.storage_location, statuses.status_text, count(preserved_objects.druid)')
+```
 
 
 ### Performance Data
