@@ -60,6 +60,35 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 ***
 ***
+## Run started 2017-11-22
+
+Moab-versioning branch content-sub-dirs (off v4.0.0) to allow data/content to have sub-dirs.  Logging validation errors;  hoping there are none (well, we know of the one on storage_root 2).
+
+* storage roots 02 through 14 ()
+* deployed code was content-sub-dirs branch (at 6292cd3)
+* prov logging disabled
+* started Wed, 2017-11-22T22:38:14Z, finished   (total run time of < x days)
+* stage VM (5 GB RAM, 5 CPUs)
+
+### Invalid Moabs
+
+x / x total ;  approx x% of moabs coming up invalid.  
+
+| Storage root | total number of moabs | invalid |   ok   | % invalid |
+|:------------:| --------:|--------:|-------:|----------:|
+| x | xx | x | x | x |
+
+
+### Performance Data
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 7 | 2017-11-22T03:29:49Z | 2017-11-22T12:55:15Z | 9:25:26 | 108,799 | 2.9 | 263 |
+
+#### Profiling
+
+***
+***
 
 ## Run started 2017-11-21
 
