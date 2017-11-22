@@ -141,6 +141,8 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 ### Profiling
 
+top resource users:
+
 ```
 Measure Mode: wall_time
 Thread ID: 13946920
@@ -203,7 +205,8 @@ This was about 3X faster on disk 11 than the prior seeding run was.
 
 ### Profiling
 
-here are the top resource users based on the profiling done in this run:
+top resource users:
+
 ```
 Measure Mode: wall_time
 Thread ID: 17379360
@@ -231,23 +234,7 @@ lib/nokogiri/xml/document.rb:271)
   0.62      5.458     5.458     0.000     0.000   516068   <Class::File>#lstat
 
   0.59      5.211     5.211     0.000     0.000   369596   <Module::FileTest>#size
-
-  0.44      7.808     3.916     0.000     3.891   739003   ActiveRecord::QueryMethods#default_value_for
-      defined at:
-          /opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.
-rb:1180
-      called from:
-          ActiveRecord::QueryMethods#get_value (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib
-/active_record/relation/query_methods.rb:922)
-
-  0.42      3.664     3.664     0.000     0.000  8767833   Symbol#===
-      called from:
-          ERB::Compiler#compile_stag (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/erb.rb:632)
-          ActiveRecord::QueryMethods#default_value_for (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5
-.1.4/lib/active_record/relation/query_methods.rb:1180)
 ```
-
-
 
 
 ## Run started 2017-11-05
