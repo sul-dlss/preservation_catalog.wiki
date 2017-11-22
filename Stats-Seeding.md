@@ -114,7 +114,6 @@ from rails console:
 PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.storage_location', 'statuses.status_text').order('endpoints.storage_location asc, statuses.status_text asc').pluck('endpoints.storage_location, statuses.status_text, count(preserved_objects.druid)')
 ```
 
-
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
@@ -142,6 +141,39 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 ### Profiling
 
+```
+Measure Mode: wall_time
+Thread ID: 13946920
+Fiber ID: 39481740
+Total: 319451.068087
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 69.51  222053.874 222053.874     0.000     0.000 27682792   Dir#each
+
+  6.45  21437.526 20616.642     0.000   820.885  1173860   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  4.79  15319.900 15314.540     0.000     5.360 28856652   <Class::Dir>#open
+
+  3.97  12693.953 12693.953     0.000     0.000  1138450   IO#eof?
+      called from:
+          <Class::Nokogiri::XML::Document>#empty_doc? (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/nokogiri-1.8.1/lib/nokogiri/xml/document.rb:271)
+
+  2.25   7186.773  7186.773     0.000     0.000 10564758   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  0.50   1603.759  1603.759     0.000     0.000 61404200   <Module::FileTest>#directory?
+
+  0.25    808.629   808.629     0.000     0.000 38155267   <Class::File>#directory?
+
+  0.23    735.110   735.110     0.000     0.000  1138450   File#initialize
+
+  0.20    652.601   652.601     0.000     0.000 64776763   <Class::File>#lstat
+
+```
 
 ## Run started  2017-11-15 (Storage root 11 only)
 
