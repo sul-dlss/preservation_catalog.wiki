@@ -28,16 +28,16 @@ from rails console:
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
 ```
 
-##### to get invalid moab counts by endpoint
-from rails console:
-```ruby
-PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").group('statuses.status_text, endpoints.storage_location').order('statuses.status_text asc, endpoints.storage_location asc').pluck('statuses.status_text, endpoints.storage_location, count(preserved_objects.druid)')
-```
-
 ##### to get valid moab counts
 from rails console:
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
+```
+
+##### to get invalid moab counts by endpoint
+from rails console:
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").group('statuses.status_text, endpoints.storage_location').order('statuses.status_text asc, endpoints.storage_location asc').pluck('statuses.status_text, endpoints.storage_location, count(preserved_objects.druid)')
 ```
 
 ##### to get valid and invalid moab counts by endpoint
