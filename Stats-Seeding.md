@@ -54,6 +54,8 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 #### Profiling
 
+(see shared/log/seed_from_disk[timestamp]-flat.txt )
+
 ## (End Template)
 
 ***
@@ -313,24 +315,15 @@ When we were combining "seeding" and "check_existence" into a single job;  befor
 | 12           | 172,858  |   4,800,348 |  57    | 585                       | 
 | 13           |  31,807  |     742,950 |   7    | 121                       | 
 
-
 ***
-
+***
 ## This is the old benchmarking code without Logging statements and without the ``` seed.catalog ```. 
 
 This is when we had a ``` .update_or_create ``` as one method. 
 
 |Storage Root | check_existence (create in db) (minutes)      | check_existence (update db) (minutes) .     | 
-|:-----------:|-----------------------------------------------:|--------------------------------------------:|
-| 01          |                                               |                                             |
-| 02          |                                               |                                             |
-| 03          |                                               |                                             |
-| 04          |                                               |                                             |
+|:-----------:|----------------------------------------------:|--------------------------------------------:|
 | 05          | 470                                           | 401                                         |
-| 06          |                                               |                                             |
-| 07          |                                               |                                             |
-| 08          |                                               |                                             |
-| 09          |                                               |                                             |
 | 10          | 103                                           |                                             |
 | 11          |  35m/28m(create/update separate)              |  17                                         |
 | 12          | 214                                           | 196                                         |
