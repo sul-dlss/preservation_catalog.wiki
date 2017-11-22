@@ -1,5 +1,7 @@
 # Seeding the Catalog
 
+***
+
 ## (Template) Run started 20xx-xx-xx
 
 (Description of what is diff since last run and what is NOT included but is in progress)
@@ -53,8 +55,9 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 ### Profiling
 
-
 ## (End Template)
+
+***
 
 ## Run started 2017-11-21
 
@@ -76,6 +79,8 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages.
 | 9 | 39,532 | 769 | 38,763 | 1.9 |
 
 root 9:  all 769 errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
+
+***
 
 ## Run started 2017-11-18
 
@@ -177,6 +182,8 @@ Sort by: self_time
 
 ```
 
+***
+
 ## Run started  2017-11-15 (Storage root 11 only)
 
 test run on smallest root, with profiling and an early iteration of moab validation hooked up (which was too strict, see sul-dlss/moab-versioning#89)
@@ -236,6 +243,7 @@ lib/nokogiri/xml/document.rb:271)
   0.59      5.211     5.211     0.000     0.000   369596   <Module::FileTest>#size
 ```
 
+***
 
 ## Run started 2017-11-05
 
@@ -276,6 +284,8 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 SELECT "endpoints"."endpoint_name", min(preserved_copies.created_at), max(preserved_copies.created_at), (max(preserved_copies.created_at)-min(preserved_copies.created_at)), count(preserved_copies.id), round(avg(preserved_copies.size)) FROM "endpoints" INNER JOIN "preserved_copies" ON "preserved_copies"."endpoint_id" = "endpoints"."id" GROUP BY "endpoints"."endpoint_name" ORDER BY endpoint_name asc
 ```
 
+***
+
 ## Seeding/Updating the DB 2017-10-?
 
 When we were combining "seeding" and "check_existence" into a single job;  before moab validation hooked up
@@ -296,6 +306,8 @@ When we were combining "seeding" and "check_existence" into a single job;  befor
 | 12           | 172,858  |   4,800,348 |  57    | 585                       | 
 | 13           |  31,807  |     742,950 |   7    | 121                       | 
 
+
+***
 
 ## This is the old benchmarking code without Logging statements and without the ``` seed.catalog ```. 
 
