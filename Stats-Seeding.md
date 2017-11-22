@@ -67,7 +67,8 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages.
 * storage roots 08, 09 (xxx moabs in total)
 * deployed code was overwrite-settings (at 25306912) (to allow for single storage root without changed shared_configs
 * prov logging disabled
-* 09: started Sat, 2017-11-22T00:44:48Z; finished 2017-11-22T01:41:42Z (run time of 56:53)
+* root 9: started Tues, 2017-11-22T00:44:48Z; finished 2017-11-22T01:41:42Z (run time of 56:53)
+* roots 7, 8: started Tues 2017-11-22T03:29:49Z; finished 2017-11- (run time of )
 * prod VM (5 GB RAM, 5 CPUs)
 
 ### Invalid Moabs
@@ -76,11 +77,21 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages.
 
 | Storage root | total number of moabs | invalid |   ok   | % invalid |
 |:------------:| --------:|--------:|-------:|----------:|
-| 7 |
+| 7 | 108,799 | 19,522 | 89,277 | 18.0 |
 | 8 |
 | 9 | 39,532 | 769 | 38,763 | 1.9 |
 
-root 9:  all 769 errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
+- root 7:
+- root 8:
+- root 9:  all 769 errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
+
+### Performance Data
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 7 | 2017-11-22T03:29:49Z | 2017-11-22T12:55:15Z | 9:25:26 | 108,799 | 2.9 | 263 |
+| 8 | 2017-11-22T12:55:18Z | 2017-11-22T | 
+| 9 | 2017-11-22T00:44:48Z | 2017-11-22T01:41:42Z | 56:53 | 39,532 | 1.9 | 660 |
 
 ***
 
