@@ -99,8 +99,8 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 | 10 | 53,407 | 39 | 53,368 |
 | 11 | 9,122 | 0 | 9,122 | 0 |
 | 12 | 172,858 | 30 | 172,828 |
-| 13 | 83,955 | x | x |
-| 14 | 21,127 | x | x |
+| 13 | 83,955 | 0 | 83,955 | 0 |
+| 14 | 21,127 | 0 | 21,127 | 0 |
 
 ##### to get valid and invalid moab counts by endpoint
 from rails console:
