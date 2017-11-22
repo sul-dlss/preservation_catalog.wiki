@@ -81,9 +81,9 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages.
 | 8 |
 | 9 | 39,532 | 769 | 38,763 | 1.9 |
 
-- root 7:
+- root 7:  all errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
 - root 8:
-- root 9:  all 769 errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
+- root 9:  all errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
 
 ### Performance Data
 
