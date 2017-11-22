@@ -52,7 +52,7 @@ from rails console:
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
 
-### Profiling
+#### Profiling
 
 ## (End Template)
 
@@ -78,9 +78,7 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages fo
 | 8 | 64,019 | 9,147 | 54,872 | 14.3 |
 | 9 | 39,532 | 769 | 38,763 | 1.9 |
 
-- root 7:  all errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
-- root 8:
-- root 9:  all errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
+- root 7, 8, 9:  all errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
 
 ### Performance Data
 
@@ -91,6 +89,7 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages fo
 | 9 | 2017-11-22T00:44:48Z | 2017-11-22T01:41:42Z | 56:53 | 39,532 | 1.9 | 660 |
 
 ***
+***
 
 ## Run started 2017-11-18
 
@@ -99,8 +98,7 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 * storage roots 02 through 13 (1150471 moabs in total)
 * deployed code was moab-to-catalog-touchups branch (at 433cb2a3)
 * prov logging disabled
-* started Sat, 2017-11-18 08:36:14 UTC
-* finished Tues 2017-11-22 01:20:17 UTC  (for a total run time of < 4 days)
+* started Sat, 2017-11-18T08:36:14Z, finished Tues 2017-11-22T01:20:17Z  (total run time of < 4 days)
 * stage VM (5 GB RAM, 5 CPUs)
 
 ### Invalid Moabs
@@ -132,7 +130,7 @@ PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.stor
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
-|:------------:| --------------------:|-------------------------:|-------------:|----------------:|-----------------:|----------------------:|
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 2 | 2017-11-18T08:36:14Z | 2017-11-19T01:48:55Z | 17:12:40 | 132,718 | 5.2 | 242 |
 | 3 | 2017-11-19T01:48:59Z | 2017-11-19T12:25:01Z | 10:36:02 | 116,884 | 2.8 | 185 |
 | 4 | 2017-11-19T12:25:07Z | 2017-11-19T20:26:41Z | 8:01:35 | 129,243 | 2.0 | 212 |
@@ -147,14 +145,13 @@ PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.stor
 | 13 | 2017-11-21T22:15:36Z | 2017-11-22T00:35:09Z | 2:19:32 | 83,955 | 1.3 | 643 |
 | 14 | 2017-11-22T00:35:09Z | 2017-11-22T01:20:17Z | 45:08 | 21,127 | 1.0 | 299 |
 
-
 ##### to get storage root performance data
 from rails console:
 ```ruby
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
 
-### Profiling
+#### Profiling
 
 top resource users:
 
@@ -193,16 +190,16 @@ Sort by: self_time
 ```
 
 ***
+***
 
 ## Run started  2017-11-15 (Storage root 11 only)
 
 test run on smallest root, with profiling and an early iteration of moab validation hooked up (which was too strict, see sul-dlss/moab-versioning#89)
 
-* storage roots 11 only (9,122 moabs)
+* storage root 11 only (9,122 moabs)
 * deployed code was master (eb0b1914ce1e37c8b8cd877020c1e412396c747d)
 * prov logging disabled
-* started Wed, 2017-11-15 02:08:32
-* finished Wed, 2017-11-15 02:23:12   (for a total run time of 15 min)
+* started Wed, 2017-11-15 02:08:32, finished Wed, 2017-11-15 02:23:12 (run time of 15 min)
 * stage VM (5 GB RAM, 5 CPUs)
 
 ### Invalid moabs
@@ -220,7 +217,7 @@ This was about 3X faster on disk 11 than the prior seeding run was.
 |:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
 | 11 | 2017-11-15T02:08:32 | 2017-11-15T02:23:12 | 00:14:40 | 9,122 | 313 |
 
-### Profiling
+#### Profiling
 
 top resource users:
 
@@ -254,6 +251,7 @@ lib/nokogiri/xml/document.rb:271)
 ```
 
 ***
+***
 
 ## Run started 2017-11-05
 
@@ -267,7 +265,6 @@ Moab validation not hooked up yet.
 * ran on our prod VM (5 GB RAM, 5 CPUs)
 
 ### Performance Data
-
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab size (in MB) |
 |:------------:| ------------:|---------------:|-------------:|----------------:|----------------------:|
