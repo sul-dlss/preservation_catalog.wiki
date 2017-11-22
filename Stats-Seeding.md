@@ -56,6 +56,27 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 ## (End Template)
 
+## Run started 2017-11-21
+
+Moab-versioning gem v3.0.0 used; logging specific validation failure messages.
+
+* storage roots 08, 09 (xxx moabs in total)
+* deployed code was overwrite-settings (at 25306912) (to allow for single storage root without changed shared_configs
+* prov logging disabled
+* 09: started Sat, 2017-11-22T00:44:48Z; finished 2017-11-22T01:41:42Z (run time of 56:53)
+* prod VM (5 GB RAM, 5 CPUs)
+
+### Invalid Moabs
+
+35,410 / 1,173,860 total ;  approx 3% of moabs coming up invalid.  
+
+| Storage root | total number of moabs | invalid |   ok   | % invalid |
+|:------------:| --------:|--------:|-------:|----------:|
+| 8 | 64,019 | 9,147 | 54,872 | 14.3 |
+| 9 | 39,532 | 769 | 38,763 | 1.9 |
+
+root 9:  all 769 errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
+
 ## Run started 2017-11-18
 
 Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing specific validation failure messages yet.
