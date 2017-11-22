@@ -22,33 +22,18 @@ xxx invalid Moabs out of xxx total;  approx xx% of moabs coming up invalid.
 | 2 | 132,718 | 1 | 132,717 |
 
 
-##### to get invalid moab counts
+##### Queries
 from rails console:
 ```ruby
+# to get invalid moab counts
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
-```
-
-##### to get valid moab counts
-from rails console:
-```ruby
+# to get valid moab counts
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
-```
-
-##### to get invalid moab counts by endpoint
-from rails console:
-```ruby
+# to get invalid moab counts by endpoint
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").group('statuses.status_text, endpoints.storage_location').order('statuses.status_text asc, endpoints.storage_location asc').pluck('statuses.status_text, endpoints.storage_location, count(preserved_objects.druid)')
-```
-
-##### to get valid and invalid moab counts by endpoint
-from rails console:
-```
+# to get valid and invalid moab counts by endpoint
 PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.storage_location', 'statuses.status_text').order('endpoints.storage_location asc, statuses.status_text asc').pluck('endpoints.storage_location, statuses.status_text, count(preserved_objects.druid)')
-```
-
-##### to get invalid moab druids for a particular endpoint
-from rails console:
-```ruby
+# to get invalid moab druids for a particular endpoint
 PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok' and endpoints.storage_location = '/services-disk02/sdr2objects'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').first(20)
 ```
 
