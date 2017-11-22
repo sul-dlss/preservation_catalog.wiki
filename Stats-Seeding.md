@@ -6,22 +6,21 @@
 
 (Description of what is diff since last run and what is NOT included but is in progress)
 
-* storage roots xx through xx (xxx moabs in total)
 * deployed xxxx branch (at 433cb2a3)
+* storage roots xx through xx (xxx moabs in total)
 * prov logging disabled/enabled
-* started xxx, 20xx-xx-xx xx:xx:xx UTC (or local time)
-* finished xxx 20xx-xx-xx   (for a total run time of xx days)
+* started xxx, 20xx-xx-xxTxx:xx:xxZ (or local time), finished xxx 20xx-xx-xxTxx:xx:xxZ (for a total run time of xx days)
 * stage/prod VM (5 GB RAM, 5 CPUs)
 
 ### Invalid Moabs
 
-xxx invalid Moabs out of xxx total;  approx xx% of moabs coming up invalid.  
+xxx invalid Moabs out of xxx total;  approx xx% of moabs invalid.  
 
 (Example:)
 
 | Storage root | total number of moabs | invalid |   ok   | % invalid |
 |:------------:| ---------------------:|--------:|-------:|----------:|
-| 2 | 132,718 | 1 | 132,717 |
+| 2 | 132,718 | 1 | 132,717 | 0.0 |
 
 
 ##### Queries
@@ -67,7 +66,7 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages fo
 * storage roots 7, 8, 9
 * deployed code was overwrite-settings (at 25306912) (to allow for single storage root without changed shared_configs
 * root 9: started Tues, 2017-11-22T00:44:48Z; finished 2017-11-22T01:41:42Z (run time of 56:53)
-* roots 7, 8: started Tues 2017-11-22T03:29:49Z; finished 2017-11- (run time of )
+* roots 7, 8: started Tues 2017-11-22T03:29:49Z; finished 2017-11-22T17:19:24Z (run time of 14 hours)
 * prov logging disabled
 * prod VM (5 GB RAM, 5 CPUs)
 
@@ -76,7 +75,7 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages fo
 | Storage root | total number of moabs | invalid |   ok   | % invalid |
 |:------------:| --------:|--------:|-------:|----------:|
 | 7 | 108,799 | 19,522 | 89,277 | 18.0 |
-| 8 |
+| 8 | 64,019 | 9,147 | 54,872 | 14.3 |
 | 9 | 39,532 | 769 | 38,763 | 1.9 |
 
 - root 7:  all errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
@@ -88,7 +87,7 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages fo
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 7 | 2017-11-22T03:29:49Z | 2017-11-22T12:55:15Z | 9:25:26 | 108,799 | 2.9 | 263 |
-| 8 | 2017-11-22T12:55:18Z | 2017-11-22T | 
+| 8 | 2017-11-22T12:55:18Z | 2017-11-22T17:19:24Z | 4:24:06 | 64,019 | 2.8 | 399 |
 | 9 | 2017-11-22T00:44:48Z | 2017-11-22T01:41:42Z | 56:53 | 39,532 | 1.9 | 660 |
 
 ***
