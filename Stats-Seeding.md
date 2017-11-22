@@ -62,18 +62,16 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 ## Run started 2017-11-21
 
-Moab-versioning gem v3.0.0 used; logging specific validation failure messages.
+Moab-versioning gem v3.0.0 used; logging specific validation failure messages for select roots.
 
-* storage roots 08, 09 (xxx moabs in total)
+* storage roots 7, 8, 9
 * deployed code was overwrite-settings (at 25306912) (to allow for single storage root without changed shared_configs
-* prov logging disabled
 * root 9: started Tues, 2017-11-22T00:44:48Z; finished 2017-11-22T01:41:42Z (run time of 56:53)
 * roots 7, 8: started Tues 2017-11-22T03:29:49Z; finished 2017-11- (run time of )
+* prov logging disabled
 * prod VM (5 GB RAM, 5 CPUs)
 
 ### Invalid Moabs
-
-35,410 / 1,173,860 total ;  approx 3% of moabs coming up invalid.  
 
 | Storage root | total number of moabs | invalid |   ok   | % invalid |
 |:------------:| --------:|--------:|-------:|----------:|
