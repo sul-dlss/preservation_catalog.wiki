@@ -99,9 +99,8 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 | 10 | 53,407 | 39 | 53,368 |
 | 11 | 9,122 | 0 | 9,122 | 0 |
 | 12 | 172,858 | 30 | 172,828 |
-| 13 |  | x | x |
-| 14 |  | x | x |
-
+| 13 | 83,955 | x | x |
+| 14 | 21,127 | x | x |
 
 ##### to get valid and invalid moab counts by endpoint
 from rails console:
@@ -125,8 +124,9 @@ PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.stor
 | 10 | 2017-11-21 07:00:15 UTC | 2017-11-21 08:30:00 UTC | 01:29:44 | 53,407 | 2.8 | 394 |
 | 11 | 2017-11-21 08:30:02 UTC | 2017-11-21 09:15:37 UTC | 00:45:35 | 9,122 | 2.7 | 313 |
 | 12 | 2017-11-21 09:15:40 UTC | 2017-11-21 22:15:36 UTC | 12:59:56 | 172,858 | 1.5 | 284 |
-| 13 | 2017-11-21 22:15:36 UTC |
-| 14 |
+| 13 | 2017-11-21 22:15:36 UTC | 2017-11-22 00:35:09 UTC | 02:19:32 | 83,955 | 1.3 | 643 |
+| 14 | 2017-11-22 00:35:09 UTC | 2017-11-22 01:20:17 UTC | 00:45:08 | 21,127 | 1.0 | 299 |
+
 
 ##### to get storage root performance data
 from rails console:
