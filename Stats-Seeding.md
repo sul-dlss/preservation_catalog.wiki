@@ -64,26 +64,26 @@ Moab validation hooked up; moab-versioning gem v3.0.0 used.  Not capturing speci
 * deployed code was moab-to-catalog-touchups branch (at 433cb2a3)
 * prov logging disabled
 * started Sat, 2017-11-18 08:36:14 UTC
-* finished 2017-11-xx   (for a total run time of xx days)
+* finished Tues 2017-11-22 01:20:17 UTC  (for a total run time of < 4 days)
 * stage VM (5 GB RAM, 5 CPUs)
 
 ### Invalid Moabs
 
-;  approx 4% of moabs coming up invalid.  
+35,410 / 1,173,860 total ;  approx 3% of moabs coming up invalid.  
 
 | Storage root | total number of moabs | invalid |   ok   | % invalid |
 |:------------:| ---------------------:|--------:|-------:|----------:|
-| 2 | 132,718 | 1 | 132,717 | 0 |
-| 3 | 116,884 | 5,412 | 111,472 |
-| 4 | 129,243 | 127 | 129,116 |
-| 5 | 153,504 | 363 | 153,141 |
+| 2 | 132,718 | 1 | 132,717 | 0.0 |
+| 3 | 116,884 | 5,412 | 111,472 | 4.6 |
+| 4 | 129,243 | 127 | 129,116 | 0.1 |
+| 5 | 153,504 | 363 | 153,141 | 0.2 |
 | 6 | 88,692 | 0 | 88,692 | 0 |
-| 7 | 108,799 | 19,522 | 89,277 |
-| 8 | 64,019 | 9,147 | 54,872 |
-| 9 | 39,532 | 769 | 38,763 |
-| 10 | 53,407 | 39 | 53,368 |
+| 7 | 108,799 | 19,522 | 89,277 | 18.0 |
+| 8 | 64,019 | 9,147 | 54,872 | 14.3 |
+| 9 | 39,532 | 769 | 38,763 | 1.9 |
+| 10 | 53,407 | 39 | 53,368 | 0.1 |
 | 11 | 9,122 | 0 | 9,122 | 0 |
-| 12 | 172,858 | 30 | 172,828 |
+| 12 | 172,858 | 30 | 172,828 | 0.0 |
 | 13 | 83,955 | 0 | 83,955 | 0 |
 | 14 | 21,127 | 0 | 21,127 | 0 |
 
