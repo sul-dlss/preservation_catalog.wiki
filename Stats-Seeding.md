@@ -58,6 +58,7 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 ## (End Template)
 
 ***
+***
 
 ## Run started 2017-11-21
 
@@ -75,7 +76,8 @@ Moab-versioning gem v3.0.0 used; logging specific validation failure messages.
 
 | Storage root | total number of moabs | invalid |   ok   | % invalid |
 |:------------:| --------:|--------:|-------:|----------:|
-| 8 | 64,019 | 9,147 | 54,872 | 14.3 |
+| 7 |
+| 8 |
 | 9 | 39,532 | 769 | 38,763 | 1.9 |
 
 root 9:  all 769 errors the same: `Invalid moab, validation errors: ["Should only contain files, but directories were present in the content directory"]`
