@@ -72,7 +72,7 @@ Moab-versioning branch content-sub-dirs (off v4.0.0) to allow data/content to ha
 
 ### Invalid Moabs
 
-x / x total ;  approx x% of moabs coming up invalid.  
+1 invalid out of 1,173,994 total 
 
 | Storage root | total number of moabs | invalid |   ok   | % invalid |
 |:------------:| --------:|--------:|-------:|----------:|
