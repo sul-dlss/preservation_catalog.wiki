@@ -76,8 +76,23 @@ x / x total ;  approx x% of moabs coming up invalid.
 
 | Storage root | total number of moabs | invalid |   ok   | % invalid |
 |:------------:| --------:|--------:|-------:|----------:|
-| x | xx | x | x | x |
+| 2 | 132,718 | 1 | 132,717 | 0.0 |
+| 3 | 116,884 | 0 | 116,884 | 0.0 |
+| 4 | 129,243 | 0 | 129,243 | 0.0 |
+| 5 | 153,504 | 0 | 153,504 | 0.0 |
+| 6 | 88,692 | 0 | 88,692 | 0.0 |
+| 7 | 108,799 | 0 | 108,799 | 0.0 |
+| 8 | 64,019 | 0 | 64,019 | 0.0 |
+| 9 | 39,532 | 0 | 39,532 | 0.0 |
+| 10 | 53,407 | 0 | 53,407 | 0.0 |
+| 11 | 9,122 | 0 | 9,122 | 0.0 |
+| 12 | 172,858 | 0 | 172,858 | 0.0 |
+| 13 | 83,955 | 0 | 83,955 | 0.0 |
+| 14 | 21,262 | 0 | 21,262 | 0.0 |
 
+```
+PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.storage_location', 'statuses.status_text').order('endpoints.storage_location asc, statuses.status_text asc').pluck('endpoints.storage_location, statuses.status_text, count(preserved_objects.druid)')
+```
 
 ### Performance Data
 
