@@ -112,7 +112,9 @@ PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.stor
 | 13 | 2017-11-26T04:37:32Z | 2017-11-26T06:35:23Z | 1:57:50 | 83,955 | 1.3 | 643 |
 | 14 | 2017-11-26T06:35:23Z | 2017-11-26T06:55:18Z | 19:56 | 21,262 | 1.0 | 300 |
 
-```Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')```
+```
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
 
 #### Profiling
 
