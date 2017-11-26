@@ -90,6 +90,8 @@ Moab-versioning branch content-sub-dirs (off v4.0.0) to allow data/content to ha
 | 13 | 83,955 | 0 | 83,955 | 0.0 |
 | 14 | 21,262 | 0 | 21,262 | 0.0 |
 
+from rails console:
+
 ```
 PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.storage_location', 'statuses.status_text').order('endpoints.storage_location asc, statuses.status_text asc').pluck('endpoints.storage_location, statuses.status_text, count(preserved_objects.druid)')
 ```
@@ -112,11 +114,60 @@ PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.stor
 | 13 | 2017-11-26T04:37:32Z | 2017-11-26T06:35:23Z | 1:57:50 | 83,955 | 1.3 | 643 |
 | 14 | 2017-11-26T06:35:23Z | 2017-11-26T06:55:18Z | 19:56 | 21,262 | 1.0 | 300 |
 
+from rails console:
+
 ```
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
 
 #### Profiling
+
+```
+Measure Mode: wall_time
+Thread ID: 14471200
+Fiber ID: 33670400
+Total: 289024.825784
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 68.24  197217.815 197217.815     0.000     0.000 30482684   Dir#each
+
+  6.31  19012.964 18242.854     0.000   770.110  1173995   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  5.20  15046.796 15041.444     0.000     5.352 31656679   <Class::Dir>#open
+
+  3.96  11446.636 11446.636     0.000     0.000  1173994   IO#eof?
+      called from:
+          <Class::Nokogiri::XML::Document>#empty_doc? (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/nokogiri-1.8.1/lib/nokogiri/xml/document.rb:271)
+
+  2.33   6747.637  6747.637     0.000     0.000 10565973   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  0.50   1451.872  1451.872     0.000     0.000 61432167   <Module::FileTest>#directory?
+
+  0.25    719.018   719.018     0.000     0.000 38216197   <Class::File>#directory?
+
+  0.24    697.943   697.943     0.000     0.000  1173994   File#initialize
+
+  0.22    631.872   631.872     0.000     0.000 64805130   <Class::File>#lstat
+
+  0.19    566.721   550.138     0.000    16.584 128792061   <Class::File>#join
+      called from:
+          Moab::StorageObjectValidator#check_required_manifest_files (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/bundler/gems/moab-versioning-0e91f4544d53/lib/moab/storage_object_validator.rb:245)
+          Moab::StorageObjectValidator#check_data_directory (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/bundler/gems/moab-versioning-0e91f4544d53/lib/moab/storage_object_validator.rb:130)
+          Moab::StorageObjectValidator#check_metadata_dir_files_only (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/bundler/gems/moab-versioning-0e91f4544d53/lib/moab/storage_object_validator.rb:174)
+          Moab::StorageObjectValidator#check_optional_content_dir (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/bundler/gems/moab-versioning-0e91f4544d53/lib/moab/storage_object_validator.rb:152)
+          Moab::StorageObjectValidator#latest_manifest_inventory (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/bundler/gems/moab-versioning-0e91f4544d53/lib/moab/storage_object_validator.rb:261)
+
+  0.18    914.314   533.037     0.000   381.277 95094136   ActiveRecord::QueryMethods#default_value_for
+      defined at:
+          /opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:1180
+      called from:
+          ActiveRecord::QueryMethods#get_value (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:922)
+```
 
 ***
 ***
