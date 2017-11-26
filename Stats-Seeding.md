@@ -67,7 +67,7 @@ Moab-versioning branch content-sub-dirs (off v4.0.0) to allow data/content to ha
 * storage roots 02 through 14 ()
 * deployed code was content-sub-dirs branch (at 6292cd3)
 * prov logging disabled
-* started Wed, 2017-11-22T22:38:14Z, finished   (total run time of < x days)
+* started Wed, 2017-11-22T22:38:14Z, finished 2017-11-26T06:55:18Z  (total run time of ~ 3.3 days)
 * stage VM (5 GB RAM, 5 CPUs)
 
 ### Invalid Moabs
@@ -98,7 +98,21 @@ PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.stor
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
-| 7 | 2017-11-22T03:29:49Z | 2017-11-22T12:55:15Z | 9:25:26 | 108,799 | 2.9 | 263 |
+| 2 | 2017-11-22T22:38:17Z | 2017-11-23T15:58:39Z | 17:20:22 | 132,718 | 5.2 | 242 |
+| 3 | 2017-11-23T15:58:43Z | 2017-11-24T02:08:30Z | 10:09:47 | 116,884 | 2.8 | 185 |
+| 4 | 2017-11-24T02:08:36Z | 2017-11-24T10:30:34Z | 8:21:58 | 129,243 | 2.0 | 198 |
+| 5 | 2017-11-24T10:30:41Z | 2017-11-24T19:24:26Z | 8:53:45 | 153,504 | 1.4 | 199 |
+| 6 | 2017-11-24T19:24:32Z | 2017-11-25T01:54:09Z | 6:29:37 | 88,692 | 2.1 | 366 |
+| 7 | 2017-11-25T01:54:16Z | 2017-11-25T12:02:44Z | 10:08:27 | 108,799 | 2.9 | 263 |
+| 8 | 2017-11-25T12:02:45Z | 2017-11-25T15:51:35Z | 3:48:50 | 64,019 | 2.8 | 399 |
+| 9 | 2017-11-25T15:51:36Z | 2017-11-25T16:59:23Z | 1:07:47 | 39,532 | 1.9 | 660 |
+| 10 | 2017-11-25T16:59:24Z | 2017-11-25T18:12:57Z | 1:13:33 | 53,407 | 2.8 | 394 |
+| 11 | 2017-11-25T18:12:59Z | 2017-11-25T18:53:52Z | 40:53 | 9,122 | 2.7 | 313 |
+| 12 | 2017-11-25T18:53:55Z | 2017-11-26T04:37:32Z | 9:43:37 | 172,858 | 1.5 | 284 |
+| 13 | 2017-11-26T04:37:32Z | 2017-11-26T06:35:23Z | 1:57:50 | 83,955 | 1.3 | 643 |
+| 14 | 2017-11-26T06:35:23Z | 2017-11-26T06:55:18Z | 19:56 | 21,262 | 1.0 | 300 |
+
+```Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')```
 
 #### Profiling
 
