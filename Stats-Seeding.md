@@ -57,6 +57,52 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 (see shared/log/seed_from_disk[timestamp]-flat.txt )
 
 ## (End Template)
+***
+***
+## Run started 2017-11-29 to get druids of Moabs with subdirs in content dir
+* storage roots 3,4,5,7,8,9 -- the only ones where we still need the list of druids
+* deployed code was master branch (at d1e89b1)
+  * no more double checks for object existence
+  * still doing table lookups for status and preservation policy
+* prov logging disabled
+* log level "info" (not "debug")
+* started Wed, 2017-11-22T22:38:14Z, finished 2017-11-26T06:55:18Z  (total run time of ~ 3.3 days)
+* stage VM (5 GB RAM, 5 CPUs)
+
+### Invalid Moabs
+
+x invalid out of xx total 
+
+| Storage root | total number of moabs | invalid |   ok   | % invalid |
+|:------------:| --------:|--------:|-------:|----------:|
+| 3 |  | 0 |  |  |
+| 4 |  | 0 |  |  |
+| 5 |  | 0 |  |  |
+| 7 |  | 0 |  |  |
+| 8 |  | 0 |  |  |
+| 9 |  | 0 |  |  |
+
+from rails console:
+
+```
+PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.storage_location', 'statuses.status_text').order('endpoints.storage_location asc, statuses.status_text asc').pluck('endpoints.storage_location, statuses.status_text, count(preserved_objects.druid)')
+```
+### Performance Data
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 3 | 2017-11-29 |  |  |  |  |  |
+| 4 | 2017-11-29 |  |  |  |  |  |
+| 5 | 2017-11-29 |  |  |  |  |  |
+| 7 | 2017-11-29 |  |  |  |  |  |
+| 8 | 2017-11-29 |  |  |  |  |  |
+| 9 | 2017-11-29 |  |  |  |  |  |
+
+from rails console:
+
+```
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
 
 ***
 ***
@@ -64,7 +110,7 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 Moab-versioning branch content-sub-dirs (off v4.0.0) to allow data/content to have sub-dirs.  Logging validation errors;  hoping there are none (well, we know of the one on storage_root 2).
 
-* storage roots 02 through 14 ()
+* storage roots 02 through 14
 * deployed code was content-sub-dirs branch (at 6292cd3)
 * prov logging disabled
 * started Wed, 2017-11-22T22:38:14Z, finished 2017-11-26T06:55:18Z  (total run time of ~ 3.3 days)
