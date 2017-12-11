@@ -12,32 +12,6 @@
 * started xxx, 20xx-xx-xxTxx:xx:xxZ (or local time), finished xxx 20xx-xx-xxTxx:xx:xxZ (for a total run time of xx days)
 * stage/prod VM (5 GB RAM, 5 CPUs)
 
-### Invalid Moabs
-
-xxx invalid Moabs out of xxx total;  approx xx% of moabs invalid.  
-
-(Example:)
-
-| Storage root | total number of moabs | invalid |   ok   | % invalid |
-|:------------:| ---------------------:|--------:|-------:|----------:|
-| 2 | 132,718 | 1 | 132,717 | 0.0 |
-
-
-##### Queries
-from rails console:
-```ruby
-# to get invalid moab counts
-PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
-# to get valid moab counts
-PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').count
-# to get invalid moab counts by endpoint
-PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text = 'ok'").group('statuses.status_text, endpoints.storage_location').order('statuses.status_text asc, endpoints.storage_location asc').pluck('statuses.status_text, endpoints.storage_location, count(preserved_objects.druid)')
-# to get valid and invalid moab counts by endpoint
-PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
-# to get invalid moab druids for a particular endpoint
-PreservedCopy.joins(:preserved_object, :endpoint, :status).where("statuses.status_text != 'ok' and endpoints.storage_location = '/services-disk02/sdr2objects'").pluck('statuses.status_text, preserved_objects.druid, endpoints.storage_location').first(20)
-```
-
 ### Performance Data
 
 (Example):
@@ -56,7 +30,26 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 (see shared/log/seed_from_disk[timestamp]-flat.txt )
 
+### Invalid Moabs
+
+xxx invalid Moabs out of xxx total;  approx xx% of moabs invalid.  
+
+(Example:)
+
+| Storage root | total number of moabs | invalid |   ok   | % invalid |
+|:------------:| ---------------------:|--------:|-------:|----------:|
+| 2 | 132,718 | 1 | 132,717 | 0.0 |
+
+
+##### Queries
+from rails console:
+```ruby
+# to get valid and invalid moab counts by endpoint
+PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+```
+
 ## (End Template)
+
 ***
 ***
 ## Run started 2017-12-07 on PROD
@@ -94,7 +87,7 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 ```
 ### Invalid Moabs
 
-x invalid out of xx total 
+1 invalid out of 1,176,721 total 
 
 from rails console:
 
