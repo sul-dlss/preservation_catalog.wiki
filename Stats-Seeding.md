@@ -59,6 +59,43 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 ## (End Template)
 ***
 ***
+## Run started 2017-12-07 on PROD
+* deployed code was master branch = v0.1.0 (at 9ff6b7f)
+  * no more double checks for object existence
+  * no more db lookups for status and preservation policy
+* prov logging disabled
+* log level "info" (not "debug")
+* started Wed, 2017-11-22T22:38:14Z, finished 2017-11-26T06:55:18Z  (total run time of ~ 3.3 days)
+* PROD VM (5 GB RAM, 5 CPUs)
+
+### Performance Data
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 3 | 2017-11-29T23:00:39Z | 2017-11-30T08:37:12Z | 9:36:32 | 116,884 | 2.8 | 185 |
+| 4 | 2017-11-30T08:37:17Z | 2017-11-30T16:14:32Z | 7:37:15 | 129,243 | 2.0 | 212 |
+| 5 | 2017-11-30T16:14:36Z | 2017-12-01T00:15:33Z | 8:00:57 | 153,504 | 1.4 | 199 |
+| 7 | 2017-12-01T00:15:35Z | 2017-12-01T09:32:33Z | 9:16:58 | 108,799 | 2.9 | 263 |
+| 8 | 2017-12-01T09:32:35Z | 2017-12-01T14:44:34Z | 5:11:59 | 64,019 | 2.8 | 399 |
+| 9 | 2017-12-01T14:44:35Z | 2017-12-01T15:36:05Z | 51:30 | 39,532 | 1.9 | 660 |
+
+from rails console:
+
+```
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
+### Invalid Moabs
+
+x invalid out of xx total 
+
+from rails console:
+
+```
+PreservedCopy.joins(:preserved_object, :endpoint, :status).group('endpoints.storage_location', 'statuses.status_text').order('endpoints.storage_location asc, statuses.status_text asc').pluck('endpoints.storage_location, statuses.status_text, count(preserved_objects.druid)')
+```
+
+***
+***
 ## Run started 2017-11-29 to get druids of Moabs with subdirs in content dir
 * storage roots 3,4,5,7,8,9 -- the only ones where we still need the list of druids
 * deployed code was master branch (at d1e89b1)
