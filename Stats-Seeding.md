@@ -53,8 +53,8 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ***
 ***
 ## Run started 2017-12-07 on PROD
+* 1,176,721 moabs on storage roots 2-14.  1 invalid.
 * deployed code was master branch = v0.1.0 (at 9ff6b7f)
-  * no more double checks for object existence
   * no more db lookups for status and preservation policy
 * log level "info" (not "debug")
 * prov logging disabled
