@@ -69,6 +69,7 @@ First try of M2C existence_check code!
 
 | Storage root | total number of moabs | ok status | expected_vers_not_found_on_storage status |
 |:------------:| ---------------------:|--------:|-------:|
+| 11 | 9,122 | 9,122 | 0 |
 | 14 | 30,978 | 30,466 | 512 |
 
 ##### from rails console
@@ -88,6 +89,7 @@ Counts for:
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 11 | 2017-12-13T01:29:32Z | 2017-12-13T01:57:36Z | 28:03 | 9,122 | 2.7 | 313 |
 | 14 | 2017-12-13T00:42:12Z | 2017-12-13T01:12:49Z | 30:37 | 30,978 | 1.0 | 546 |
 
 ##### from rails console
@@ -131,6 +133,10 @@ Sort by: self_time
       called from:
           ActiveRecord::QueryMethods#get_value (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:922)
 ```
+
+##### Storage Root 11
+
+
 
 ***
 ***
