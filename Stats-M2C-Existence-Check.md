@@ -137,6 +137,35 @@ Sort by: self_time
 
 ##### Storage Root 11
 
+Measure Mode: wall_time
+Thread ID: 3674140
+Fiber ID: 30348380
+Total: 1684.917703
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 65.55   1104.426  1104.426     0.000     0.000   146481   Dir#each
+
+  9.62    162.124   162.124     0.000     0.000   155603   <Class::Dir>#open
+
+  5.56    103.659    93.658     0.000    10.001     9122   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  2.21     37.296    37.296     0.000     0.000    45625   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  1.10     18.520    18.520     0.000     0.000   488443   <Module::FileTest>#directory?
+
+  0.50     11.616     8.341     0.000     3.274   483653  *Concurrent::Map#fetch
+      defined at:
+          /opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/concurrent-ruby-1.0.5/lib/concurrent/map.rb:118
+      called from:
+          ActiveRecord::ConnectionAdapters::ConnectionHandler#retrieve_connection_pool (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/connection_adapters/abstract/connection_pool.rb:958)
+          Concurrent::Map#fetch_or_store (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/concurrent-ruby-1.0.5/lib/concurrent/map.rb:131)
+
+  0.40      6.822     6.822     0.000     0.000    27369   PG::Connection#exec_prepared
 
 
 ***
