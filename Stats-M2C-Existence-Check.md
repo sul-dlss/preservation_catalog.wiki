@@ -69,3 +69,34 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 
 ***
 ***
+
+## (Template) Run started 2017-12-12
+
+First try of M2C existence_check code!
+
+* deployed Branch 284-check-exist-in-poh_rebased (at f9571e4)
+* storage roots 14, then 11 (xxx moabs in total)
+* prov logging disabled/enabled
+* disk 14 started Tues 2017-12-13T00:42:12Z, finished Tues 2017-12-13T01:12:51Z (total run time of ~30 min)
+* stage VM (5 GB RAM, 5 CPUs)
+
+### Performance Data
+
+(Example):
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 14 | 2017-12-13T00:42:12Z | 2017-12-13T01:12:49Z | 30:37 | 30,978 | 1.0 | 546 |
+
+##### to get this data
+from rails console:
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
+
+#### Profiling
+
+(see shared/log/profiler_flat_check_existence_for_dir[timestamp]-flat.txt)
+
+***
+***
