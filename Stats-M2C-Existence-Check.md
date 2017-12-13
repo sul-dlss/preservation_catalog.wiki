@@ -20,8 +20,7 @@
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 2 | 2017-11-18T08:36:14Z | 2017-11-19T01:48:55Z | 17:12:40 | 132,718 | 5.2 | 242 |
 
-##### to get this data
-from rails console:
+##### to get this data from rails console
 ```ruby
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
@@ -30,11 +29,12 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 (see shared/log/profiler_flat_check_existence_for_dir[timestamp]-flat.txt)
 
-### Check Log Results:  Version Matched vs. Version Updated vs. Catalog entry Created
+### Information from Log
 
-Logs:
-
-xxx invalid Moabs out of xxx total;  approx xx% of moabs invalid.  
+Counts for:
+- Version Matched 
+- Version Updated 
+- Catalog entry Created
 
 ### Status Info from Catalog
 
@@ -45,7 +45,7 @@ xxx invalid Moabs out of xxx total;  approx xx% of moabs invalid.
 | 14 | 30,978 | 30,466 | 512 |
 
 
-##### Query from rails console:
+##### Query from rails console
 ```ruby
 # to get valid and invalid moab counts by endpoint
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
@@ -65,17 +65,24 @@ First try of M2C existence_check code!
 * disk 14 started Tues 2017-12-13T00:42:12Z, finished Tues 2017-12-13T01:12:51Z (total run time of ~30 min)
 * prov logging disabled
 
-
 ### Status Info from Catalog
 
 | Storage root | total number of moabs | ok status | expected_vers_not_found_on_storage status |
 |:------------:| ---------------------:|--------:|-------:|
 | 14 | 30,978 | 30,466 | 512 |
 
-##### Query from rails console:
+##### Query from rails console
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
+
+### Information from Log
+
+Counts for:
+- Version Matched 
+- Version Updated 
+- Catalog entry Created
+
 
 ### Performance Data
 
@@ -83,15 +90,12 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 14 | 2017-12-13T00:42:12Z | 2017-12-13T01:12:49Z | 30:37 | 30,978 | 1.0 | 546 |
 
-##### to get this data
-from rails console:
+##### to get this data from rails console
 ```ruby
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
 
 #### Profiling
-
-(see shared/log/profiler_flat_check_existence_for_dir[timestamp]-flat.txt)
 
 ##### Storage Root 14
 
