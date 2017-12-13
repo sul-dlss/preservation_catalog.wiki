@@ -30,36 +30,22 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 (see shared/log/profiler_flat_check_existence_for_dir[timestamp]-flat.txt)
 
-### Version Matched vs. Version Updated vs. Catalog entry Created
+### Check Log Results:  Version Matched vs. Version Updated vs. Catalog entry Created
+
+Logs:
 
 xxx invalid Moabs out of xxx total;  approx xx% of moabs invalid.  
 
-(Example:)
-
-| Storage root | total number of moabs | invalid |   ok   | % invalid |
-|:------------:| ---------------------:|--------:|-------:|----------:|
-| 2 | 132,718 | 1 | 132,717 | 0.0 |
-
-
-##### Queries
-from rails console:
-```ruby
-# to get valid and invalid moab counts by endpoint
-PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
-```
-
-### Status Info 
-
-xxx invalid Moabs out of xxx total;  approx xx% of moabs invalid.  
+### Status Info from Catalog
 
 (Example:)
 
-| Storage root | total number of moabs | invalid |   ok   | % invalid |
-|:------------:| ---------------------:|--------:|-------:|----------:|
-| 2 | 132,718 | 1 | 132,717 | 0.0 |
+| Storage root | total number of moabs | ok status | expected_vers_not_found_on_storage status |
+|:------------:| ---------------------:|--------:|-------:|
+| 14 | 30,978 | 30,466 | 512 |
 
-##### Queries
-from rails console:
+
+##### Query from rails console:
 ```ruby
 # to get valid and invalid moab counts by endpoint
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
@@ -78,6 +64,18 @@ First try of M2C existence_check code!
 * storage roots 14 (30,978 moabs), then 11 (xxx moabs in total)
 * disk 14 started Tues 2017-12-13T00:42:12Z, finished Tues 2017-12-13T01:12:51Z (total run time of ~30 min)
 * prov logging disabled
+
+
+### Status Info from Catalog
+
+| Storage root | total number of moabs | ok status | expected_vers_not_found_on_storage status |
+|:------------:| ---------------------:|--------:|-------:|
+| 14 | 30,978 | 30,466 | 512 |
+
+##### Query from rails console:
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+```
 
 ### Performance Data
 
