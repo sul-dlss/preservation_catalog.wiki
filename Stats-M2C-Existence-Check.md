@@ -48,6 +48,23 @@ from rails console:
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
 
+### Status Info 
+
+xxx invalid Moabs out of xxx total;  approx xx% of moabs invalid.  
+
+(Example:)
+
+| Storage root | total number of moabs | invalid |   ok   | % invalid |
+|:------------:| ---------------------:|--------:|-------:|----------:|
+| 2 | 132,718 | 1 | 132,717 | 0.0 |
+
+##### Queries
+from rails console:
+```ruby
+# to get valid and invalid moab counts by endpoint
+PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+```
+
 ## (End Template)
 
 ***
