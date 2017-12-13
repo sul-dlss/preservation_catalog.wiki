@@ -20,7 +20,7 @@
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 2 | 2017-11-18T08:36:14Z | 2017-11-19T01:48:55Z | 17:12:40 | 132,718 | 5.2 | 242 |
 
-##### to get this data from rails console
+##### from rails console
 ```ruby
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
@@ -45,7 +45,7 @@ Counts for:
 | 14 | 30,978 | 30,466 | 512 |
 
 
-##### Query from rails console
+##### from rails console
 ```ruby
 # to get valid and invalid moab counts by endpoint
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
@@ -71,7 +71,7 @@ First try of M2C existence_check code!
 |:------------:| ---------------------:|--------:|-------:|
 | 14 | 30,978 | 30,466 | 512 |
 
-##### Query from rails console
+##### from rails console
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
@@ -90,7 +90,7 @@ Counts for:
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 14 | 2017-12-13T00:42:12Z | 2017-12-13T01:12:49Z | 30:37 | 30,978 | 1.0 | 546 |
 
-##### to get this data from rails console
+##### from rails console
 ```ruby
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
