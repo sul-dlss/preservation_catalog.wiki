@@ -62,7 +62,8 @@ First try of M2C existence_check code!
 
 * deployed Branch 284-check-exist-in-poh_rebased (at f9571e4)
 * storage roots 14 (30,978 moabs), then 11 (xxx moabs in total)
-* disk 14 started Tues 2017-12-13T00:42:12Z, finished Tues 2017-12-13T01:12:51Z (total run time of ~30 min)
+* disk 14 started Tues 2017-12-13T00:42:12Z, finished Tues 2017-12-13T01:12:51Z (total run time of ~30.5 min)
+* disk 11 started Tues 2017-12-13T01:29:31Z, finished Tues 2017-12-13T01:57:37Z (total run time of ~28 min)
 * prov logging disabled
 
 ### Status Info from Catalog
