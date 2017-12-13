@@ -36,6 +36,13 @@ Counts for:
 - Version Updated 
 - Catalog entry Created
 
+grep logs for:
+- ERROR
+- "matches"
+- -v "matches" (for NOT matches)
+- "updated"
+- "db object does not exist" for creating db objects (will change)
+
 ### Status Info from Catalog
 
 (Example:)
@@ -80,11 +87,19 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 
 ### Information from Log
 
-Counts for:
-- Version Matched 
-- Version Updated 
-- Catalog entry Created
+Counts for Storage Root 11:
+54,733 log lines
 
+- Version Matched 36,488 log lines = 9,122 objects (4 times for each object);  info about PC updates 2 times for each object.
+- Version Updated - none
+- Catalog entry Created - none
+
+Counts for Storage Root 14:
+170,719 log lines
+- Version Matched 91,556 log lines = 22,889 objects (4 times for each object);  info about PC updates 2 times for each object.
+- Catalog entry Created 15,154 ERROR messages about "db object does not exist" = 7,577 objects (2 times for each object)
+- Unexpected Version (possibly incorrect -- suspect incoming version 2 is bigger than catalog and should be gracefully updated) 1024 ERROR messages = 512 objects
+- Version Updated -- none indicated
 
 ### Performance Data
 
@@ -137,6 +152,7 @@ Sort by: self_time
 
 ##### Storage Root 11
 
+```
 Measure Mode: wall_time
 Thread ID: 3674140
 Fiber ID: 30348380
@@ -166,7 +182,7 @@ Sort by: self_time
           Concurrent::Map#fetch_or_store (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/concurrent-ruby-1.0.5/lib/concurrent/map.rb:131)
 
   0.40      6.822     6.822     0.000     0.000    27369   PG::Connection#exec_prepared
-
+```
 
 ***
 ***
