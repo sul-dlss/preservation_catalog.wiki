@@ -77,6 +77,7 @@ Second try of M2C existence_check code - hopefully correct except logging
 
 | Storage root | total number of moabs | ok status |  |
 |:------------:| ---------------------:|--------:|-------:|
+| 14 | 9,122 | 9,122 |  |
 | 14 | 31,161 | 31,161 |  |
 
 
@@ -94,12 +95,19 @@ Counts for Storage Root 14:
 - Catalog entry Created: 183 objects
 
 
+Counts for Storage Root 14:
+31,161 total moabs;  94,755 total log lines
+- Version Matched: 30,038 objects (60,076 log lines)
+- Incoming Version > Catalog: 940 objects (1,880 log lines)  
+- Catalog entry Created: 183 objects
+
+
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 11 | 2017-12-15T16:32:37Z | 2017-12-15T16:53:57Z | 21:19 | 9,122 | 2.70 | 313 |
 | 14 | 2017-12-15T15:49:45Z | 2017-12-15T16:18:39Z | 28:54 | 31,161 | 1.04 | 568 |
-
 
 ##### from rails console
 ```ruby
@@ -144,7 +152,39 @@ Sort by: self_time
 
 ##### Storage Root 11
 ```
-```
+Measure Mode: wall_time
+Thread ID: 12677140
+Fiber ID: 33480060
+Total: 1281.098821
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 59.89    767.251   767.251     0.000     0.000   146481   Dir#each
+
+ 11.28    144.545   144.545     0.000     0.000   155603   <Class::Dir>#open
+
+  5.15     74.589    66.032     0.000     8.557     9122   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  2.60     33.370    33.370     0.000     0.000    45625   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  1.34     17.165    17.165     0.000     0.000   488443   <Module::FileTest>#directory?
+
+  0.57      7.296     7.296     0.000     0.000    27369   PG::Connection#exec_prepared
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  0.44      9.637     5.587     0.000     4.050  1167804   ActiveRecord::QueryMethods#default_value_for
+      defined at:
+          /opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:1180
+      called from:
+          ActiveRecord::QueryMethods#get_value (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:922)
+
+  0.38      4.821     4.821     0.000     0.000   516099   <Class::File>#lstat
+ ```
 
 ***
 ***
