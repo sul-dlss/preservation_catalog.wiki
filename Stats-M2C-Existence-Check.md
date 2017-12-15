@@ -88,12 +88,11 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 
 ### Information from Log
 
-Counts for Storage Root 14:
-31,161 total moabs;  94,755 total log lines
-- Version Matched: 30,038 objects (60,076 log lines)
-- Incoming Version > Catalog: 940 objects (1,880 log lines)  
-- Catalog entry Created: 183 objects
-
+Counts for Storage Root 11:
+9,122 total moabs;  27,368 total log lines
+- Version Matched: 9,122 objects (18,244 log lines)
+- Incoming Version > Catalog: 0 objects (0 lines)  
+- Catalog entry Created: 0 objects
 
 Counts for Storage Root 14:
 31,161 total moabs;  94,755 total log lines
