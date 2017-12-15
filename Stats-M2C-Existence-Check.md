@@ -115,7 +115,38 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 #### Profiling
 
 ##### Storage Root 14
+```
+Measure Mode: wall_time
+Thread ID: 8171540
+Fiber ID: 28974460
+Total: 1734.982826
+Sort by: self_time
 
+ %self      total      self      wait     child     calls  name
+ 30.39    527.326   527.326     0.000     0.000   294775   Dir#each
+
+ 10.30    178.793   178.788     0.000     0.005   325936   <Class::Dir>#open
+
+  6.03    104.665   104.665     0.000     0.000   158067   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  3.51     77.871    60.828     0.000    17.043    31161   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  1.37     23.754    23.754     0.000     0.000    93879   PG::Connection#exec_prepared
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  1.31     22.785    22.785     0.000     0.000  1055542   <Module::FileTest>#directory?
+
+  1.11     32.916    19.189     0.000    13.727  4049919   ActiveRecord::QueryMethods#default_value_for
+      defined at:
+          /opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:1180
+      called from:
+          ActiveRecord::QueryMethods#get_value (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:922)
+```
 
 
 ***
