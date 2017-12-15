@@ -63,12 +63,63 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ***
 ***
 
+## Run started 2017-12-15 on STAGE
+
+Second try of M2C existence_check code - hopefully correct except logging
+
+* deployed Branch 284-check-exist-in-poh_rebased (at e56c7dbf)
+* storage roots 14 (xx moabs), then 11 (xxx moabs in total)
+* disk 14 started Fri 2017-12-15T15:49:44Z, finished Fri  (total run time of  min)
+* disk 11 started Fri 2017-12-15TZ, finished Tues 2017-12-15TZ (total run time of min)
+* prov logging disabled
+
+### Status Info from Catalog
+
+| Storage root | total number of moabs | ok status | expected_vers_not_found_on_storage status |
+|:------------:| ---------------------:|--------:|-------:|
+| 14 |  |  |  |
+
+
+##### from rails console
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+```
+
+### Information from Log
+
+Counts for Storage Root 14:
+170,719 log lines
+- Version Matched 91,556 log lines = 22,889 objects (4 times for each object);  info about PC updates 2 times for each object.
+- Catalog entry Created 15,154 ERROR messages about "db object does not exist" = 7,577 objects (2 times for each object)
+- Unexpected Version (possibly incorrect -- suspect incoming version 2 is bigger than catalog and should be gracefully updated) 1024 ERROR messages = 512 objects
+- Version Updated -- none indicated
+
+### Performance Data
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 14 | 2017-12-13T00:42:12Z | 2017-12-13T01:12:49Z |  |  |  |  |
+
+##### from rails console
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
+
+#### Profiling
+
+##### Storage Root 14
+
+
+
+***
+***
+
 ## Run started 2017-12-12 on STAGE
 
 First try of M2C existence_check code!
 
 * deployed Branch 284-check-exist-in-poh_rebased (at f9571e4)
-* storage roots 14 (30,978 moabs), then 11 (xxx moabs in total)
+* storage roots 14 (30,978 moabs), then 11 (9,122 moabs)
 * disk 14 started Tues 2017-12-13T00:42:12Z, finished Tues 2017-12-13T01:12:51Z (total run time of ~30.5 min)
 * disk 11 started Tues 2017-12-13T01:29:31Z, finished Tues 2017-12-13T01:57:37Z (total run time of ~28 min)
 * prov logging disabled
