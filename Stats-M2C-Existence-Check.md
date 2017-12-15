@@ -33,7 +33,7 @@ Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc
 
 Counts for:
 - Version Matched 
-- Version Updated 
+- Incoming Version > Catalog 
 - Catalog entry Created
 
 grep logs for:
@@ -75,9 +75,9 @@ Second try of M2C existence_check code - hopefully correct except logging
 
 ### Status Info from Catalog
 
-| Storage root | total number of moabs | ok status | expected_vers_not_found_on_storage status |
+| Storage root | total number of moabs | ok status |  |
 |:------------:| ---------------------:|--------:|-------:|
-| 14 |  |  |  |
+| 14 | 31,161 | 31,161 |  |
 
 
 ##### from rails console
@@ -88,24 +88,18 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ### Information from Log
 
 Counts for Storage Root 14:
-170,719 log lines
-- Version Matched 91,556 log lines = 22,889 objects (4 times for each object);  info about PC updates 2 times for each object.
-- Catalog entry Created 15,154 ERROR messages about "db object does not exist" = 7,577 objects (2 times for each object)
-- Unexpected Version (possibly incorrect -- suspect incoming version 2 is bigger than catalog and should be gracefully updated) 1024 ERROR messages = 512 objects
-- Version Updated -- none indicated
-
-Counts for:
-- Version Matched 
-- Version Updated 
-- Catalog entry Created
-
+31,161 total moabs;  94,755 total log lines
+- Version Matched: 30,038 objects (60,076 log lines)
+- Incoming Version > Catalog: 940 objects (1,880 log lines)  
+- Catalog entry Created: 183 objects
 
 
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
-| 14 | 2017-12-13T00:42:12Z | 2017-12-13T01:12:49Z |  |  |  |  |
+| 14 | 2017-12-15T15:49:45Z | 2017-12-15T16:18:39Z | 28:54 | 31,161 | 1.04 | 568 |
+
 
 ##### from rails console
 ```ruby
