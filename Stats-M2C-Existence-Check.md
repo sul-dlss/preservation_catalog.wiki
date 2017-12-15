@@ -70,14 +70,18 @@ Second try of M2C existence_check code - hopefully correct except logging
 * deployed Branch 284-check-exist-in-poh_rebased (at e56c7dbf)
 * storage roots 14 (31,161 moabs), then 11 (xxx moabs in total)
 * disk 14 started Fri 2017-12-15T15:49:44Z, finished Fri 2017-12-15T15:49:44Z (total run time of ~29 min - 31,161 moabs)
-* disk 11 started Fri 2017-12-15T16:18:40Z, finished Fri  (total run time of min - moabs)
+* disk 11 started Fri 2017-12-15T16:18:40Z, finished Fri 2017-12-15T16:53:58Z (total run time of ~21 min - 9,122 moabs)
+* disk 9 started Fri 2017-12-15T16:58:52Z, finished Fri 2017-12-15T17:51:30Z (total run time of ~52 min -39,532 moabs)
+* disk 10 started Fri 2017-12-15T18:09:21Z, finished (total run time of ~ min - moabs)
 * prov logging disabled
 
 ### Status Info from Catalog
 
 | Storage root | total number of moabs | ok status |  |
 |:------------:| ---------------------:|--------:|-------:|
-| 14 | 9,122 | 9,122 |  |
+| 9 | 39,532 | 39,532 |  |
+| 10 |  | |  |
+| 11 | 9,122 | 9,122 |  |
 | 14 | 31,161 | 31,161 |  |
 
 
@@ -87,6 +91,19 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ```
 
 ### Information from Log
+
+Counts for Storage Root 9:
+39,532 total moabs; 118,612 total log lines
+- Version Matched: 39,531 objects (79,062 log lines)
+- Incoming Version > Catalog: 1 object `bz951nz6096` (2 lines)  
+- Catalog entry Created: 0 objects
+
+Counts for Storage Root 10:
+ total moabs;   total log lines
+- Version Matched:  objects ( log lines)
+- Incoming Version > Catalog: 0 objects (0 lines)  
+- Catalog entry Created: 0 objects
+
 
 Counts for Storage Root 11:
 9,122 total moabs;  27,368 total log lines
@@ -105,6 +122,7 @@ Counts for Storage Root 14:
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 9 | 2017-12-15T16:58:53Z | 2017-12-15T17:51:29Z | 52:35 | 39,532 | 1.88 | 660 |
 | 11 | 2017-12-15T16:32:37Z | 2017-12-15T16:53:57Z | 21:19 | 9,122 | 2.70 | 313 |
 | 14 | 2017-12-15T15:49:45Z | 2017-12-15T16:18:39Z | 28:54 | 31,161 | 1.04 | 568 |
 
