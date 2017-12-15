@@ -68,9 +68,9 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 Second try of M2C existence_check code - hopefully correct except logging
 
 * deployed Branch 284-check-exist-in-poh_rebased (at e56c7dbf)
-* storage roots 14 (xx moabs), then 11 (xxx moabs in total)
-* disk 14 started Fri 2017-12-15T15:49:44Z, finished Fri  (total run time of  min)
-* disk 11 started Fri 2017-12-15TZ, finished Tues 2017-12-15TZ (total run time of min)
+* storage roots 14 (31,161 moabs), then 11 (xxx moabs in total)
+* disk 14 started Fri 2017-12-15T15:49:44Z, finished Fri 2017-12-15T15:49:44Z (total run time of ~29 min - 31,161 moabs)
+* disk 11 started Fri 2017-12-15T16:18:40Z, finished Fri  (total run time of min - moabs)
 * prov logging disabled
 
 ### Status Info from Catalog
@@ -142,6 +142,9 @@ Sort by: self_time
           ActiveRecord::QueryMethods#get_value (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:922)
 ```
 
+##### Storage Root 11
+```
+```
 
 ***
 ***
