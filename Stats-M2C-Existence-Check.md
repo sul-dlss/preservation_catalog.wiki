@@ -94,6 +94,13 @@ Counts for Storage Root 14:
 - Unexpected Version (possibly incorrect -- suspect incoming version 2 is bigger than catalog and should be gracefully updated) 1024 ERROR messages = 512 objects
 - Version Updated -- none indicated
 
+Counts for:
+- Version Matched 
+- Version Updated 
+- Catalog entry Created
+
+
+
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
