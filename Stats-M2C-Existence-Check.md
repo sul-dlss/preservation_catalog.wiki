@@ -104,7 +104,6 @@ Counts for Storage Root 10:
 - Incoming Version > Catalog: 0 objects (0 lines)  
 - Catalog entry Created: 0 objects
 
-
 Counts for Storage Root 11:
 9,122 total moabs;  27,368 total log lines
 - Version Matched: 9,122 objects (18,244 log lines)
@@ -123,6 +122,7 @@ Counts for Storage Root 14:
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 9 | 2017-12-15T16:58:53Z | 2017-12-15T17:51:29Z | 52:35 | 39,532 | 1.88 | 660 |
+| 10 | 2017-12-15TZ | 2017-12-15TZ |  |  |  |  |
 | 11 | 2017-12-15T16:32:37Z | 2017-12-15T16:53:57Z | 21:19 | 9,122 | 2.70 | 313 |
 | 14 | 2017-12-15T15:49:45Z | 2017-12-15T16:18:39Z | 28:54 | 31,161 | 1.04 | 568 |
 
@@ -202,6 +202,36 @@ Sort by: self_time
 
   0.38      4.821     4.821     0.000     0.000   516099   <Class::File>#lstat
  ```
+
+##### Storage Root 9
+```
+Measure Mode: wall_time
+Thread ID: 10604560
+Fiber ID: 24128780
+Total: 3156.527492
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 44.19   1394.818  1394.818     0.000     0.000   494056   Dir#each
+
+  9.36    295.567   295.567     0.000     0.000   533588   <Class::Dir>#open
+
+  4.27    134.921   134.921     0.000     0.000   197679   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  3.41    129.888   107.613     0.000    22.275    39532   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  2.82     89.134    89.134     0.000     0.000  2938065   <Module::FileTest>#directory?
+
+  0.92     29.036    29.036     0.000     0.000  3055168   <Class::File>#lstat
+
+  0.87     27.450    27.450     0.000     0.000   118600   PG::Connection#exec_prepared
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+```
 
 ***
 ***
