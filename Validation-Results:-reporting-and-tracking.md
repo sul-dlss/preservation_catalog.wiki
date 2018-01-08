@@ -17,6 +17,8 @@ Set to last time the check was performed.  (Not last time the check was successf
 (ReST calls TBD)
 ReST calls will need to return the correct HTTP status code, and should also include detailed information about any successful checks or failures.
 
+For example, if a ReST call is made with invalid arguments (e.g. a druid 'abc'), then the HTTP status code returned should be different than a ReST call made with valid arguments when the object doesn't pass validation.
+
 ### PreservedObjectHandler result codes
 These are meant to provide:
 1. a way to get to the correct HTTP response code for ReST calls routed via controller
