@@ -8,6 +8,11 @@ Examples:
 
 2.  (NOTE:  question for Lynn/Julian here.  See PR #439) There is a call to pohandler.update_version.  incoming version should be greater than catalog version (incoming > catalog).  If this is NOT true, **_and if we trust the incoming version_,** then we should set the status to "whoa! this catalog version isn't what I expected!" or `PreservedCopy::EXPECTED_VERS_NOT_FOUND_ON_STORAGE_STATUS`
 
+Note:  if the call is coming from ingest robot, then _we can trust the incoming version_.  If
+- incoming version = catalog version + 1:  perfect.  update catalog version.  Joy to the world.
+- incoming version = catalog version + (more than 1):  report error to dor workflows.  log error.  But go ahead and update the catalog.
+- incoming version = catalog version OR incoming version < catalog version:  report error to dor workflows.  log error.  Do not update.  Do not pass go.
+
 3.  We run moab validation against an online Moab, and it fails.  We set status to PreservedCopy::INVALID_MOAB_STATUS. The PreservedCopy entry retains this status until moab validation is run on the actual object again and it passes.
 
 #### Timestamps
