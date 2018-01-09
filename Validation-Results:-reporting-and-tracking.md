@@ -20,7 +20,7 @@ ReST calls will need to return the correct HTTP status code, and should also inc
 For example, if a ReST call is made with invalid arguments (e.g. a druid 'abc'), then the HTTP status code returned should be different than a ReST call made with valid arguments when the object doesn't pass validation.
 
 ### PreservedObjectHandler result codes
-These are meant to provide:
+These are a coding artifact allowing granular information to be reported to callers.  Specifically, these are meant to provide:
 1. a way to get to the correct HTTP response code for ReST calls routed via controller
 2. a way to keep information that will ultimately be reported.  Reporting methods currently include logs as well as reporting validation errors via dor workflows.  In the future, this may also include reporting to the provenance database as well.
 
