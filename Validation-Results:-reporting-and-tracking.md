@@ -6,7 +6,7 @@ We have a status field in the PreservedCopy table to indicate "the current statu
 Examples:
 1.  If a Moab on disk 12 is version 3, and the catalog thinks it should be version 4 (e.g. for a C2M version check), then the "status" is `PreservedCopy::EXPECTED_VERS_NOT_FOUND_ON_STORAGE_STATUS`.
 
-2.  There is a call to pohandler.update_version.  incoming version should be greater than catalog version (incoming > catalog).  If this is NOT true, _and if we trust the incoming version_, then we should set the status to "whoa! this catalog version isn't what I expected!" or PreservedCopy::EXPECTED_VERS_NOT_FOUND_ON_STORAGE_STATUS
+2.  There is a call to pohandler.update_version.  incoming version should be greater than catalog version (incoming > catalog).  If this is NOT true, **_and if we trust the incoming version_,** then we should set the status to "whoa! this catalog version isn't what I expected!" or `PreservedCopy::EXPECTED_VERS_NOT_FOUND_ON_STORAGE_STATUS`
 
 3.  We run moab validation against an online Moab, and it fails.  We set status to PreservedCopy::INVALID_MOAB_STATUS. The PreservedCopy entry retains this status until moab validation is run on the actual object again and it passes.
 
