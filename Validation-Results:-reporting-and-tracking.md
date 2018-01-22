@@ -33,7 +33,7 @@ These are a coding artifact allowing granular information to be reported to call
 This is our current way of outputting information that something happened and what it discovered/did.  Eventually, this information will be recorded in a provenance db, but for now, logging is the provenance db.  We want to log every check that happened and its result, at a minimum.
 
 ### Dor workflow reporting
-This enables any validation errors to be visible in Argo for the individual objects as well as aggregate errors shown in the in the workflow queue views in Argo.  Our workflows implementation means that we can only report a status of "error" for a given workflow step, though we can include a detailed message about the error.  So we are perhaps most interested in steps such as "moab_validation" "m2c-check-existence" and the like, with details about errors in the workflow step message.
+This enables any validation errors to be visible in Argo for the individual objects as well as aggregate errors shown in the in the workflow queue views in Argo.  Our workflows implementation means that we can only report a status of "error" for a given workflow step, though we can include a detailed message about the error.  So we are most interested in steps such as "moab_validation" and "preservation-audit", with details about errors in the workflow step message.
 
 ### Honeybadger reporting
 Honeybadger is used for "the app isn't working" type errors.  So these should NOT include any error states for particular preservation objects, but instead will have errors like "cannot access the database".
