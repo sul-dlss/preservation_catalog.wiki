@@ -89,7 +89,44 @@ Counts for Storage Root 9:
 - Version Matched: 39,531 objects (79,062 log lines)
 - Incoming Version > Catalog: 1 object `bz951nz6096` (2 lines)  
 - Catalog entry Created: 0 objects
+### Performance Data
 
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 9 | 2018-12-25 21:22:00 UTC |  2018-01-25 22:26:44 UTC | 47:35 | 39,532 | 2.0| 660 |
+
+
+##### from rails console
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
+##### Storage Root 9
+```
+Measure Mode: wall_time
+Thread ID: 10653720
+Fiber ID: 31299260
+Total: 2853.088859
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 22.28    635.793   635.793     0.000     0.000   525741   Dir#each
+
+ 15.55    443.514   443.514     0.000     0.000   565273   <Class::Dir>#open
+
+  7.23    206.146   206.146     0.000     0.000   197693   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  3.74    106.676   106.676     0.000     0.000  3055499   <Module::FileTest>#directory?
+
+  1.50     74.384    42.744     0.000    31.641    39532   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  1.40     39.952    39.952     0.000     0.000   118607   PG::Connection#exec_prepared
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+```
 ***
 ***
 
