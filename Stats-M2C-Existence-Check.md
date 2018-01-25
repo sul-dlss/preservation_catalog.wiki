@@ -59,6 +59,36 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ```
 
 ## (End Template)
+***
+***
+## Run started 2018-01-25 on STAGE
+
+Third try of M2C existence_check code - hopefully correct (mostly tied up all the loose ends)
+
+* deployed Branch v0.2.1 (at febbe9d)
+* storage roots 14 (31,161 moabs), then 11 (xxx moabs in total)
+* disk 9 started Thurs 2018-12-25 21:22:00 UTC, finished Thurs 2018-01-25 22:26:44 UTC (total run time of ~47 min -39,532 moabs)
+* prov logging disabled
+
+### Status Info from Catalog
+
+| Storage root | total number of moabs | ok status |  |
+|:------------:| ---------------------:|--------:|-------:|
+| 9 | 39,532 | 39,532 |  |
+
+
+##### from rails console
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+```
+
+### Information from Log
+
+Counts for Storage Root 9:
+39,532 total moabs; 118,587 total log lines
+- Version Matched: 39,531 objects (79,062 log lines)
+- Incoming Version > Catalog: 1 object `bz951nz6096` (2 lines)  
+- Catalog entry Created: 0 objects
 
 ***
 ***
