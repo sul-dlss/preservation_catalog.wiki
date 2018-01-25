@@ -85,10 +85,10 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ### Information from Log
 
 Counts for Storage Root 9:
-39,532 total moabs; 118,587 total log lines
-- Version Matched: 39,531 objects (79,062 log lines)
-- Incoming Version > Catalog: 1 object `bz951nz6096` (2 lines)  
-- Catalog entry Created: 0 objects
+39,532 total moabs;  total log lines
+- Version Matched: 
+- Incoming Version > Catalog:  
+- Catalog entry Created: 
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
