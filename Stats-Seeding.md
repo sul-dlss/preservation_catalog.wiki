@@ -51,6 +51,27 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ## (End Template)
 ***
 ***
+
+## Run started 2018-01-25 on STAGE
+* 1,176,721 moabs on storage roots 2-14; 1 invalid (on root 2, invalid version directory)
+* deployed code was master branch = v0.2.1
+* log level "info" (not "debug")
+* prov logging disabled
+* STAGE VM (5 GB RAM, 5 CPUs)
+
+### Performance Data
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+
+| 9 | 2018-01-25 19:52:46 UTC | 2018-01-25 20:59:42 UTC | 01:06:56.189 | 39,532 | 2.07 | 660 |
+##### to get this data
+from rails console:
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
+***
+***
 ## Run started 2017-12-07 on PROD
 * 1,176,721 moabs on storage roots 2-14; 1 invalid (on root 2, invalid version directory)
 * deployed code was master branch = v0.1.0 (at 9ff6b7f)
@@ -93,27 +114,6 @@ from rails console:
 ```
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
-***
-***
-## Run started 2018-01-25 on STAGE
-* 1,176,721 moabs on storage roots 2-14; 1 invalid (on root 2, invalid version directory)
-* deployed code was master branch = v0.2.1
-* log level "info" (not "debug")
-* prov logging disabled
-* STAGE VM (5 GB RAM, 5 CPUs)
-
-### Performance Data
-
-| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
-|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
-
-| 9 | 2018-01-25 19:52:46 UTC | 2018-01-25 20:59:42 UTC | 01:06:56.189 | 39,532 | 2.07 | 660 |
-##### to get this data
-from rails console:
-```ruby
-Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
-```
-
 ***
 ***
 ## Run started 2017-11-29 to get druids of Moabs with subdirs in content dir
