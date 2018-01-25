@@ -64,6 +64,7 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 9 | 2018-01-25 19:52:46 UTC | 2018-01-25 20:59:42 UTC | 1:06:56 | 39,532 | 2.07 | 660 |
+|10 | 2018-01-25 21:22:00 UTC | 2018-01-25 22:26:44 UTC | 1:04:44 | 53407  | 2.8  | 395 |
 ##### to get this data
 from rails console:
 ```ruby
