@@ -54,7 +54,7 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 
 ## Run started 2018-01-25 on STAGE
 * 1,176,721 moabs on storage roots 2-14; 1 invalid (on root 2, invalid version directory)
-* deployed code was master branch = v0.2.1
+* deployed code was master branch = v0.2.1 (at febbe9d)
 * log level "info" (not "debug")
 * prov logging disabled
 * STAGE VM (5 GB RAM, 5 CPUs)
