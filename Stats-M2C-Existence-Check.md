@@ -179,6 +179,30 @@ Sort by: self_time
 
 ```
 
+##### Storage Root 11
+```
+Measure Mode: wall_time
+Thread ID: 3878940
+Fiber ID: 24387180
+Total: 1398.886343
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 57.16    799.581   799.581     0.000     0.000   146777   Dir#each
+
+ 10.97    153.475   153.475     0.000     0.000   155899   <Class::Dir>#open
+
+  5.10     81.556    71.320     0.000    10.235     9122   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  2.65     37.007    37.007     0.000     0.000    45625   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  1.28     17.873    17.873     0.000     0.000   489525   <Module::FileTest>#directory?
+```
+
 
 ***
 ***
