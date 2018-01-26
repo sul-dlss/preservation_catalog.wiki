@@ -91,12 +91,18 @@ Counts for Storage Root 9:
 - Version Matched: 39524 objects (79,048 log lines)
 - Incoming Version > Catalog: 0 objects (0 lines)
 - Catalog entry Created: 0 objects
+
 Counts for Storage Root 10:
 53,407 total moabs; 160,223 total log lines
 - Version Matched: 53,407 objects(106,810 log lines)
 - Incoming Version > Catalog: 2 objects (4 lines) (`fn448pf5280`,`zb849mv7365`)
 - Catalog entry Created: 0 objects 
 
+Counts for Storage Root 11:
+9,122 total moabs; total log lines
+- Version Matched: 9,122 objects (18,244 log lines)
+- Incoming Version > Catalog: 0 objects
+- Catalog entry Created: 0 objects
 
 ### Performance Data
 
@@ -104,6 +110,8 @@ Counts for Storage Root 10:
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 | 9 | 2018-01-25 21:22:49 UTC |  2018-01-25 22:10:21 UTC | 47:32 | 39,532 | 2.0| 660 |
 |10 | 2018-01-25 23:19:53 UTC |  2018-01-25 00:16:56 UTC | 57:03 | 53,407 | 2.8| 394 |
+|11 | 2018-01-26 19:17:21 UTC |  2018-01-26 19:40:39 UTC | 23:18 |  9,122 | 2.1| 313 |
+  
 
 ##### from rails console
 ```ruby
