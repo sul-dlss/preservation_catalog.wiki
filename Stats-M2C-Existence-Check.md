@@ -66,8 +66,9 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 Third try of M2C existence_check code - hopefully correct (mostly tied up all the loose ends)
 
 * deployed Branch v0.2.1 (at febbe9d)
-* disk 9 started Thurs 2018-12-25 21:22:00 UTC, finished Thurs 2018-01-25 22:26:44 UTC (total run time of ~47 min -39,532 moabs)
-* disk 10 started Thurs 2018-12-25 23:19:53 UTC, finished Thurs 2018-01-25 00:16:56 UTC (total run time of ~57 min -53,407 moabs)
+* disk 9 started Thurs 2018-01-25 21:22:00 UTC, finished Thurs 2018-01-25 22:26:44 UTC (total run time of ~47 min -39,532 moabs)
+* disk 10 started Thurs 2018-01-25 23:19:53 UTC, finished Thurs 2018-01-25 00:16:56 UTC (total run time of ~57 min -53,407 moabs)
+* disk 11 started Fri 2018-01-26 19:17:21 UTC, finished Fri 2018-01-26 19:40:39 UTC (total run time of ~23 min -9,122 moabs)
 * prov logging disabled
 
 ### Status Info from Catalog
@@ -76,6 +77,7 @@ Third try of M2C existence_check code - hopefully correct (mostly tied up all th
 |:------------:| ---------------------:|--------:|-------:|
 | 9 | 39,532 | 39,532 |  |
 |10 | 53,407 | 53,407 |  |
+|11 |  9,122 |  9,122 |  |
 
 ##### from rails console
 ```ruby
