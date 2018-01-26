@@ -90,7 +90,12 @@ Counts for Storage Root 9:
 - Incoming Version > Catalog: 0 objects (0 lines)
 - Catalog entry Created: 0 objects
 Counts for Storage Root 10:
-53,407 total moabs; 
+53,407 total moabs; 160,223 total log lines
+- Version Matched: 53,407 objects(106,810 log lines)
+- Incoming Version > Catalog: 2 objects (4 lines) (`fn448pf5280`,`zb849mv7365`)
+- Catalog entry Created: 0 objects 
+
+
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
