@@ -66,8 +66,8 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 Third try of M2C existence_check code - hopefully correct (mostly tied up all the loose ends)
 
 * deployed Branch v0.2.1 (at febbe9d)
-* storage roots 14 (31,161 moabs), then 11 (xxx moabs in total)
 * disk 9 started Thurs 2018-12-25 21:22:00 UTC, finished Thurs 2018-01-25 22:26:44 UTC (total run time of ~47 min -39,532 moabs)
+* disk 10 started Thurs 2018-12-25 23:19:53 UTC, finished Thurs 2018-01-25 00:16:56 UTC (total run time of ~57 min -53,407 moabs)
 * prov logging disabled
 
 ### Status Info from Catalog
@@ -75,7 +75,7 @@ Third try of M2C existence_check code - hopefully correct (mostly tied up all th
 | Storage root | total number of moabs | ok status |  |
 |:------------:| ---------------------:|--------:|-------:|
 | 9 | 39,532 | 39,532 |  |
-
+|10 | 53,407 | 53,407 |  |
 
 ##### from rails console
 ```ruby
@@ -89,12 +89,14 @@ Counts for Storage Root 9:
 - Version Matched: 39524 objects (79,048 log lines)
 - Incoming Version > Catalog: 0 objects (0 lines)
 - Catalog entry Created: 0 objects
+Counts for Storage Root 10:
+53,407 total moabs; 
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
-| 9 | 2018-12-25 21:22:49 UTC |  2018-01-25 22:10:21 UTC | 47:32 | 39,532 | 2.0| 660 |
-
+| 9 | 2018-01-25 21:22:49 UTC |  2018-01-25 22:10:21 UTC | 47:32 | 39,532 | 2.0| 660 |
+|10 | 2018-01-25 23:19:53 UTC |  2018-01-25 00:16:56 UTC | 57:03 | 53,407 | 2.8| 394 |
 
 ##### from rails console
 ```ruby
@@ -127,6 +129,42 @@ Sort by: self_time
       called from:
           ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
 ```
+##### Storage Root 10
+```
+Measure Mode: wall_time
+Thread ID: 12439580
+Fiber ID: 33082200
+Total: 3423.888625
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 24.34    833.410   833.410     0.000     0.000   873372   Dir#each
+
+ 17.26    590.905   590.905     0.000     0.000   926779   <Class::Dir>#open
+
+  6.16    211.009   211.009     0.000     0.000   267056   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  1.90     64.990    64.990     0.000     0.000  2830972   <Module::FileTest>#directory?
+
+  1.82     96.988    62.386     0.000    34.602    53407   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  1.37     47.069    47.069     0.000     0.000   160226   PG::Connection#exec_prepared
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  1.06     62.357    36.144     0.000    26.213  6836467   ActiveRecord::QueryMethods#default_value_for
+      defined at:
+          /opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:1180
+      called from:
+          ActiveRecord::QueryMethods#get_value (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activerecord-5.1.4/lib/active_record/relation/query_methods.rb:922)
+
+```
+
+
 ***
 ***
 
