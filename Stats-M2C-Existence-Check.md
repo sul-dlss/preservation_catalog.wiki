@@ -78,6 +78,8 @@ Third try of M2C existence_check code - hopefully correct (mostly tied up all th
 | 9 | 39,532 | 39,532 |  |
 |10 | 53,407 | 53,407 |  |
 |11 |  9,122 |  9,122 |  |
+|13 | 83,955 | 83,955 |  | 
+|14 | 43,881 | 43,881 |  |
 
 ##### from rails console
 ```ruby
@@ -103,6 +105,11 @@ Counts for Storage Root 11:
 - Version Matched: 9,122 objects (18,244 log lines)
 - Incoming Version > Catalog: 0 objects
 - Catalog entry Created: 0 objects
+
+Counts for Storage 13:
+
+Counts for Storage 14:
+
 
 ### Performance Data
 
