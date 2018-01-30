@@ -150,9 +150,16 @@ Counts for Storage Root 11:
 - Incoming Version > Catalog: 0 objects
 - Catalog entry Created: 0 objects
 
-Counts for Storage 13:
+Counts for Storage Root 13: 83,955 total moabs; 252,063 total log lines
+- Version Matched: 83,757 objects (167,514 log lines)
+- Incoming Version > Catalog: 198 objects (396 lines)
+- Catalog entry Created: 0 objects
 
-Counts for Storage 14:
+Counts for Storage Root 14: 43,881 total moabs; ? total log lines
+- Version Matched: 43,881 objects (87,762 log lines)
+- Incoming Version > Catalog: 138 objects (276 log lines)
+- Catalog entry Created: 0 objects
+
 
 ### Performance Data
 
