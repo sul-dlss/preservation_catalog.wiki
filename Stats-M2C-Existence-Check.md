@@ -107,72 +107,8 @@ Counts for Storage Root 11:
 - Catalog entry Created: 0 objects
 
 Counts for Storage 13:
-```
-Measure Mode: wall_time
-Thread ID: 13570080
-Fiber ID: 35470040
-Total: 5086.933199
-Sort by: self_time
-
- %self      total      self      wait     child     calls  name
- 25.26   1284.992  1284.992     0.000     0.000   935391   Dir#each
-
- 13.64    693.656   693.655     0.000     0.000  1019346   <Class::Dir>#open
-
-  7.11    361.528   361.528     0.000     0.000   420014   PG::Connection#async_exec
-      called from:
-          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
-
-  3.05    212.955   155.314     0.000    57.641    83955   <Class::Dir>#foreach
-      called from:
-          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
-
-  1.46     74.037    74.037     0.000     0.000   251979   PG::Connection#exec_prepared
-```
 
 Counts for Storage 14:
-```
-Measure Mode: wall_time
-Thread ID: 13570080
-Fiber ID: 35470040
-Total: 5086.933199
-Sort by: self_time
-
- %self      total      self      wait     child     calls  name
- 25.26   1284.992  1284.992     0.000     0.000   935391   Dir#each
-
- 13.64    693.656   693.655     0.000     0.000  1019346   <Class::Dir>#open
-
-  7.11    361.528   361.528     0.000     0.000   420014   PG::Connection#async_exec
-      called from:
-          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
-
-  3.05    212.955   155.314     0.000    57.641    83955   <Class::Dir>#foreach
-      called from:
-          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
-
-  1.46     74.037    74.037     0.000     0.000   251979   PG::Connection#exec_prepared
-[pres@preservation-catalog-stage log]$ head -20 profile_M2C_check_existence_for_dir2018-01-28T18\:43\:13-flat.txt 
-Measure Mode: wall_time
-Thread ID: 15798320
-Fiber ID: 26120760
-Total: 9614.001647
-Sort by: self_time
-
- %self      total      self      wait     child     calls  name
- 62.48   6007.153  6007.153     0.000     0.000     9580   Kernel#sleep
-      called from:
-          Kernel#with_retries (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/retries-0.0.5/lib/retries.rb:27)
-
-  8.79    844.619   844.619     0.000     0.000   433697   Dir#each
-
-  5.72    549.575   549.575     0.000     0.000    43122   IO#wait_readable
-      called from:
-          Net::Protocol#ssl_socket_connect (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/net/protocol.rb:38)
-          Net::BufferedIO#rbuf_fill (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/net/protocol.rb:171)
-
-  2.84    273.092   273.067     0.000     0.025   477578   <Class::Dir>#open
-```
 
 ### Performance Data
 
@@ -274,9 +210,51 @@ Sort by: self_time
   1.28     17.873    17.873     0.000     0.000   489525   <Module::FileTest>#directory?
 ```
 ##### Storage Root 13
+```
+Measure Mode: wall_time
+Thread ID: 13570080
+Fiber ID: 35470040
+Total: 5086.933199
+Sort by: self_time
+
+ %self      total      self      wait     child     calls  name
+ 25.26   1284.992  1284.992     0.000     0.000   935391   Dir#each
+
+ 13.64    693.656   693.655     0.000     0.000  1019346   <Class::Dir>#open
+
+  7.11    361.528   361.528     0.000     0.000   420014   PG::Connection#async_exec
+      called from:
+          ActiveSupport::Concurrency::ShareLock#yield_shares (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/activesupport-5.1.4/lib/active_support/concurrency/share_lock.rb:169)
+
+  3.05    212.955   155.314     0.000    57.641    83955   <Class::Dir>#foreach
+      called from:
+          Pathname#children (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/pathname.rb:439)
+
+  1.46     74.037    74.037     0.000     0.000   251979   PG::Connection#exec_prepared
+```
 
 ##### Storage Root 14
+```
+Measure Mode: wall_time
+Thread ID: 15798320
+Fiber ID: 26120760
+Total: 9614.001647
+Sort by: self_time
 
+ %self      total      self      wait     child     calls  name
+ 62.48   6007.153  6007.153     0.000     0.000     9580   Kernel#sleep
+      called from:
+          Kernel#with_retries (/opt/app/pres/preservation_catalog/shared/bundle/ruby/2.4.0/gems/retries-0.0.5/lib/retries.rb:27)
+
+  8.79    844.619   844.619     0.000     0.000   433697   Dir#each
+
+  5.72    549.575   549.575     0.000     0.000    43122   IO#wait_readable
+      called from:
+          Net::Protocol#ssl_socket_connect (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/net/protocol.rb:38)
+          Net::BufferedIO#rbuf_fill (/usr/local/rvm/rubies/ruby-2.4.2/lib/ruby/2.4.0/net/protocol.rb:171)
+
+  2.84    273.092   273.067     0.000     0.025   477578   <Class::Dir>#open
+```
 
 
 ***
