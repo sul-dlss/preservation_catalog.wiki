@@ -61,6 +61,41 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ## (End Template)
 ***
 ***
+## Run started 2018-01-23 on PROD
+First try of M2C existence_check on prod
+* deployed branch v0.2.1 (at febbed9d)
+* disk 2 started
+* disk 3 started
+* disk 4 started
+* disk 5 started
+* disk 6 started 
+* disk 7 started 
+* disk 8 started 
+* disk 9 started 
+* disk 10 started 
+* disk 11 started 
+* disk 12 started
+* disk 13 started
+* disk 14 started
+* prov logging enabled
+
+### Status Info from Catalog
+
+| Storage root | total number of moabs | ok status |  |
+|:------------:| ---------------------:|--------:|-------:|
+| 9 | 39,532 | 39,532 |  |
+| 9 | 39,532 | 39,532 |  |
+| 9 | 39,532 | 39,532 |  |
+| 9 | 39,532 | 39,532 |  |
+| 9 | 39,532 | 39,532 |  |
+| 9 | 39,532 | 39,532 |  |
+|10 | 53,407 | 53,407 |  |
+|11 |  9,122 |  9,122 |  |
+|13 | 83,955 | 83,955 |  | 
+|14 | 43,881 | 43,881 |  |
+
+***
+***
 ## Run started 2018-01-25 on STAGE
 
 Third try of M2C existence_check code - hopefully correct (mostly tied up all the loose ends)
@@ -69,7 +104,9 @@ Third try of M2C existence_check code - hopefully correct (mostly tied up all th
 * disk 9 started Thurs 2018-01-25 21:22:00 UTC, finished Thurs 2018-01-25 22:26:44 UTC (total run time of ~47 min -39,532 moabs)
 * disk 10 started Thurs 2018-01-25 23:19:53 UTC, finished Thurs 2018-01-25 00:16:56 UTC (total run time of ~57 min -53,407 moabs)
 * disk 11 started Fri 2018-01-26 19:17:21 UTC, finished Fri 2018-01-26 19:40:39 UTC (total run time of ~23 min -9,122 moabs)
-* prov logging disabled
+* disk 13 started Fri 2018-01-26 19:16:42 UTC, finished Fri 2018-01-26 20:32:49 UTC (total run time of ~1 hr 24 min -83,955 moabs)
+* disk 14 started Fri 2018-01-26 21:06:32 UTC, finished Mon 2018-01-29 02:43:10 UTC (total run time of 2 days 5 hrs 36 min -43,881 moabs)
+* prov logging enabled
 
 ### Status Info from Catalog
 
