@@ -83,16 +83,23 @@ First try of M2C existence_check on prod
 
 | Storage root | total number of moabs | ok status |  |
 |:------------:| ---------------------:|--------:|-------:|
-| 9 | 39,532 | 39,532 |  |
-| 9 | 39,532 | 39,532 |  |
-| 9 | 39,532 | 39,532 |  |
-| 9 | 39,532 | 39,532 |  |
-| 9 | 39,532 | 39,532 |  |
-| 9 | 39,532 | 39,532 |  |
+| 2 | 132,718 | 132,717 |  |
+| 3 | 116,884 | 116,884 |  |
+| 4 | 129,243 | 129,243 |  |
+| 5 | 153,504 | 153,504 |  |
+| 6 |  88,692 | 88,692 |  |
+| 7 | 108,799 | 108,799 |  |
+| 8 |  64,019 | 64,019 |  |
+| 9 |  39,532 | 39,532 |  |
 |10 | 53,407 | 53,407 |  |
 |11 |  9,122 |  9,122 |  |
 |13 | 83,955 | 83,955 |  | 
 |14 | 43,881 | 43,881 |  |
+##### from rails console
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+```
+
 
 ***
 ***
