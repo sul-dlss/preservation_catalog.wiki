@@ -16,3 +16,18 @@ First try(?) of C2M Version Check
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
 
+### Information from Log
+Counts for Storage Root 11:
+9,122 total moabs; total log lines
+- Version Matched: 9,122 objects (9,132 log lines)
+
+### Performance Data
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+|11 | 2018-01-29T15:59:33.210930 |  2018-01-29T16:10:25.937689 | 10:52 |  9,122 | 2.1| 313 |
+
+##### from rails console
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
