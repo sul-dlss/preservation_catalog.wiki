@@ -83,16 +83,19 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 
 ### Information from Log
 Counts for Storage Root 09:
+39,532 total moabs; 
+- Version Matched: 38,818 objects
+- Incoming > db: 1,428 objects
 
 Counts for Storage Root 11:
-9,122 total moabs; total log lines
+9,122 total moabs; 18,244 total log lines
 - Version Matched: 9,122 objects (9,132 log lines)
 
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
-|09 | 2018-01-31 21:40:04 UTC | 2018-01-31 22:06:47 UTC | 26:42 | 39,5320 | 2.1 | 660 |
+|09 | 2018-01-31 21:40:04 UTC | 2018-01-31 22:06:47 UTC | 26:42 | 39,532 | 2.1 | 660 |
 |11 | 2018-01-29T15:59:33.210930 |  2018-01-29T16:10:25.937689 | 10:52 |  9,122 | 2.1| 313 |
 
 ##### from rails console
