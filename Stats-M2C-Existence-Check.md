@@ -64,19 +64,6 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ## Run started 2018-01-23 on PROD
 First try of M2C existence_check on prod
 * deployed branch v0.2.1 (at febbed9d)
-* disk 2 started
-* disk 3 started
-* disk 4 started
-* disk 5 started
-* disk 6 started 
-* disk 7 started 
-* disk 8 started 
-* disk 9 started 
-* disk 10 started 
-* disk 11 started 
-* disk 12 started
-* disk 13 started
-* disk 14 started
 * prov logging enabled
 
 ### Status Info from Catalog
@@ -114,9 +101,54 @@ Counts for Storage Root 3:
 
 Counts for Storage Root 4:
 192,243 total moabs, 152356 total log lines
-- Version Matched:  (95,434 log lines)
-- Incoming version > Catalog: 
-- Catalog entry Created: 
+- Version Matched:   190,267 objects (237,984 log lines)
+- Incoming version > Catalog: 95906 objects (139494 log lines)
+- Catalog entry Created: 0 objecets
+
+Counts for Storage Root 5:
+153,504 total moabs, 468363 total log lines
+- Version Matched: 145,655 objects (291310 log lines)
+- Incoming version > Catalog: 80,676 (161,353 log lines)
+- Catalog entry Created: 0 objects
+
+Counts for Storage Root 6:
+108,799 88692 total moabs, 269,838 total log lines
+- Version Matched: 84,932 objects (169,864 log lines)
+- Incoming version > Catalog:46,226 (92,452 log lines)
+- Catalog entry Created: 0 objects
+
+Counts for Storage Root 7:
+108,799 total moabs, 330338 total log lines
+- Version Matched: 104860 objects (209720 log lines)
+- Incoming version > Catalog: 56,369 objects (112738 log lines)
+- Catalog entry Created: 0 objects
+
+Counts for Storage Root 8:
+64,019 total moabs, 195784 total log lines
+- Version Matched: 60,294 objects (120588 log lines)
+- Incoming version > Catalog:33872 objects (67744 log lines)
+- Catalog entry Created: 0 objects
+
+Counts for Storage Root 9: 
+39,532 total moabs; 118604 total log lines
+Version Matched: 39524 objects (79,048 log lines)
+Incoming Version > Catalog: 21243 objects (42487 lines)
+Catalog entry Created: 0 objects
+
+Counts for Storage Root 10: 
+53,407 total moabs; 160,223 total log lines
+Version Matched: 53,407 objects (106,810 log lines)
+Incoming Version > Catalog: 27936 objects (55871 log lines)
+Catalog entry Created: 0 objects
+
+Counts for Storage Root 11: 
+(lost the logs)
+Counts for Storage Root 12:
+(lost the logs)
+Counts for Storage Root 13: 
+(lost the logs)
+Counts for Storage Root 14: 
+(lost the logs)
 
 ### Performance Data
 
