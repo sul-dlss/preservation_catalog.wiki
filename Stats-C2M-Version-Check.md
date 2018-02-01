@@ -106,9 +106,9 @@ Counts for Storage Root 13:
 - Incoming > db : 20,279 objects (40,558 log lines)
 
 Counts for Storage Root 14:
-45040 total moabs; total log lines
-- Version Matched: objects
-- Incoming > db : objects (log lines)
+45040 total moabs; 45117 total log lines
+- Version Matched: objects (44963 log lines)
+- Incoming > db :  77 objects objects (154 log lines)
 
 ### Performance Data
 
@@ -118,7 +118,7 @@ Counts for Storage Root 14:
 |10 | 2018-01-31 23:57:56 UTC | 2018-02-01 00:16:02 UTC | 18:05 | 53,407 | 2.8 | 393 |
 |11 | 2018-01-29T15:59:33 UTC | 2018-01-29T16:10:26 UTC | 10:52 |  9,122 | 2.1 | 313 |
 |13 | 2018-02-01 18:27:06 UTC | 2018-02-01 19:12:11 UTC | 45:05 | 83,955 | 1.8 | 647 |
-|14 | 2018-01-30 22:13:59 UTC | 2018-01-30 23:01:33 UTC | 47:34 | 45,040 | 1.1 | 564 |
+|14 | 2018-02-01 22:00:15 UTC | 2018-02-01 22:15:12 UTC | 14:56 | 45,040 | 1.1 | 564 |
 
 ##### from rails console
 ```ruby
