@@ -100,6 +100,23 @@ First try of M2C existence_check on prod
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
 ### Information from Log
+Counts for Storage Root 2:
+132,718 total moabs; 166338 total log lines
+- Version Matched: 49,031 objects (98,062 total log lines)
+- Incoming Version > Catalog: 29,327 objects (58,653 log lines)
+- Catalog entry Created: 0 objects 
+
+Counts for Storage Root 3:
+116,884 total moabs; 357550 total log lines
+- Version Matched:  109,988 objects (219976 log lines)
+- Incoming version > Catalog: 61,890 objects (123780 log lines)
+- Catalog entry Created: 0 objects
+
+Counts for Storage Root 4:
+192,243 total moabs, 152356 total log lines
+- Version Matched:  (95,434 log lines)
+- Incoming version > Catalog: 
+- Catalog entry Created: 
 
 ### Performance Data
 
