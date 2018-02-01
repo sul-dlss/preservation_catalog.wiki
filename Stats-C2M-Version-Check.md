@@ -66,6 +66,7 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 First try(?) of C2M Version Check
 * deployed `master` at `40ad2ed78871b16c5a016b1d74ddce898b472e2e`
 * disk09 started on `Wed 2018-01-31T21:40:04` ended on `Wed 2018-01-31T22:06:47` (total run time of ~26 min -39,532 moabs)
+* disk10 started on `Wed 2018-01-31 23:57:56 UTC` ended on `Wed 2018-02-01 00:16:02 UTC` (total run time of ~18 min -53,407 moabs)
 * disk11 started on `Mon 2018-01-29T15:59:33.210930` ended on `Mon 2018-01-29T16:10:25.937689` (total run time of ~10 min - 9,122 moabs)
 * prov logging disabled
 
@@ -74,6 +75,7 @@ First try(?) of C2M Version Check
 | Storage root | total number of moabs | ok status |  |
 |:------------:| ---------------------:|--------:|-------:|
 | 9 | 39,532 | 39,532 |  |
+|10 | 53,407 | 53,407 |  |
 |11 |  9,122 |  9,122 |  |
 
 ##### from rails console
@@ -87,6 +89,11 @@ Counts for Storage Root 09:
 - Version Matched: 38,818 objects
 - Incoming > db: 1,428 objects
 
+Counts for Storage Root 10:
+53,407 total moabs;
+- Version Matched: 52,885 objects
+- Incoming > db: 1,044 objects
+
 Counts for Storage Root 11:
 9,122 total moabs; 18,244 total log lines
 - Version Matched: 9,122 objects (9,132 log lines)
@@ -96,6 +103,7 @@ Counts for Storage Root 11:
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 |09 | 2018-01-31 21:40:04 UTC | 2018-01-31 22:06:47 UTC | 26:42 | 39,532 | 2.1 | 660 |
+|10 | 2018-01-31 23:57:56 UTC | 2018-02-01 00:16:02 UTC | 18:05 | 53,407 | 2.8 | 393 |
 |11 | 2018-01-29T15:59:33.210930 |  2018-01-29T16:10:25.937689 | 10:52 |  9,122 | 2.1| 313 |
 
 ##### from rails console
