@@ -77,7 +77,7 @@ First try(?) of C2M Version Check
 | 9 | 39,532 | 39,532 |  |
 |10 | 53,407 | 53,407 |  |
 |11 |  9,122 |  9,122 |  |
-|13 | 
+|13 | 83,955 | 83,955 |  |
 
 ##### from rails console
 ```ruby
@@ -100,16 +100,17 @@ Counts for Storage Root 11:
 - Version Matched: 9,122 objects (9,132 log lines)
 
 Counts for Storage Root 13:
-
-
+83,955 total moabs; 104,234 total log lines
+- Version Matched: 63,676 objects
+- Incoming > db : 20,279 objects (40,558 log lines)
 ### Performance Data
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
 |09 | 2018-01-31 21:40:04 UTC | 2018-01-31 22:06:47 UTC | 26:42 | 39,532 | 2.1 | 660 |
 |10 | 2018-01-31 23:57:56 UTC | 2018-02-01 00:16:02 UTC | 18:05 | 53,407 | 2.8 | 393 |
-|11 | 2018-01-29T15:59:33.210930 |  2018-01-29T16:10:25.937689 | 10:52 |  9,122 | 2.1| 313 |
-|13 | 
+|11 | 2018-01-29T15:59:33 UTC | 2018-01-29T16:10:26 UTC | 10:52 |  9,122 | 2.1 | 313 |
+|13 | 2018-02-01 18:27:06 UTC | 2018-02-01 19:12:11 UTC | 45:05 | 83,955 | 1.8 | 647 |
 
 ##### from rails console
 ```ruby
