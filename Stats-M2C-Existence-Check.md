@@ -131,24 +131,15 @@ Counts for Storage Root 8:
 
 Counts for Storage Root 9: 
 39,532 total moabs; 118604 total log lines
-Version Matched: 39524 objects (79,048 log lines)
-Incoming Version > Catalog: 21243 objects (42487 lines)
-Catalog entry Created: 0 objects
+-Version Matched: 39524 objects (79,048 log lines)
+-Incoming Version > Catalog: 21243 objects (42487 lines)
+-Catalog entry Created: 0 objects
 
 Counts for Storage Root 10: 
 53,407 total moabs; 160,223 total log lines
-Version Matched: 53,407 objects (106,810 log lines)
-Incoming Version > Catalog: 27936 objects (55871 log lines)
-Catalog entry Created: 0 objects
-
-Counts for Storage Root 11: 
-(lost the logs)
-Counts for Storage Root 12:
-(lost the logs)
-Counts for Storage Root 13: 
-(lost the logs)
-Counts for Storage Root 14: 
-(lost the logs)
+-Version Matched: 53,407 objects (106,810 log lines)
+-Incoming Version > Catalog: 27936 objects (55871 log lines)
+-Catalog entry Created: 0 objects
 
 ### Performance Data
 
