@@ -76,7 +76,7 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 * started at 2018-02-09 04:29:37 UTC, finished at 2018-02-09T07:30:55Z (for a total run time of about 3 hours)
 ### Performance Data
 
-(Example):
+(1st row, batch size is set to 1,000, 2nd row, batch size is set to 10,000):
 
 | Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
 |:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
