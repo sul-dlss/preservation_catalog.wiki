@@ -60,6 +60,37 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 ## (End Template)
 ***
 ***
+## Run started 2018-02-09 on STAGE
+
+(C2M coding completed)
+
+* deployed `master` branch (at 15ed47e)
+* storage root 04
+* started at 2018-02-08 23:25:00 UTC, finished at 2018-02-09T03:08:58Z (for a total run time of about 4 hours)
+* prov logging enabled
+* stage VM (5 GB RAM, 5 CPUs)
+* `c2m_sql_limit` set to 1000
+-----------------------------
+* with `c2m_sql_limit` set to 10000
+* all other variables the same
+* started at 2018-02-09 04:29:37 UTC, finished at 2018-02-09T07:30:55Z (for a total run time of about 3 hours)
+### Performance Data
+
+(Example):
+
+| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
+|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
+| 4 | 2018-02-08 23:25:00 UTC | 2018-02-09T03:08:58Z | ~3:43 | 129,243 | 2.6 | 201 |
+| 4 | 2018-02-09 04:29:37 UTC | 2018-02-09T07:30:55Z | ~3:01 | 129,243 | 2.6 | 201 |
+
+##### from rails console
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
+
+#### Profiling
+
+(see shared/log/profile_C2M_check_version_on_dir2018-02-08T19:08:56-flat.txt and profile_C2M_check_version_on_dir2018-02-08T23:30:54-flat.txt)
 
 ### Run started 2018-01-25 on STAGE
 
