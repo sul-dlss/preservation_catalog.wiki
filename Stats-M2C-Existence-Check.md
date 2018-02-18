@@ -1,5 +1,12 @@
 # M2C Existence Check Stats
 
+Timings via rails console:
+
+```
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.last_version_audit)', 'max(preserved_copies.last_version_audit)', '(max(preserved_copies.last_version_audit)-min(preserved_copies.last_version_audit))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
+
+
 ***
 
 ## (Template) Run started 20xx-xx-xx on prod/stage
