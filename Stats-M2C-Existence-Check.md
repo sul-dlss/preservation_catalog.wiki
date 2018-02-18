@@ -1,5 +1,7 @@
 # M2C Existence Check Stats
 
+There is now a NEW and IMPROVED place to enter stats.  Currently an Excel spreadsheet on Naomi's laptop, but soon to be avail to all ...
+
 Timings via rails console:
 
 ```ruby
