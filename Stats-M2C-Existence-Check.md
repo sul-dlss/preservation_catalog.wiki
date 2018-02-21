@@ -14,7 +14,7 @@ Status info via rails console:
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
 
-Information from Rails log:
+#### Information from Rails log:
 
 Counts for:
 - Version Matched 
