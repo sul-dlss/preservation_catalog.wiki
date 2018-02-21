@@ -14,37 +14,7 @@ Status info via rails console:
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
 
-
-***
-
-## (Template) Run started 20xx-xx-xx on prod/stage
-
-(Description of what is diff since last run)
-
-* deployed xxxx branch (at commit-sha)
-* storage roots xx through xx (xxx moabs in total)
-* started xxx, 20xx-xx-xxTxx:xx:xxZ (or local time), finished xxx 20xx-xx-xxTxx:xx:xxZ (for a total run time of xx days)
-* prov logging disabled/enabled
-* stage/prod VM (5 GB RAM, 5 CPUs)
-
-### Performance Data
-
-(Example):
-
-| Storage root |  start time  |    end time    | elapsed time | number of moabs | avg moab version | avg moab size (in MB) |
-|:------------:|-------------:|---------------:|-------------:|----------------:|-----------------:|----------------------:|
-| 2 | 2017-11-18T08:36:14Z | 2017-11-19T01:48:55Z | 17:12:40 | 132,718 | 5.2 | 242 |
-
-##### from rails console
-```ruby
-Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.updated_at)', 'max(preserved_copies.updated_at)', '(max(preserved_copies.updated_at)-min(preserved_copies.updated_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
-```
-
-#### Profiling
-
-(see shared/log/profiler_flat_check_existence_for_dir[timestamp]-flat.txt)
-
-### Information from Log
+Information from Rails log:
 
 Counts for:
 - Version Matched 
@@ -58,22 +28,6 @@ grep logs for:
 - "updated"
 - "db object does not exist" for creating db objects (will change)
 
-### Status Info from Catalog
-
-(Example:)
-
-| Storage root | total number of moabs | ok status | expected_vers_not_found_on_storage status |
-|:------------:| ---------------------:|--------:|-------:|
-| 14 | 30,978 | 30,466 | 512 |
-
-
-##### from rails console
-```ruby
-# to get valid and invalid moab counts by endpoint
-PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
-```
-
-## (End Template)
 ***
 ***
 ## Run started 2018-01-23 on PROD
