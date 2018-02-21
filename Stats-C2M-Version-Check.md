@@ -1,5 +1,30 @@
 # C2M Version Check Stats
 
+There is now a NEW and IMPROVED place to enter stats.  Currently an Excel spreadsheet on Naomi's laptop, but soon to be avail to all ...
+
+Timings via rails console:
+
+```ruby
+Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.last_version_audit)', 'max(preserved_copies.last_version_audit)', '(max(preserved_copies.last_version_audit)-min(preserved_copies.last_version_audit))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+```
+
+Status info via rails console:
+
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+```
+
+#### from Rails logs:
+
+things like the below are ways to get counts of version comparisons, errors, etc.
+
+- `ack -i less production.log-2018021*`
+- `ack services-disk02 production.log-2018021* | ack -i greater | wc -l` (and then divide by 2, because currently 2 lines for each druid)
+- `ack services-disk02 production.log-2018021* | ack -i matches | wc -l`
+- `ack ERROR`
+- `v matches` (for NOT matches)
+
+
 ***
 ## (Template) Run started 20xx-xx-xx on prod/stage
 
