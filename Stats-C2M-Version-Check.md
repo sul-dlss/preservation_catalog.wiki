@@ -1,6 +1,6 @@
 # C2M Version Check Stats
 
-There is now a NEW and IMPROVED place to enter stats.  Currently an Excel spreadsheet on Naomi's laptop, but soon to be avail to all ...
+There is now a NEW and IMPROVED document for stats:  https://docs.google.com/spreadsheets/d/1Xvk02asCm75lj5eCOrruhT0i9T8r8kHpUYjoEvLKbqM
 
 Timings via rails console:
 
