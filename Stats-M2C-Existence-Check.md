@@ -30,6 +30,11 @@ grep logs for:
 
 ***
 ***
+
+## OLD information below this line.  
+
+See https://docs.google.com/spreadsheets/d/1Xvk02asCm75lj5eCOrruhT0i9T8r8kHpUYjoEvLKbqM instead, and profiling data in logs directory on VMs.
+
 ## Run started 2018-01-23 on PROD
 First try of M2C existence_check on prod
 * deployed branch v0.2.1 (at febbed9d)
