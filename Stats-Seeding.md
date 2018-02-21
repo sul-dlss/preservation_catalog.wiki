@@ -26,6 +26,10 @@ grep for things such as
 ***
 ***
 
+## OLD information below this line.  
+
+See https://docs.google.com/spreadsheets/d/1Xvk02asCm75lj5eCOrruhT0i9T8r8kHpUYjoEvLKbqM instead, and profiling data in logs directory on VMs.
+
 ## Run started 2018-01-25 on STAGE
 * 1,176,721 moabs on storage roots 2-14; 1 invalid (on root 2, invalid version directory)
 * deployed code was master branch = v0.2.1 (at febbe9d)
