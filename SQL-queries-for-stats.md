@@ -43,3 +43,8 @@ Status info:
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
 
+### Info about object sizes for endpoints:
+
+```ruby
+PreservedCopy.where(endpoint_id: 3).order(size: :desc).limit(20).pluck(:size)
+```
