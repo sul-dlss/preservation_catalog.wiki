@@ -47,4 +47,5 @@ PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_locat
 
 ```ruby
 PreservedCopy.where(endpoint_id: 3).order(size: :desc).limit(20).pluck(:size)
+PreservedCopy.where(endpoint_id: 1).order(size: :desc).offset(1000).limit(20).pluck(:size)
 ```
