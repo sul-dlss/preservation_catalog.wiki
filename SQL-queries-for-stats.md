@@ -28,6 +28,12 @@ Status info via rails console:
 ```ruby
 PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
 ```
+### Checksum Validation
+
+Timing via Rails Console
+```ruby
+Endpoint.joins(:preserved_copies).where.not(preserved_copies: {last_checksum_validation: nil}).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'max(last_checksum_validation)-min(last_checksum_validation)')
+```
 
 ### Seeding the Catalog
 
