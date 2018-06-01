@@ -1,5 +1,9 @@
 There is now a NEW and IMPROVED document for stats:  https://docs.google.com/spreadsheets/d/1Xvk02asCm75lj5eCOrruhT0i9T8r8kHpUYjoEvLKbqM
 
+### druid and endpoint for Moabs that failed their last checksum validation (ordered by endpoint, then druid)
+```ruby
+PreservedCopy.invalid_checksum.joins(:endpoint, :preserved_object).order('endpoints.endpoint_name', 'preserved_objects.druid').pluck(:druid, :endpoint_name)
+```
 
 ### M2C Existence Check Stats
 
