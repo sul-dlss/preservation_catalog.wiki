@@ -5,7 +5,7 @@
 * `AWS_ACCESS_KEY_ID`
 * `AWS_SECRET_ACCESS_KEY`
 
-Note: Keys are region-specific.
+Note: Keys are region-specific so these 3 values will typically be set all at the same time.
 
 ### ENV
 
