@@ -31,3 +31,4 @@ The component most sensitive to this configuration will be the "delivery jobs" s
 AWS_ACCESS_KEY_ID=ABC AWS_SECRET_ACCESS_KEY=123 AWS_REGION=us-west-2 QUEUES=s3_endpoint_delivery bundle exec rake resque:work
 AWS_ACCESS_KEY_ID=XYZ AWS_SECRET_ACCESS_KEY=987 AWS_REGION=us-east-1 QUEUES=s3_us_east_1_delivery bundle exec rake resque:work
 ```
+The mechanism to accomplish that is effectively delegated to Ops.  
