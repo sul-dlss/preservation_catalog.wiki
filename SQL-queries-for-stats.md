@@ -43,6 +43,11 @@ Timing via Rails Console
 ```ruby
 Endpoint.joins(:preserved_copies).where.not(preserved_copies: {last_checksum_validation: nil}).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'max(last_checksum_validation)-min(last_checksum_validation)')
 ```
+Status:
+
+```ruby
+PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+```
 
 ### Seeding the Catalog
 
@@ -52,11 +57,6 @@ Timings, avg version number, avg size:
 Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.created_at)', 'max(preserved_copies.created_at)', '(max(preserved_copies.created_at)-min(preserved_copies.created_at))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
 ```
 
-Status:
-
-```ruby
-PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
-```
 
 ### Info about object sizes for endpoints:
 
