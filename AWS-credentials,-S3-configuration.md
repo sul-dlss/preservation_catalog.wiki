@@ -23,7 +23,7 @@ export AWS_REGION=us-west-2
 bundle exec rails console production
 # don't forget to exit the shell or unset the variables to avoid mistakenly including them later
 ```
-Our application will also recognize the AWS_PROFILE ENV variable, which will distinguish one 'set' of key and region values, multiple sets of which can be defined in configuration files. Currently we use Puppet to provision those configuration files onto our worker machines.
+Our application will also recognize the `AWS_PROFILE` ENV variable, which will distinguish one 'set' of key and region values, multiple sets of which can be defined in configuration files. Currently we use Puppet to provision those configuration files onto our worker machines.
 
 ### Jobs Jobs Jobs
 
