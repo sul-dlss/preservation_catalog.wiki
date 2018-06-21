@@ -27,7 +27,7 @@ For the third terminal window we are going to start the Zipmaker, zips_made, end
 ### **Third Terminal Window:**
 **[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUES=preservation_catalog_production_zipmaker,preservation_catalog_production_zips_made,preservation_catalog_production_endpoint_events,preservation_catalog_production_results_recorder bundle exec rake resque:work**
 
-### **Fourth Terminal Window: **
+### **Fourth Terminal Window:**
 Looking for an object to replicate. Find an unreplicated preserved_copy, get its correlated preserved_object and run PO.create_archive_preserved_copies(archive_version)
 
 **[pres@preservation-catalog-stage-02 current]$ bundle exec rails console production**
