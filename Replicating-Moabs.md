@@ -1,6 +1,6 @@
 Replicating 1 druid, version preserved copy to sul-sdr-aws-us-east-1-test and sul-sdr-aws-us-west-2-test. Note: The preservation_policy must be set to default.
 
-First Terminal Window:
+### **First Terminal Window:**
 Load all environment variables needed for the east endpoint. This includes the AWS_BUCKET_NAME, AWS_SECRET_ACCESS_KEY, AWS_REGION, and AWS_ACCESS_KEY. Once the environment variables are loaded up, start the us east worker. 
 
 [pres@preservation-catalog-stage-02 current]$ . aws_east_env.sh 
@@ -9,31 +9,31 @@ AWS_BUCKET_NAME=sul-sdr-aws-us-east-1-test
 AWS_SECRET_ACCESS_KEY=
 AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=
-[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=preservation_catalog_production_s3_us_east_1_delivery bundle exec rake resque:work
+**[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=preservation_catalog_production_s3_us_east_1_delivery bundle exec rake resque:work**
 
 Do the same steps for the west endpoint in a second terminal window.
 
-Second Terminal Window:
+**### Second Terminal Window:**
 [pres@preservation-catalog-stage-02 current]$ . aws_west_env.sh 
 [pres@preservation-catalog-stage-02 current]$ env | grep AWS
 AWS_BUCKET_NAME=sul-sdr-aws-us-west-2-test
 AWS_SECRET_ACCESS_KEY=
 AWS_REGION=us-west-2
 AWS_ACCESS_KEY_ID=
-[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=preservation_catalog_production_s3_us_west_2_delivery bundle exec rake resque:work
+**[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=preservation_catalog_production_s3_us_west_2_delivery bundle exec rake resque:work**
 
 For the third terminal window we are going to start the Zipmaker, zips_made, endpoint_events, and results_recorder workers.
  
-Third Terminal Window:
-[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUES=preservation_catalog_production_zipmaker,preservation_catalog_production_zips_made,preservation_catalog_production_endpoint_events,preservation_catalog_production_results_recorder bundle exec rake resque:work
+**### Third Terminal Window:**
+**[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUES=preservation_catalog_production_zipmaker,preservation_catalog_production_zips_made,preservation_catalog_production_endpoint_events,preservation_catalog_production_results_recorder bundle exec rake resque:work**
 
-Fourth Terminal Window: 
+**### Fourth Terminal Window: **
 Looking for an object to replicate. Find an unreplicated preserved_copy, get its correlated preserved_object and run PO.create_archive_preserved_copies(archive_version)
 
-[pres@preservation-catalog-stage-02 current]$ bundle exec rails console production
+**[pres@preservation-catalog-stage-02 current]$ bundle exec rails console production**
 Loading production environment (Rails 5.1.5)
-pry(main)> PreservedCopy.third.preserved_object.create_archive_preserved_copies(3)
-pry(main)> pc_east = PreservedCopy.find(9125)
+pry(main)> PreservedCopy.third.preserved_object.create_archive_preserved_copies(3) Note: This Method name will change.
+pry(main)>** pc_east = PreservedCopy.find(9125)**
 => #<PreservedCopy:0x000000000523e8f8
  id: 9125,
  version: 3,
@@ -46,7 +46,7 @@ pry(main)> pc_east = PreservedCopy.find(9125)
  size: 39384,
  status: "unreplicated",
  last_version_audit: nil>
-pry(main)> pc_east.endpoint
+pry(main)> **pc_east.endpoint**
 => #<Endpoint:0x0000000003c62ca0
  id: 12,
  endpoint_name: "aws_s3_east_1",
@@ -57,9 +57,9 @@ pry(main)> pc_east.endpoint
  endpoint_type_id: 3,
  delivery_class: S3EastDeliveryJob> 
 
-Can similarly set the pc_west variable like above.
+_Can similarly set the **pc_west** variable like above._
 
-pry(main)> ZipmakerJob.perform_later('bb214wm4472', 3)
+pry(main)> **ZipmakerJob.perform_later('bb214wm4472', 3)**
 Enqueued ZipmakerJob (Job ID: 9f381ec3-6f5e-4dea-abf2-0f147743b54b) to Resque(preservation_catalog_production_zipmaker) with arguments: "bb214wm4472", 3
 => #<ZipmakerJob:0x0000000003aabdf8
  @arguments=["bb214wm4472", 3],
