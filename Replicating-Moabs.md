@@ -3,12 +3,13 @@ Replicating 1 druid, version preserved copy to sul-sdr-aws-us-east-1-test and su
 ### **First Terminal Window:**
 Load all environment variables needed for the east endpoint. This includes the AWS_BUCKET_NAME, AWS_SECRET_ACCESS_KEY, AWS_REGION, and AWS_ACCESS_KEY. Once the environment variables are loaded up, start the us east worker. 
 
-[pres@preservation-catalog-stage-02 current]$ . aws_east_env.sh 
+[pres@preservation-catalog-stage-02 current]$ . aws_east_env.sh  
 [pres@preservation-catalog-stage-02 current]$ env | grep AWS  
 AWS_BUCKET_NAME=sul-sdr-aws-us-east-1-test  
 AWS_SECRET_ACCESS_KEY=  
 AWS_REGION=us-east-1   
 AWS_ACCESS_KEY_ID=  
+
 **[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=preservation_catalog_production_s3_us_east_1_delivery bundle exec rake resque:work**
 
 Do the same steps for the west endpoint in a second terminal window.
