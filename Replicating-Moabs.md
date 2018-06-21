@@ -13,7 +13,7 @@ AWS_ACCESS_KEY_ID=
 
 Do the same steps for the west endpoint in a second terminal window.
 
-### **Second Terminal Window: **
+### **Second Terminal Window:**
 [pres@preservation-catalog-stage-02 current]$ . aws_west_env.sh 
 [pres@preservation-catalog-stage-02 current]$ env | grep AWS
 AWS_BUCKET_NAME=sul-sdr-aws-us-west-2-test
