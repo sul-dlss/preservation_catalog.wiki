@@ -13,7 +13,7 @@ AWS_ACCESS_KEY_ID=
 
 Do the same steps for the west endpoint in a second terminal window.
 
-**### Second Terminal Window: **
+### **Second Terminal Window: **
 [pres@preservation-catalog-stage-02 current]$ . aws_west_env.sh 
 [pres@preservation-catalog-stage-02 current]$ env | grep AWS
 AWS_BUCKET_NAME=sul-sdr-aws-us-west-2-test
@@ -24,10 +24,10 @@ AWS_ACCESS_KEY_ID=
 
 For the third terminal window we are going to start the Zipmaker, zips_made, endpoint_events, and results_recorder workers.
  
-**### Third Terminal Window:**
+### **Third Terminal Window:**
 **[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUES=preservation_catalog_production_zipmaker,preservation_catalog_production_zips_made,preservation_catalog_production_endpoint_events,preservation_catalog_production_results_recorder bundle exec rake resque:work**
 
-**### Fourth Terminal Window: **
+### **Fourth Terminal Window: **
 Looking for an object to replicate. Find an unreplicated preserved_copy, get its correlated preserved_object and run PO.create_archive_preserved_copies(archive_version)
 
 **[pres@preservation-catalog-stage-02 current]$ bundle exec rails console production**
