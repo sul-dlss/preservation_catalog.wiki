@@ -38,10 +38,10 @@ For the third terminal window we are going to start the Zipmaker, zips_made, end
 ### **Fourth Terminal Window:**
 Looking for an object to replicate. Find an unreplicated preserved_copy, get its correlated preserved_object and run PO.create_archive_preserved_copies(archive_version)
 ``` ruby
-**[pres@preservation-catalog-stage-02 current]$ bundle exec rails console production**
-Loading production environment (Rails 5.1.5)
+[pres@preservation-catalog-stage-02 current]$ bundle exec rails console production
+Loading production environment (Rails 5.1.5)   
 pry(main)> PreservedCopy.third.preserved_object.create_archive_preserved_copies(3) Note: This Method name will change.  
-pry(main)>** pc_east = PreservedCopy.find(9125)**  
+pry(main)>pc_east = PreservedCopy.find(9125)  
 => #<PreservedCopy:0x000000000523e8f8  
  id: 9125,  
  version: 3,  
@@ -54,7 +54,7 @@ pry(main)>** pc_east = PreservedCopy.find(9125)**
  size: 39384,
  status: "unreplicated",
  last_version_audit: nil>
-pry(main)> **pc_east.endpoint**  
+pry(main)> pc_east.endpoint  
 => #<Endpoint:0x0000000003c62ca0  
  id: 12,  
  endpoint_name: "aws_s3_east_1",  
@@ -68,7 +68,7 @@ pry(main)> **pc_east.endpoint**
 _Can similarly set the **pc_west** variable like above._  
 
 ```ruby
-pry(main)> **ZipmakerJob.perform_later('bb214wm4472', 3)**  
+pry(main)> ZipmakerJob.perform_later('bb214wm4472', 3)  
 Enqueued ZipmakerJob (Job ID: 9f381ec3-6f5e-4dea-abf2-0f147743b54b) to Resque(preservation_catalog_production_zipmaker)   with arguments: "bb214wm4472", 3  
 => #<ZipmakerJob:0x0000000003aabdf8  
  @arguments=["bb214wm4472", 3],  
@@ -80,9 +80,13 @@ Enqueued ZipmakerJob (Job ID: 9f381ec3-6f5e-4dea-abf2-0f147743b54b) to Resque(pr
 ```
 
 Now check your logs to make sure the Queues were enqueued and the jobs were performed. From your desktop, you can double check to see if your object was replicated to the cloud by doing the following:
+```sh
 brew install awscli
-When checking US EAST or US WEST make sure the credentials are loaded up in your environment, by following the same steps as above.
+```
+When checking US EAST or US WEST make sure the credentials are loaded up in your environment, by following the same steps as above.  
 Example command to check a bucket, swap the druid, version and east-1/west-2
+```sh
 aws s3 ls s3://sul-sdr-aws-us-west-2-test/bb/107/kv/3508/bb107kv3508.v0001.zip
 Output> 2018-06-13 17:05:27 695705169 bb102kv3508.v0001.zip
+```
 Your object has been successfully replicated!
