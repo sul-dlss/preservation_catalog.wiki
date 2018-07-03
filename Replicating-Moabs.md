@@ -28,15 +28,12 @@ AWS_ACCESS_KEY_ID=
 [pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=preservation_catalog_production_s3_us_west_2_delivery bundle exec rake resque:work**
 ```
 
-For the third terminal window we are going to start the Zipmaker, zips_made, endpoint_events, and results_recorder workers.
- 
-### **Third Terminal Window:**
-```ruby
-[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUES=preservation_catalog_production_zipmaker,preservation_catalog_production_zips_made,preservation_catalog_production_endpoint_events,preservation_catalog_production_results_recorder bundle exec rake resque:work
-```
+The Zipmaker, zips_made, endpoint_events, and results_recorder workers should already be waiting for work, thanks to `resque-pool`.
 
-### **Fourth Terminal Window:**
-Looking for an object to replicate. Find an unreplicated preserved_copy, get its correlated preserved_object and run PO.create_archive_preserved_copies(archive_version)
+### **Third Terminal Window:**
+You should be able to run `replicate!` on the `PreservedCopy` you want to replicate, but the below is another way to do that.
+
+Looking for an object to replicate. Find an unreplicated preserved_copy, get its correlated preserved_object and run PO.create_archive_preserved_copies(archive_version).
 ``` ruby
 [pres@preservation-catalog-stage-02 current]$ bundle exec rails console production
 Loading production environment (Rails 5.1.5)   
