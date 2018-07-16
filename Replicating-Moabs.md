@@ -28,7 +28,10 @@ AWS_ACCESS_KEY_ID=
 [pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=s3_us_west_2_delivery bundle exec rake resque:work
 ```
 
-The Zipmaker, zips_made, endpoint_events, and results_recorder workers should already be waiting for work, thanks to `resque-pool`.
+The Zipmaker, zips_made, endpoint_events, and results_recorder workers should already be waiting for work, thanks to `resque-pool`. If `resque-pool` is not running then in another terminal window you will want to run the following command:
+```ruby
+RAILS_ENV=production QUEUES=zipmaker,zips_made,endpoint_events,results_recorder bundle exec rake resque:work
+```
 
 ### **Third Terminal Window:**
 You should be able to run `replicate!` on the `PreservedCopy` you want to replicate, but the below is another way to do that.
