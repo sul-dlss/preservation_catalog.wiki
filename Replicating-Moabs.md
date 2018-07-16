@@ -11,7 +11,7 @@ AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=  
 ```
 ```ruby
-[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=preservation_catalog_production_s3_us_east_1_delivery bundle exec rake resque:work
+[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=s3_us_east_1_delivery bundle exec rake resque:work
 ```
 Do the same steps for the west endpoint in a second terminal window.
 
@@ -25,7 +25,7 @@ AWS_REGION=us-west-2
 AWS_ACCESS_KEY_ID=  
 ```
 ```ruby
-[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=preservation_catalog_production_s3_us_west_2_delivery bundle exec rake resque:work**
+[pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=s3_us_west_2_delivery bundle exec rake resque:work
 ```
 
 The Zipmaker, zips_made, endpoint_events, and results_recorder workers should already be waiting for work, thanks to `resque-pool`.
