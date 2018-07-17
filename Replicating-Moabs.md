@@ -1,6 +1,13 @@
 Replicating 1 druid, version preserved copy to sul-sdr-aws-us-east-1-test and sul-sdr-aws-us-west-2-test. Note: The preservation_policy must be set to default.
 
 ### **First Terminal Window:**
+Now that we have set up the AWS Credentials, we can now use the following command to load the environment variables needed.
+```sh
+export AWS_PROFILE=us_east_1
+export AWS_BUCK_NAME=sul-sdr-aws-us-east-1-test
+```
+---OLD---
+
 Load all environment variables needed for the east endpoint. This includes the AWS_BUCKET_NAME, AWS_SECRET_ACCESS_KEY, AWS_REGION, and AWS_ACCESS_KEY. Once the environment variables are loaded up, start the us east worker. 
 ```sh
 [pres@preservation-catalog-stage-02 current]$ . aws_east_env.sh  
@@ -10,6 +17,7 @@ AWS_SECRET_ACCESS_KEY=
 AWS_REGION=us-east-1   
 AWS_ACCESS_KEY_ID=  
 ```
+---OLD---
 ```ruby
 [pres@preservation-catalog-stage-02 current]$ RAILS_ENV=production QUEUE=s3_us_east_1_delivery bundle exec rake resque:work
 ```
