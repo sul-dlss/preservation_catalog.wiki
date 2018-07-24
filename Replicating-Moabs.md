@@ -1,3 +1,57 @@
+Replicating is simpler compared to the older approach documented below. You no longer need to explicitly set up credentials or environment variables, or set up workers. In brief, you will just need to find an object to replicate, and then hand off the druid and version of the object to the `ZipmakerJob`.
+
+Look for an object to replicate. Find a `PreservedCopy` that either has `ZippedMoabVersions` to replicate, or `create_zipped_moab_versions!` for it.
+
+```ruby
+[19] pry(main)> pc = PreservedCopy.find(1405061)
+=> #<PreservedCopy:0x0000000005c50c60
+ id: 1405061,
+ version: 1,
+ preserved_object_id: 1405053,
+ endpoint_id: 14,
+ created_at: Tue, 24 Jul 2018 18:28:35 UTC +00:00,
+ updated_at: Tue, 24 Jul 2018 18:28:35 UTC +00:00,
+ last_moab_validation: Tue, 24 Jul 2018 18:28:35 UTC +00:00,
+ last_checksum_validation: Tue, 24 Jul 2018 18:28:35 UTC +00:00,
+ size: 20140,
+ status: "ok",
+ last_version_audit: Tue, 24 Jul 2018 18:28:35 UTC +00:00>
+[20] pry(main)> pc.zipped_moab_versions
+=> []
+[21] pry(main)> pc.create_zipped_moab_versions!(1)
+=> [#<ZippedMoabVersion:0x0000000005d4bc00
+  id: 15,
+  version: 1,
+  last_existence_check: nil,
+  preserved_copy_id: 1405061,
+  zip_endpoint_id: 1,
+  created_at: Tue, 24 Jul 2018 20:08:22 UTC +00:00,
+  updated_at: Tue, 24 Jul 2018 20:08:22 UTC +00:00,
+  status: "unreplicated">,
+ #<ZippedMoabVersion:0x0000000005d5b3f8
+  id: 16,
+  version: 1,
+  last_existence_check: nil,
+  preserved_copy_id: 1405061,
+  zip_endpoint_id: 2,
+  created_at: Tue, 24 Jul 2018 20:08:22 UTC +00:00,
+  updated_at: Tue, 24 Jul 2018 20:08:22 UTC +00:00,
+  status: "unreplicated">]
+[22] pry(main)> pc.replicate!
+Enqueued ZipmakerJob (Job ID: 53eafb1e-e5fc-43b9-9ec0-feabb5e330a9) to Resque(zipmaker) with arguments: "sv273fn1122", 1
+=> #<ZipmakerJob:0x0000000005df7aa0 @arguments=["sv273fn1122", 1], @executions=0, @job_id="53eafb1e-e5fc-43b9-9ec0-feabb5e330a9", @priority=nil, @queue_name="zipmaker">
+```
+
+You can then verify whether the object has replicated via the `awscli`:
+```bash
+$ AWS_PROFILE=us_east_1 aws s3 ls s3://sul-sdr-aws-us-east-1-archive/sv/273/fn/1122/sv273fn1122.v0001.zip
+2018-07-24 13:08:36      22792 sv273fn1122.v0001.zip
+$ AWS_PROFILE=us_west_2 aws s3 ls s3://sul-sdr-aws-us-west-2-archive/sv/273/fn/1122/sv273fn1122.v0001.zip
+2018-07-24 13:08:34      22792 sv273fn1122.v0001.zip
+```
+
+----BELOW IS OUTDATED----
+
 Replicating 1 druid, version preserved copy to sul-sdr-aws-us-east-1-test and sul-sdr-aws-us-west-2-test. Note: The preservation_policy must be set to default.
 
 ### **First Terminal Window:**
