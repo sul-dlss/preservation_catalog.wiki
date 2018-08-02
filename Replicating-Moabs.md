@@ -55,7 +55,7 @@ For the whole storage root, do:
 => #<MoabStorageRoot:0x0000000003c8d8b0 id: 6, name: "services-disk07", created_at: ..., updated_at: ..., storage_location: "/services-disk07/sdr2objects">
 > root.complete_moabs.count
 => 108799
-root.complete_moabs.find_each { |cm| cm.zipped_moab_versions.each(&:replicate!) }
+> root.complete_moabs.find_each { |cm| cm.zipped_moab_versions.each(&:replicate!) }
 => ...
 ```
 
