@@ -20,3 +20,6 @@ This `exec` actually deletes the `.zip` file, its zip parts and any related MD5s
 find /sdr-transfers -mindepth 5 -type f -name "*.zip" -mtime +1 -exec bash -c 'TARGET="{}"; rm -v ${TARGET%ip}*' \;
 ```
 
+### Scheduling cleanup
+
+See [config/schedule.rb](https://github.com/sul-dlss/preservation_catalog/blob/master/config/schedule.rb) for managing the execution schedule of cache cleanup.
