@@ -18,8 +18,9 @@ The following ruby code can be pasted and run in the rails console:
 ```ruby
 moab_size_limit = 10_000_000_000
 result_limit = 10_000
+endpoint = ZipEndpoint.find_by!(endpoint_name: 'aws_s3_west_2')
 CompleteMoab.where.not(
-  id: ZipEndpoint.find_by!(endpoint_name: 'aws_s3_west_2').zipped_moab_versions.select(:complete_moab_id)
+  id: endpoint.zipped_moab_versions.select(:complete_moab_id)
 ).where("size < ?", moab_size_limit).limit(result_limit).find_each(&:create_zipped_moab_versions!)
 ```
 
