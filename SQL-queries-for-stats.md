@@ -11,6 +11,13 @@ Druid and endpoint for Moabs that failed their last checksum validation (ordered
 CompleteMoab.invalid_checksum.joins(:preserved_object, zipped_moab_versions: :zip_endpoint).order('zip_endpoints.endpoint_name', 'preserved_objects.druid').pluck(:druid, :endpoint_name)
 ```
 
+### Status
+
+```ruby
+CompleteMoab.joins(:preserved_object, zipped_moab_versions: :zip_endpoint).group('zip_endpoints.storage_location', 'complete_moabs.status').order('zip_endpoints.storage_location asc, complete_moabs.status asc').pluck('zip_endpoints.storage_location, complete_moabs.status, count(preserved_objects.druid)')
+```
+
+
 ### M2C Existence Check Stats
 
 Timings:
@@ -18,13 +25,6 @@ Timings:
 ```ruby
 ZipEndpoint.joins(zipped_moab_versions: :complete_moab).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(complete_moabs.last_version_audit)', 'max(complete_moabs.last_version_audit)', '(max(complete_moabs.last_version_audit)-min(complete_moabs.last_version_audit))', 'count(complete_moabs.id)', 'avg(complete_moabs.version)', 'round(avg(complete_moabs.size))')
 ```
-
-Status:
-
-```ruby
-CompleteMoab.joins(:preserved_object, zipped_moab_versions: :zip_endpoint).group('zip_endpoints.storage_location', 'complete_moabs.status').order('zip_endpoints.storage_location asc, complete_moabs.status asc').pluck('zip_endpoints.storage_location, complete_moabs.status, count(preserved_objects.druid)')
-```
-
 ### C2M Version Check Stats
 
 Timings:
