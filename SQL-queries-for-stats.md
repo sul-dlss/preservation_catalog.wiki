@@ -5,9 +5,10 @@ These invocations are all available via the `rails console`, specifically:
 bundle exec rails console production
 ```
 
-### Druid and endpoint for Moabs that failed their last checksum validation (ordered by endpoint, then druid)
+### Druid and destination for invalid checksums
+Druid and endpoint for Moabs that failed their last checksum validation (ordered by endpoint, then druid):
 ```ruby
-PreservedCopy.invalid_checksum.joins(:endpoint, :preserved_object).order('endpoints.endpoint_name', 'preserved_objects.druid').pluck(:druid, :endpoint_name)
+CompleteMoab.invalid_checksum.joins(:preserved_object, zipped_moab_versions: :zip_endpoint).order('zip_endpoints.endpoint_name', 'preserved_objects.druid').pluck(:druid, :endpoint_name)
 ```
 
 ### M2C Existence Check Stats
@@ -15,13 +16,13 @@ PreservedCopy.invalid_checksum.joins(:endpoint, :preserved_object).order('endpoi
 Timings:
 
 ```ruby
-Endpoint.joins(:preserved_copies).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(preserved_copies.last_version_audit)', 'max(preserved_copies.last_version_audit)', '(max(preserved_copies.last_version_audit)-min(preserved_copies.last_version_audit))', 'count(preserved_copies.id)', 'avg(preserved_copies.version)', 'round(avg(preserved_copies.size))')
+ZipEndpoint.joins(zipped_moab_versions: :complete_moab).group(:endpoint_name).order('endpoint_name asc').pluck(:endpoint_name, 'min(complete_moabs.last_version_audit)', 'max(complete_moabs.last_version_audit)', '(max(complete_moabs.last_version_audit)-min(complete_moabs.last_version_audit))', 'count(complete_moabs.id)', 'avg(complete_moabs.version)', 'round(avg(complete_moabs.size))')
 ```
 
 Status:
 
 ```ruby
-PreservedCopy.joins(:preserved_object, :endpoint).group('endpoints.storage_location', 'preserved_copies.status').order('endpoints.storage_location asc, preserved_copies.status asc').pluck('endpoints.storage_location, preserved_copies.status, count(preserved_objects.druid)')
+CompleteMoab.joins(:preserved_object, zipped_moab_versions: :zip_endpoint).group('zip_endpoints.storage_location', 'complete_moabs.status').order('zip_endpoints.storage_location asc, complete_moabs.status asc').pluck('zip_endpoints.storage_location, complete_moabs.status, count(preserved_objects.druid)')
 ```
 
 ### C2M Version Check Stats
