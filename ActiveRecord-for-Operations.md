@@ -40,6 +40,19 @@ CompleteMoab.where.not(
 ).where("size < ?", moab_size_limit).limit(result_limit).find_each(&:create_zipped_moab_versions!)
 ```
 
+Alternatively, you could split this into two separately run queries, since it'd be fine to get the list of druids to avoid once, before the larger query is run (generally it's better to get everything into one query if you can, but Julian ran into some performance trouble with the all-in-one version):
+
+```ruby
+moab_size_limit = 10_000_000_000 # in bytes
+result_limit = 10_000
+endpoint = ZipEndpoint.find_by!(endpoint_name: 'aws_s3_west_2')
+id_list = ['ab123cd4567', 'zy123xw4567'] # or whatever, could be e.g. the result of endpoint.zipped_moab_versions.select(:complete_moab_id).to_a ; note the cast to array on the end, so you're not passing a relation into the outer query, which is the same thing the above is doing
+CompleteMoab.where.not(
+  id: id_list
+).where("size < ?", moab_size_limit).limit(result_limit).find_each(&:create_zipped_moab_versions!)
+```
+
+
 Here is @jmartin-su's explanation on what is happening:
 
 Using ActiveRecord, the `create_zipped_moab_versions!` call in the ruby code above will create the `ZippedMoabVersion` records in the DB that will represent the things we're shipping off to the cloud.  A hook on the `ZippedMoabVersion` model will then initiate the replication process by invoking the zip maker job.
