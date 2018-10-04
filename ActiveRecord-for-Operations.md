@@ -13,10 +13,8 @@ bundle exec rails console production
 For the simplest case of backfilling as-yet unreplicated versions of a single Moab, you can kick off replication by pasting code similar to the following in rails console:
 ```ruby
 # find_by! will retrieve a single record, and throw an exception if the record doesn't exist
-druid = 'zy321xw7654'
-CompleteMoab.find_by!(druid: druid).create_zipped_moab_versions!
+CompleteMoab.joins(:preserved_object).find_by!('preserved_objects.druid' => 'jf301dx7536').create_zipped_moab_versions!
 ```
-
 If you have a list of druids you want to replicate, you could load them up into an array of strings (e.g. by reading the lines out of a text file), and do the following:
 ```ruby
 # druid_list is an array of strings representing the druids to replicate.
