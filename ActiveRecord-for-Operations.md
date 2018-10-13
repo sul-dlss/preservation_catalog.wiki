@@ -46,10 +46,10 @@ Alternatively, you could split the above into two separately run queries, since 
 moab_size_limit = 10_000_000_000 # in bytes
 result_limit = 10_000
 endpoint = ZipEndpoint.find_by!(endpoint_name: 'aws_s3_west_2')
-# id_list could be whatever, could be e.g. the result of endpoint.zipped_moab_versions.select(:complete_moab_id).to_a.
-# note the cast to array on the separate query -- don't want to pass the AR relation into the outer query, which is
-# the same thing the above is doing.  want to pass an already retrieved list of strings instead.
-id_list = ['ab123cd4567', 'zy123xw4567']
+# id_list could be whatever, could be e.g. the result of endpoint.zipped_moab_versions.pluck(:complete_moab_id). note
+# the `pluck` on the separate query, which returns an array -- don't want to pass the AR relation into the outer which is
+# query, the same thing the above is doing.  want to pass an already retrieved list of strings instead.
+id_list = endpoint.zipped_moab_versions.pluck(:complete_moab_id).uniq
 CompleteMoab.where.not(
   id: id_list
 ).where("size < ?", moab_size_limit).limit(result_limit).find_each(&:create_zipped_moab_versions!)
