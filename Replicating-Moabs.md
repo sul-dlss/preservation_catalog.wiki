@@ -31,7 +31,7 @@ As would this:
 
 Or, explicitly for one druid's existing `ZippedMoabVersion`:
 ```ruby
-> zmv = ZippedMoabVersion.by_druid('hq932bt8082').first
+> zmv = ZippedMoabVersion.by_druid('hq932bt8082').find_by(version: 3)
 => #<ZippedMoabVersion:0x000000000461bf58 id: 6404, version: 3, last_existence_check: nil, complete_moab_id: 1401082, zip_endpoint_id: 2, created_at: Mon, 30 Jul 2018 16:59:51 UTC +00:00, updated_at: Mon, 30 Jul 2018 16:59:51 UTC +00:00, status: "unreplicated">
 > zmv.replicate!
 Enqueued ZipmakerJob (Job ID: 53eafb1e-e5fc-43b9-9ec0-feabb5e330a9) to Resque(zipmaker) with arguments: "hq932bt8082", 1
