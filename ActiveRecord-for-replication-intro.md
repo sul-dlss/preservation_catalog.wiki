@@ -1,5 +1,8 @@
-# ActiveRecord Usage for Operations
-As an ORM for the Preservation Catalog's underlying Postgres SQL database, ActiveRecord combined with the Rails Console gives us a way to access and modify behavior on the active production services. 
+# ActiveRecord Usage
+
+As an ORM for the Preservation Catalog's underlying Postgres SQL database, ActiveRecord combined with the Rails Console gives us a way to interact with Preservation Catalog (to do things like replicate Moabs to cloud archives).
+
+https://guides.rubyonrails.org/active_record_basics.html
 
 ## Launching Rails Console
 After SSH into the production VM, launch the console 
