@@ -1,19 +1,14 @@
-Replicating is simpler compared to the approach in older versions of this document (see history if you want). You no longer need to explicitly set up credentials, environment variables, or workers. In brief, you will just need to find an object to replicate, and then hand off the druid and version of the object to the `ZipmakerJob`.  `ZippedMoabVersion` objects will do this _automatically_ when they are created, and they are created automatically when you create or updated the version on a `CompleteMoab` object.  
+Replicating is simpler compared to the approach in older versions of this document (see history if you want). You no longer need to explicitly set up credentials, environment variables, or workers. In brief, you will just need to find an object to replicate, and then call the appropriate method to replicate a version or an entire moab.  You can also hand off the druid and version of the object to the `ZipmakerJob`, but this is not recommended compared to the `CompleteMoab#create_zipped_moab_versions!` and `ZippedMoabVersion#replicate!`.  `ZippedMoabVersion` objects will do this _automatically_ when they are created, and they are created automatically when you create or updated the version on a `CompleteMoab` object.  
 
-### Simplest approach
-In a console:
-```ruby
-ZipmakerJob.perform_later('hq932bt8082', 2) # for the given druid, version 2
-```
-
-### OO approach
+### OO approach (recommended)
 
 This is how existing checks and updates trigger replication events to be enqueued (via callbacks).  So if you make similar changes to objects, replication will happen automatically (e.g. when a `CompleteMoab` is created or its version is updated in the DB).
 
 This would trigger replication of the new data:
 ```ruby
-CompleteMoab.create(...)
+CompleteMoab.create(...) # illustration only, use e.g. M2C to get objects into the catalog
 ```
+
 As would this:
 ```ruby
 > cm = CompleteMoab.find(1405061)
@@ -29,19 +24,27 @@ As would this:
  size: 76736815070,
  status: "ok",
  last_version_audit: Mon, 30 Jul 2018 16:59:51 UTC +00:00>
-> cm.version = 4
+> cm.version = 4 # just for illustration purposes, you shouldn't go manually edit a version like that
 > cm.save!
 => true
 ```
+
 Or, explicitly for one druid's existing `ZippedMoabVersion`:
 ```ruby
-> po = PreservedObject.find_by(druid: 'hq932bt8082')
-=> #<PreservedObject:0x000000000482ca90 id: 1401082, druid: "hq932bt8082", current_version: 3, created_at: Sat, 02 Jun 2018 17:06:15 UTC +00:00, updated_at: Mon, 30 Jul 2018 16:59:51 UTC +00:00, preservation_policy_id: 1>
-> zmv = po.complete_moabs.first.zipped_moab_versions.first
+> zmv = ZippedMoabVersion.by_druid('hq932bt8082').first
 => #<ZippedMoabVersion:0x000000000461bf58 id: 6404, version: 3, last_existence_check: nil, complete_moab_id: 1401082, zip_endpoint_id: 2, created_at: Mon, 30 Jul 2018 16:59:51 UTC +00:00, updated_at: Mon, 30 Jul 2018 16:59:51 UTC +00:00, status: "unreplicated">
 > zmv.replicate!
 Enqueued ZipmakerJob (Job ID: 53eafb1e-e5fc-43b9-9ec0-feabb5e330a9) to Resque(zipmaker) with arguments: "hq932bt8082", 1
 => #<ZipmakerJob:0x0000000005df7aa0 @arguments=["hq932bt8082", 1], @executions=0, @job_id="53eafb1e-e5fc-43b9-9ec0-feabb5e330a9", @priority=nil, @queue_name="zipmaker">
+```
+
+If the `ZippedMoabVersion` you want to replicate doesn't exist in the DB, you can backfill the missing ZMVs on a `CompleteMoab` by doing something like:
+```ruby
+# for a single druid
+CompleteMoab.by_druid('ab123cd4567').first.create_zipped_moab_versions!
+
+# for a list
+CompleteMoab.by_druid('ab123cd4567').find_each(&:create_zipped_moab_versions!)
 ```
 
 ### Replicate a Storage Root
@@ -57,6 +60,14 @@ For the whole storage root, do:
 => 108799
 > root.complete_moabs.find_each { |cm| cm.zipped_moab_versions.each(&:replicate!) }
 => ...
+```
+
+### Simplest approach for replicating a single version of a single druid
+#### *warning*: bypasses status check to see whether the `CompleteMoab` is in a state that allows replication, and does not check to see whether the other supporting database rows that replication needs are present (e.g. `zipped_moab_versions` entries)
+
+In a console:
+```ruby
+ZipmakerJob.perform_later('hq932bt8082', 2) # for the given druid, version 2
 ```
 
 ### Queue Verification
