@@ -12,14 +12,15 @@ bundle exec rails console production
 
 For the simplest case of backfilling as-yet unreplicated versions of a single Moab, you can kick off replication by pasting code similar to the following in rails console:
 ```ruby
-# by_druid scope could theoretically return multiple rows, though there is only one CompleteMoab per druid as of this writing
+# by_druid scope could theoretically return multiple rows, though there
+# is only one CompleteMoab per druid as of this writing
 CompleteMoab.by_druid('jf301dx7536').first.create_zipped_moab_versions!
 ```
 
 If you have a list of druids you want to replicate, you could load them up into an array of strings (e.g. by reading the lines out of a text file), and do the following:
 ```ruby
-# druid_list is an array of strings representing the druids to replicate.
-# providing a list to a parameter in the where clause of an ActiveRecord query will automatically
+# druid_list is an array of strings representing the druids to replicate. providing
+# a list to a parameter in the where clause of an ActiveRecord query will automatically
 # generate SQL with an IN clause query instead of a single-value equality comparison.
 CompleteMoab.by_druid(druid_list).find_each(&:create_zipped_moab_versions!)
 ```
