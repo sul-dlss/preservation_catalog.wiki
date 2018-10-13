@@ -44,7 +44,7 @@ If the `ZippedMoabVersion` you want to replicate doesn't exist in the DB, you ca
 CompleteMoab.by_druid('ab123cd4567').first.create_zipped_moab_versions!
 
 # for a list
-CompleteMoab.by_druid('ab123cd4567').find_each(&:create_zipped_moab_versions!)
+CompleteMoab.by_druid(druid_list).find_each(&:create_zipped_moab_versions!)
 ```
 
 ### Replicate a Storage Root
@@ -61,6 +61,8 @@ For the whole storage root, do:
 > root.complete_moabs.find_each { |cm| cm.zipped_moab_versions.each(&:replicate!) }
 => ...
 ```
+
+You should probably do that in a screen session, because it'll have to iterate over an entire storage root in batches of a few thousand (the `find_each`), and `ActiveJob` will spit back some output for every replication event that gets queued.  So it'll take a while.
 
 ### Simplest approach for replicating a single version of a single druid
 #### *warning*: bypasses status check to see whether the `CompleteMoab` is in a state that allows replication, and does not check to see whether the other supporting database rows that replication needs are present (e.g. `zipped_moab_versions` entries)
