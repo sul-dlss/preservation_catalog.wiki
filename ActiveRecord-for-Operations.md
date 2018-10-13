@@ -56,7 +56,7 @@ CompleteMoab.where.not(
 ```
 
 
-Explanation on what is happening:
+## Explanation of what is happening
 
 Using ActiveRecord, the `create_zipped_moab_versions!` call in the ruby code above will create the `ZippedMoabVersion` records in the DB that will represent the things we're shipping off to the cloud.  A hook on the `ZippedMoabVersion` model will then initiate the replication process by invoking the zip maker job.
 
