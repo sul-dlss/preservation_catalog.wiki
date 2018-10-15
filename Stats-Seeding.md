@@ -1,3 +1,5 @@
+# The queries and object relationships on this page are obsolete.  The characterizations of the corpus may still be valuable, however.
+
 # Seeding the Catalog
 
 There is now a NEW and IMPROVED document for stats:  https://docs.google.com/spreadsheets/d/1Xvk02asCm75lj5eCOrruhT0i9T8r8kHpUYjoEvLKbqM
@@ -25,8 +27,6 @@ grep for things such as
 
 ***
 ***
-
-## OLD information below this line.  
 
 See https://docs.google.com/spreadsheets/d/1Xvk02asCm75lj5eCOrruhT0i9T8r8kHpUYjoEvLKbqM instead, and profiling data in logs directory on VMs.
 
