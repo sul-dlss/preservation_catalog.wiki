@@ -27,3 +27,6 @@ The header column shows the file input buffer size in bytes, and the results are
 | 214s | 226s | 206s  | 209s  | 231s  | 208s   | 213s   |
 | 214s | 215s | 209s  | 229s  | 216s  | 225s   | 208s   |
 
+## C2M Version Check Stats
+
+See the google doc:  https://docs.google.com/spreadsheets/d/1Xvk02asCm75lj5eCOrruhT0i9T8r8kHpUYjoEvLKbqM
