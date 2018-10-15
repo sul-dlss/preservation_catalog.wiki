@@ -2,7 +2,23 @@
 
 Our sole use case is atypical: uncompressed segmented files. Most people want compression: we don't. Given the criticality of long term archival preservation to this app, we also care more than most users about the stability of how the zipfiles are generated.  Ideally, the same binary output (thereby the same checksums) can be achieved by this app for *decades*.  
 
-## Design Choices
+## Zip Parts
+
+Product ownership required large objects to be segmented into 10GB "zip parts", essentially to compartmentalize any momentary failure, e.g. to prevent uploading (or checksumming) 349 of 350 GB before failing, achieving nothing at great cost.  The `aws-sdk-s3` library already supports multi-part multi-threaded uploads/downloads, so this concern was more with logic and performance on our side of the application.  That parallelism is still used, but now with another level of parallelism across segments/parts.
+
+Using zip parts introduces logical complexity that did not exist previously.  In addition to simply requiring more commands (more connections) to complete a single upload, it complicates subsequent questions of status, completeness and retrieval.  To enable a multi-part object to be reconstructed successfully, we must store additional metadata about parts.   
+
+## Threat: Implementation Drift
+
+If the way we build zips (parts) changes on a technical level over time, it is plausible that:
+1. we get different files (different checksums) for the same input
+2. we get a different number of parts
+
+We address **#1** by modeling the `ZippedMoabVersion` per endpoint.  
+
+We address **#2** by including additional metadata, including `parts_count`.  The s3_keys of for a complete set of parts can be generated from any one object using this count.  See `DruidVersionZip#expected_part_keys`.
+
+## Implementation Choices
 
 The team considered several different implementation options, including:
 - `rubyzip` ruby library
