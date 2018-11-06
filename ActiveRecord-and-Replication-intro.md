@@ -11,6 +11,11 @@ cd preservation_catalog/current/
 bundle exec rails console production
 ```
 
+## Performing CV on a druid
+```
+CompleteMoab.by_druid(druid).each(&:validate_checksums!)
+```
+
 ## Sending `ZipMaker` Non Replicated Druids
 
 For the simplest case of backfilling as-yet unreplicated versions of a single Moab, you can kick off replication by pasting code similar to the following in rails console:
