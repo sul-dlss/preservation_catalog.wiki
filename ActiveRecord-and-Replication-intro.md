@@ -16,6 +16,13 @@ bundle exec rails console production
 CompleteMoab.by_druid(druid).each(&:validate_checksums!)
 ```
 
+## Firing off M2C on a specific druid
+You might want to do this if you find a specific druid that you know has an outdated version in the catalog.
+```
+root = MoabStorageRoot.find_by(…)
+MoabToCatalogJob.perform_now(root, druid, path) # or perform_later
+```
+
 ## Sending `ZipMaker` Non Replicated Druids
 
 For the simplest case of backfilling as-yet unreplicated versions of a single Moab, you can kick off replication by pasting code similar to the following in rails console:
