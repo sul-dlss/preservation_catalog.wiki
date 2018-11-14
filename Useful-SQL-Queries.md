@@ -35,3 +35,17 @@ Sample output:
  8311461 | 1520514 | mg599hw5271 |       4
 (15 rows)
 ```
+## Show CompleteMoabs that don't have any zipped Moab versions
+Useful for finding Druids that have been found on disk, but for which no replication action has been taken for the specified endpoint.
+```
+SELECT complete_moabs.id, preserved_objects.druid
+FROM complete_moabs
+JOIN preserved_objects on complete_moabs.preserved_object_id = preserved_objects.id
+EXCEPT
+SELECT zipped_moab_versions.complete_moab_id, preserved_objects.druid 
+FROM zipped_moab_versions
+JOIN complete_moabs on zipped_moab_versions.complete_moab_id = complete_moabs.id
+JOIN preserved_objects on complete_moabs.preserved_object_id = preserved_objects.id
+WHERE zip_endpoint_id='1'
+```
+Under normal circumstances, this query should return no rows. Adjust the zip_endpoint_id to reflect the endpoint your're checking. Useful during backfill operations to find druids that have not yet been processed.
