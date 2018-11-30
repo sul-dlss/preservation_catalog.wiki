@@ -65,3 +65,27 @@ Size:       109265469
 Compressed: 109268811
 ```
 Everything really is OK.
+
+## Things that Don't Work:
+
+No.
+```
+zip -s 0 zy140tm9333.zip --out zy140tm9333.fixed.zip
+```
+
+Also no.
+```
+zip -F zy140tm9333.v0001.zip --out zy140tm9333.v0001.fixed.zip
+```
+
+Cat the files together, then try zip -F or zip -FF? That's a hard no.
+```
+$ zip -F zy140tm9333.v0001.fixed.zip --out zy140tm9333.v0001.out.zip 
+Fix archive (-F) - assume mostly intact archive
+	zip warning: bad archive - unexpected signature 50 4b 00 00 on disk 5 at 8728689
+
+	zip warning: skipping this signature...
+	zip warning: bad archive - unexpected signature 50 4b 00 00 on disk 5 at 10637508
+
+	zip warning: skipping this signature...
+```
