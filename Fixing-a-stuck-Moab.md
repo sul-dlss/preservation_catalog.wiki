@@ -122,6 +122,17 @@ This particular druid had another issue - an existing druid-version-zip in our t
    @queue_name="zipmaker">
 ```
 
+### If zipmaker doesn't work, but a ZMV exists
+Call replicate! on that specific existing version. 
+
+```
+> zmv = ZippedMoabVersion.by_druid('hq932bt8082').find_by(version: 3)
+=> #<ZippedMoabVersion:0x000000000461bf58 id: 6404, version: 3, last_existence_check: nil, complete_moab_id: 1401082, zip_endpoint_id: 2, created_at: Mon, 30 Jul 2018 16:59:51 UTC +00:00, updated_at: Mon, 30 Jul 2018 16:59:51 UTC +00:00, status: "unreplicated">
+> zmv.replicate!
+Enqueued ZipmakerJob (Job ID: 53eafb1e-e5fc-43b9-9ec0-feabb5e330a9) to Resque(zipmaker) with arguments: "hq932bt8082", 1
+=> #<ZipmakerJob:0x0000000005df7aa0 @arguments=["hq932bt8082", 1], @executions=0, @job_id="53eafb1e-e5fc-43b9-9ec0-feabb5e330a9", @priority=nil, @queue_name="zipmaker">
+```
+
 AWS CLI then verified that all expected zips were present on the endpoint.
 
 ```
