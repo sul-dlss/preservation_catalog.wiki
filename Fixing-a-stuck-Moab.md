@@ -149,3 +149,45 @@ fm/813/sn/1247/fm813sn1247.v0002.zip
 fm/813/sn/1247/fm813sn1247.v0003.zip
 fm/813/sn/1247/fm813sn1247.v0004.zip
 ```
+
+## PreservedObject and CompleteMoab Disagree
+Here's an interesting one. PO for a druid says it's version 3. CM says it's version 5. Disk says it's version 6.
+```
+[13] pry(main)> po = PreservedObject.find_by(druid: 'kf921gd3855')
+=> #<PreservedObject:0x000000000428e750
+ id: 1415209,
+ druid: "kf921gd3855",
+ current_version: 3,
+ created_at: Wed, 05 Sep 2018 02:39:49 UTC +00:00,
+ updated_at: Tue, 18 Sep 2018 20:04:16 UTC +00:00,
+ preservation_policy_id: 1>
+[17] pry(main)> cm = CompleteMoab.by_druid('kf921gd3855')
+=> [#<CompleteMoab:0x0000000006429ba8
+  id: 1415217,
+  version: 5,
+  preserved_object_id: 1415209,
+  moab_storage_root_id: 14,
+  created_at: Wed, 05 Sep 2018 02:39:49 UTC +00:00,
+  updated_at: Mon, 10 Dec 2018 07:33:02 UTC +00:00,
+  last_moab_validation: Mon, 10 Dec 2018 07:33:02 UTC +00:00,
+  last_checksum_validation: Mon, 10 Dec 2018 07:33:01 UTC +00:00,
+  size: 108335,
+  status: "ok",
+  last_version_audit: Mon, 10 Dec 2018 07:33:02 UTC +00:00,
+  last_archive_audit: Wed, 17 Oct 2018 14:43:46 UTC +00:00>]
+```
+The fix: tell PO it's version 5 (matching CM) then do M2C.
+```
+[19] pry(main)> po.current_version = 5 
+=> 5
+[20] pry(main)> po.save!
+=> true
+[21] pry(main)> MoabToCatalogJob.perform_now( storageroot, "kf921gd3855", "/services-disk15/sdr2objects/kf/921/gd/3855/kf921gd3855")
+Performing MoabToCatalogJob (Job ID: 3e5e6732-cc8c-4c0f-8070-6f78b65933cc) from Resque(m2c) with arguments: #<GlobalID:0x0000000005b29be8 @uri=#<URI::GID gid://preservation-catalog/MoabStorageRoot/14>>, "kf921gd3855", "/services-disk15/sdr2objects/kf/921/gd/3855/kf921gd3855"
+check_existence kf921gd3855 called
+Enqueued ZipmakerJob (Job ID: 0bff41fa-d578-4ab9-8b7e-420b4124acb7) to Resque(zipmaker) with arguments: "kf921gd3855", 6
+check_existence(kf921gd3855, services-disk15) actual version (6) greater than CompleteMoab db version (5)
+Performed MoabToCatalogJob (Job ID: 3e5e6732-cc8c-4c0f-8070-6f78b65933cc) from Resque(m2c) in 674.09ms
+=> [{:actual_vers_gt_db_obj=>"actual version (6) greater than CompleteMoab db version (5)"}]
+```
+Note that fired off ZipMaker.
