@@ -66,3 +66,9 @@ Performed MoabToCatalogJob (Job ID: 2f2718d3-be2c-4146-aa4c-bb1a32f1f5e5) from R
   last_archive_audit: Wed, 16 Jan 2019 10:55:07 UTC +00:00>]
 
 ```
+
+Verify that the expected number of ZMVs have been created for the number of druid-versions:
+
+```
+[7] pry(main)> ZippedMoabVersion.by_druid('qd527zm3425')
+```
