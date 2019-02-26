@@ -17,6 +17,9 @@ If a Moab already has a PO/CM record, and is moved on disk between storage roots
   status: "ok",
   last_version_audit: Fri, 22 Feb 2019 09:48:57 UTC +00:00,
   last_archive_audit: Wed, 16 Jan 2019 10:55:07 UTC +00:00>]
+```
+Find the new root
+```
 [13] pry(main)> root = MoabStorageRoot.find_by(id: 17)
 => #<MoabStorageRoot:0x00000000076d7d40
  id: 17,
@@ -24,6 +27,9 @@ If a Moab already has a PO/CM record, and is moved on disk between storage roots
  created_at: Tue, 16 Oct 2018 19:22:02 UTC +00:00,
  updated_at: Tue, 16 Oct 2018 19:22:02 UTC +00:00,
  storage_location: "/services-disk16/sdr2objects">
+```
+Update the cm to the new root
+```
 [15] pry(main)> cm.update( moab_storage_root_id: 17)
 => [#<CompleteMoab:0x00000000043289b8
   id: 464811,
@@ -38,6 +44,9 @@ If a Moab already has a PO/CM record, and is moved on disk between storage roots
   status: "ok",
   last_version_audit: Fri, 22 Feb 2019 09:48:57 UTC +00:00,
   last_archive_audit: Wed, 16 Jan 2019 10:55:07 UTC +00:00>]
+```
+Run M2C on the Moab again.
+```
  pry(main)> MoabToCatalogJob.perform_now(root, 'qd527zm3425', '/services-disk16/sdr2objects/qd/527/zm/3425/qd527zm3425')
 Performing MoabToCatalogJob (Job ID: 2f2718d3-be2c-4146-aa4c-bb1a32f1f5e5) from Resque(m2c) with arguments: #<GlobalID:0x0000000007811580 @uri=#<URI::GID gid://preservation-catalog/MoabStorageRoot/17>>, "qd527zm3425", "/services-disk16/sdr2objects/qd/527/zm/3425/qd527zm3425"
 check_existence qd527zm3425 called
@@ -50,6 +59,9 @@ Enqueued ZipmakerJob (Job ID: cd0a821d-0091-487a-ad7e-19a86e632bcc) to Resque(zi
 check_existence(qd527zm3425, services-disk16) actual version (5) greater than CompleteMoab db version (4)
 Performed MoabToCatalogJob (Job ID: 2f2718d3-be2c-4146-aa4c-bb1a32f1f5e5) from Resque(m2c) in 501.43ms
 => [{:actual_vers_gt_db_obj=>"actual version (5) greater than CompleteMoab db version (4)"}]
+```
+Verify the expected number of versions and ZMVs
+```
 [18] pry(main)> cm = CompleteMoab.by_druid('qd527zm3425')
 => [#<CompleteMoab:0x00000000049c8cf0
   id: 464811,
@@ -64,11 +76,8 @@ Performed MoabToCatalogJob (Job ID: 2f2718d3-be2c-4146-aa4c-bb1a32f1f5e5) from R
   status: "ok",
   last_version_audit: Tue, 26 Feb 2019 00:43:48 UTC +00:00,
   last_archive_audit: Wed, 16 Jan 2019 10:55:07 UTC +00:00>]
-
 ```
-
 Verify that the expected number of ZMVs have been created for the number of druid-versions:
-
 ```
 [7] pry(main)> ZippedMoabVersion.by_druid('qd527zm3425')
 ```
