@@ -60,7 +60,7 @@ check_existence(qd527zm3425, services-disk16) actual version (5) greater than Co
 Performed MoabToCatalogJob (Job ID: 2f2718d3-be2c-4146-aa4c-bb1a32f1f5e5) from Resque(m2c) in 501.43ms
 => [{:actual_vers_gt_db_obj=>"actual version (5) greater than CompleteMoab db version (4)"}]
 ```
-Verify the expected number of versions and ZMVs
+Verify the expected number of versions:
 ```
 [18] pry(main)> cm = CompleteMoab.by_druid('qd527zm3425')
 => [#<CompleteMoab:0x00000000049c8cf0
@@ -80,4 +80,20 @@ Verify the expected number of versions and ZMVs
 Verify that the expected number of ZMVs have been created for the number of druid-versions:
 ```
 [7] pry(main)> ZippedMoabVersion.by_druid('qd527zm3425')
+=> [#<ZippedMoabVersion:0x0000000006386f98
+  id: 8782080,
+  version: 5,
+  complete_moab_id: 464811,
+  zip_endpoint_id: 3,
+  created_at: Tue, 26 Feb 2019 00:43:48 UTC +00:00,
+  updated_at: Tue, 26 Feb 2019 00:43:48 UTC +00:00>,
+ #<ZippedMoabVersion:0x0000000006385cd8
+  id: 8782079,
+  version: 5,
+  complete_moab_id: 464811,
+  zip_endpoint_id: 1,
+  created_at: Tue, 26 Feb 2019 00:43:48 UTC +00:00,
+  updated_at: Tue, 26 Feb 2019 00:43:48 UTC +00:00>,
+
+...etc
 ```
