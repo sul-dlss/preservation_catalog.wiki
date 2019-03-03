@@ -10,7 +10,7 @@ A: Same answers.
 #### Q: No, really, I gotta delete/update.
 A: OK, but here's a warning.
 
-`WARNING`: if you are going to delete/update any one Zip part (w/ special creds), you **must** delete ALL the Moab's associated zip parts on that endpoint, then upload them all.  You should also delete the corresponding rows in `zip_parts` for that endpoint *before* replication.  
+`WARNING`: if you are going to delete/update any one Zip part (w/ special creds), you **must** delete ALL the Moab's associated zip parts on that endpoint, then upload them all.  You should also delete the corresponding rows in `zip_parts` for that endpoint *before* replication. See: https://github.com/sul-dlss/preservation_catalog/wiki/Fixing-an-Incomplete-Moab-Upload and do the thing to to delete a specific ZMV (deleting a ZMV deletes all associated zipparts from PresCatDB). 
 
 Regenerating all parts is required to get one "replacement" part anyway, so the only additional cost redelivering the rest. 
 
