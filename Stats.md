@@ -9,6 +9,15 @@ As of October 2017:
 * Highest Druid version: 20
 * 95% of all Druids are of version 5 or less.
 * Total number of druid-versions (sum of all versions of all druids): 2,660,774
+
+As of February 2019:
+
+* Total Druids: 1,647,020 (excluding old druids on storage root 01)
+* Average Druid size: 336 MB
+* Average Druid version: 2.78 (mean) 1 (mode) 2 (median)
+* Highest Druid version: 21
+* 95% of all Druids are of version 7 or less.
+* Total number of druid-versions: 4,586,739
  
 ## Seeding the Catalog
 
