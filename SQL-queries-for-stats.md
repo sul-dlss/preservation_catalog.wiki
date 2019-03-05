@@ -51,3 +51,26 @@ endpoint = ZipEndpoint.find_by!(endpoint_name: 'aws_s3_west_2')
 CompleteMoab.joins(:zipped_moab_versions).where(zipped_moab_versions: { zip_endpoint_id: endpoint.id }).order(size: :desc).limit(20).pluck(:size)
 CompleteMoab.joins(:zipped_moab_versions).where(zipped_moab_versions: { zip_endpoint_id: endpoint.id }).order(size: :desc).limit(20).offset(20).pluck(:size)
 ```
+
+### Raw SQL for total data sent to an endpoint:
+```
+pres=# SELECT sum(zip_parts.size)
+FROM zipped_moab_versions
+JOIN zip_parts on zipped_moab_versions.id = zip_parts.zipped_moab_version_id
+WHERE zipped_moab_versions.zip_endpoint_id='3'
+AND zip_parts.status='0' ;
+      sum       
+----------------
+ 85460958952629
+(1 row)
+
+pres=# SELECT sum(zip_parts.size)
+FROM zipped_moab_versions
+JOIN zip_parts on zipped_moab_versions.id = zip_parts.zipped_moab_version_id
+WHERE zipped_moab_versions.zip_endpoint_id='1'
+AND zip_parts.status='0' ;
+       sum       
+-----------------
+ 580083012618636
+(1 row)
+```
