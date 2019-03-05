@@ -74,3 +74,12 @@ AND zip_parts.status='0' ;
  580083012618636
 (1 row)
 ```
+
+### Total size of data tracked by PresCat:
+```
+pres=# select sum(size) from complete_moabs ;
+       sum       
+-----------------
+ 581605536151040
+(1 row)
+```
