@@ -83,3 +83,21 @@ pres=# select sum(size) from complete_moabs ;
  581605536151040
 (1 row)
 ```
+
+### Average (mean) size of Moabs (in bytes):
+```
+pres=# select avg(size) from complete_moabs ;
+        avg         
+--------------------
+ 353113540.66940606
+(1 row)
+```
+
+### 95% percent of all our Moabs are below this size:
+```
+pres=# select percentile_disc(0.95) within group (order by size ) from complete_moabs ;
+ percentile_disc 
+-----------------
+       317075323
+(1 row)
+```
