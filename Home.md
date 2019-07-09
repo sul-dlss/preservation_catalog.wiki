@@ -17,7 +17,5 @@
 * **Steps to Production** 
   https://docs.google.com/document/d/1oi9KmIKY0t6zVE7ACiIyOB4V-vQqTExGneFdFsth3Vs
 
-* **Waffle board**
-  https://waffle.io/sul-dlss/preservation_core_catalog
 * **Story board** 
   https://github.com/orgs/sul-dlss/projects/5
