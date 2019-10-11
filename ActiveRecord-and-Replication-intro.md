@@ -88,3 +88,9 @@ WHERE ("complete_moabs"."id" NOT IN (
 AND (size < 10000000000) 
 LIMIT 10000
 ```
+
+## Find out which disk a moab is on
+
+```ruby
+PreservedObject.find_by(druid: 'th060bv0250').complete_moabs.first.moab_storage_root.name
+```
