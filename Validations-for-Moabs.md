@@ -1,16 +1,16 @@
-## M2C == Moab to Catalog
+## M2C aka Moab to Catalog
 
 ### What It Does
 
 ### What Triggers It
 
-## C2M == Catalog to Moab
+## C2M aka Catalog to Moab
 
 ### What It Does
 
 ### What Triggers It
 
-## CV == Checksum Validation
+## CV aka Checksum Validation
 
 ### What It Does
 
