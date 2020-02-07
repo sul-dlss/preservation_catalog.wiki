@@ -16,3 +16,5 @@
 
 ### What Triggers It
 
+## Inter-relationships
+
