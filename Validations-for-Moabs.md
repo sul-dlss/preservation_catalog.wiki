@@ -19,7 +19,7 @@ See:
 
 ### What It Does
 
-For each CompleteMoab object in PreservationCatalog, ensures the prescat db has correct information for a Moab (e.g. which version) and also performs Moab Validation (`moab-versioning` gem code confirming the Moab object is consistent with itself - has correct manifests and versions, etc.).
+For each CompleteMoab object in PreservationCatalog, ensures the prescat db has correct information for the Moab (e.g. which version) and also performs Moab Validation (`moab-versioning` gem code confirming the Moab object is consistent with itself - has correct manifests and versions, etc.).
 
 See:
 - app/models/moab_stroage_root.rg (method `c2m_check!`)
@@ -37,7 +37,7 @@ See:
 
 ### What It Does
 
-Fixity checking of the Moab.
+Fixity checking of the Moab. Parse all `manifestInventory.xml` and most recent `signatureCatalog.xml` for stored checksums and verify against computed checksums.
 
 NOTE: if CV is triggered, and Moab passes CV (does not have `invalid_checksum` status), then C2M will be triggered.
 
