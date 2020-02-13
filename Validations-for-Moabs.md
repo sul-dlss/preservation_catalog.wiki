@@ -2,7 +2,7 @@
 
 ### What It Does
 
-For each object encountered on a storage_root, performs Moab Validation (`moab-versioning` gem code confirming the Moab object is consistent with itself - has correct manifests and versions, etc.) and ensures the Preservation Catalog db has correct information for a Moab (e.g. which version) and also .
+For each object encountered on a storage_root, performs Moab Validation (`moab-versioning` gem code confirming the Moab object is consistent with itself - has correct manifests and versions, etc.) and ensures the Preservation Catalog db has correct information for a Moab (e.g. which version), etc.
 
 See:
 - app/models/moab_stroage_root.rg (method `m2c_check!`)
