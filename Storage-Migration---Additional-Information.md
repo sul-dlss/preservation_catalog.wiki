@@ -35,7 +35,7 @@ Yes. Validation errors are stored in prescat database.
   * The `rake` task will likely finish well before the jobs it queues are all finished.
 
 ### Do audit check errors step on each other?
-Yes, in the prescat database, they do currently step on each other.  This is why we want to run these checks sequentially, not simultaneously, and we want error reports generated after each check completes, before the next one starts.
+Not all checks are able to validate `CompleteMoab`s in with any status.  For example, M2C and C2M will decline to validate a `CompleteMoab` with an `invalid_checksum` status.  This is why we want to run these checks sequentially, not simultaneously, and we want error reports generated after each check completes, before the next one starts.
 
 ### Do reports trigger auditing?
 No.  Running reports will not actually trigger any auditing, it'll just query the database for the status info that was set during the most recently run audits (that's why the report should run quickly).
@@ -75,4 +75,5 @@ cron jobs are deployed on preservation-catalog-prod-02 (technically there are al
     RAILS_ENV=production bundle exec rake prescat:migrate_storage_root[from,to]
     ```
 
-- After the rake task, the migrated moabs should no longer be visible in the old location (e.g., if migrating off of `services-disk02`, `/services-disk02/sdr2objects` should be present, but empty -- its moabs should only be available from the migration's target storage location).  This will prevent pres cat from seeing the same moab in two places, which is currently unsupported.
+- After the rake task, the migrated moabs should no longer be associated with their old location in pres cat's database.
+  - Ops will be in charge of the actual storage cutover.  Before Preservation Catalog's workers are re-enabled, Ops will make the old storage invisible to pres cat by un-mounting its NFS share, and mounting the target storage's NFS share.  A stub storage root directory which is empty will be left in place of the original storage root, from pres cat's perspective   (e.g., if migrating off of `services-disk02`, `/services-disk02/sdr2objects` should be present, but empty -- its moabs should only be available from the migration's target storage location).  This will prevent pres cat from seeing the same moab in two places, which is currently unsupported.
