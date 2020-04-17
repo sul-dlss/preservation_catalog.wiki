@@ -17,7 +17,7 @@ The instructions recommend PRs for shared_configs changes.  It would be great to
 ### From where do I run reporting and validation rake tasks?
 * Reporting and validation rake tasks should be run from a production preservation catalog VM.  It may be easiest to always use `preservation-catalog-prod-01` for consistency.
 
-### What string am I supposed to used for a storage root?
+### What string am I supposed to use for a storage root?
 * The rake tasks take the storage root name (`stor_root_name` used as placeholder in the instructions).  Storage root names are the shorter more readable aliases for the full paths to the storage roots (i.e. the keys in `storage_root_map` in [shared configs](https://github.com/sul-dlss/shared_configs/blob/preservation-catalog-prod/config/settings/production.yml), used for the `name` field in the [`moab_storage_roots` table](https://github.com/sul-dlss/preservation_catalog/blob/master/db/README.md)).
 
 ### What should I check for runtime problems while validations are running?
@@ -26,7 +26,7 @@ The instructions recommend PRs for shared_configs changes.  It would be great to
 
 ### Can I see validation errors while validations are running?
 Yes. Validation errors are stored in prescat database.
-- You may run audit error reports to see what errors, if any, are known to the database.
+- You may run audit error reports to see what errors, if any, are known to the database.  There are also status queries in the DB README.
 
 ### What actually runs the validation checks?
 * The validation `rake` tasks are queueing jobs to do the validation actual work:
@@ -49,6 +49,12 @@ If you're not confident that CV and M2C will finish in the migration window, giv
   - When [testing the checklist](https://github.com/sul-dlss/preservation_catalog/issues/1420), CV jobs failed to queue automatically -- we suspect because CV had just been run on the druids in question, and the resque lock for de-duping jobs was still hanging around.
 - It is also possible to run CV for a list of druids - it's documented in the prescat README.
   - The list of druids for each migrated OLD storage root is the 'druids_b4' report for the old storage root in /opt/app/pres/preservation_catalog/current/log/reports. 
+
+### CV -- why we won't run this anew right before the migration
+
+We had originally planned to run all objects to be migrated through checksum validation the week before the cutover.  Testing indicates that this won't be possible in the time we have with the computational and storage resourcing we have.  Additionally, checksum validation has been running as expected on production (as of 2020-04-15, our least recently checksum validated object on production was checked at 2020-01-13 11:03:05 UTC).  We have other safeguards and assurances in the migration process and in our normal workflow that should give peace of mind re: integrity of preserved objects (C2M before and after the move, FS block level integrity checking built into the `rsync` invocation that copies content from old to new storage, FS block level integrity checking on the originating NetApp filer).
+
+
 
 ## cron jobs are deployed on preservation-catalog-prod-02
 
