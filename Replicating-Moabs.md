@@ -1,3 +1,5 @@
+## NOTE: this page needs some freshening (cleanup and simplification).  in the meantime, this is simpler, and likely more useful:  https://github.com/sul-dlss/preservation_catalog/wiki/Fixing-an-Incomplete-Moab-Upload
+
 Replicating is simpler compared to the approach in older versions of this document (see history if you want). You no longer need to explicitly set up credentials, environment variables, or workers. In brief, you will just need to find an object to replicate, and then call the appropriate method to replicate a version or an entire moab.  You can also hand off the druid and version of the object to the `ZipmakerJob`, but this is not recommended compared to the `CompleteMoab#create_zipped_moab_versions!` and `ZippedMoabVersion#replicate!` approaches.  `ZippedMoabVersion` objects will do this _automatically_ when they are created, and they are created automatically when you create or updated the version on a `CompleteMoab` object.  
 
 ### OO approach (recommended)
