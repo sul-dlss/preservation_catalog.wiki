@@ -10,8 +10,9 @@ If all parts are in fact replicated, you can:
 * consider the issue resolved if the database reflects that
 * update the database to fix the state on the parts incorrectly listed as `unreplicated`, and then consider the issue resolved.
 
-If all parts are not replicated, you can re-push the object through replication using the instructions here:
+If all parts are not replicated, you can re-push the object through replication using the instructions here:  https://github.com/sul-dlss/preservation_catalog/wiki/Fixing-an-Incomplete-Moab-Upload
 
+### Code for investigating the state of things on the archive endpoints
 
 ```ruby
 druid = 'bc123df4567'
