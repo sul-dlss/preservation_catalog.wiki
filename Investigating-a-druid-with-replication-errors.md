@@ -43,14 +43,12 @@ endpoint_name = 'cloud_archive_endpoint' # substitute the endpoint you want to l
 
 zmv_on_ep_relation = cm.zipped_moab_versions.where(zip_endpoint: ZipEndpoint.where(endpoint_name: endpoint_name))
 ​
-zmv_on_ep = zmv_on_ep_relation.find_by(version: version)
+zmv_on_ep = zmv_on_ep_relation.find_by(version: part_exist_check_version)
 ​
 audit_class = PreservationCatalog::S3::Audit # or could be PreservationCatalog::Ibm::Audit, depending on endpoint type
-zmv_on_ep_audit = .new(zmv_on_ep, AuditResults.new(druid, version, cm.moab_storage_root, 'manual_cloud_archive_audit'))
+zmv_on_ep_audit = audit_class.new(zmv_on_ep, AuditResults.new(druid, part_exist_check_version, cm.moab_storage_root, 'manual_cloud_archive_audit'))
 ​
 zmv_on_ep_audit.send(:bucket)
-​
-# ibm_zmv_rm853tx9183_v1.zip_parts.map { |part| ibm_s3_object = ibm_audit_rm853tx9183.send(:bucket).object(part.s3_key); ibm_audit_rm853tx9183.send(:check_existence, ibm_s3_object, part) }
 ​
 zip_parts_s3_objects = zmv_on_ep.zip_parts.map { |part| zmv_on_ep_audit.send(:bucket).object(part.s3_key) }
 
