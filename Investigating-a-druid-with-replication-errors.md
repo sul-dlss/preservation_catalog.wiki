@@ -1,4 +1,4 @@
-_**NOTE: will need updates in light of https://github.com/sul-dlss/preservation_catalog/issues/1496 and https://github.com/sul-dlss/preservation_catalog/issues/1530**_
+_**NOTE: will need updates upon completion of https://github.com/sul-dlss/preservation_catalog/issues/1496 and https://github.com/sul-dlss/preservation_catalog/issues/1530**_
 
 If you are investigating whether an object is missing archive zips for any of its versions on any of the endpoints to which it should be replicated, you can use the following code to check:
 * what `ZippedMoabVersions` and `ZipParts` exist for the druid
