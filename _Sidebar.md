@@ -36,4 +36,4 @@
 
 ### Storage Migration
 
-* [[Storage Migration  Additional Information]]
+* [Storage Migration - Additional Information](https://github.com/sul-dlss/preservation_catalog/wiki/Storage-Migration--Additional-Information)
