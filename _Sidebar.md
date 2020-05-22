@@ -17,6 +17,7 @@
 * [[Adding a new cloud provider]]
 * [[Architecture Review]]
 * [[Deleting a Moab from PresCat]]
+* [DevOps documentation](https://github.com/sul-dlss/DevOpsDocs/tree/master/projects/preservation/preservation_catalog)
 * [[Extracting segmented zipfiles]]
 * [[Useful SQL Queries]]
 * [[Validation Results: reporting and tracking]]
