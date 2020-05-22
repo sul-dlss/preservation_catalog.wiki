@@ -2,6 +2,7 @@
 
 * [[ActiveRecord and Replication intro]]
 * [[Notes from Preservation Catalog knowledge transfer]]
+* [[2018 Work Cycle Documentation]]
 
 # Remediation
 
