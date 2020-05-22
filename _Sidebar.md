@@ -23,17 +23,17 @@
 * [[Zip Creation]]
 * [[Zip Storage Cache Cleaning]]
 
-## AWS
+### AWS
 
 * [[AWS credentials, S3 configuration]]
 * [[S3 Deletions, Updates]]
 
-## Statistics
+### Statistics
 
 * [[SQL queries for stats]]
 * [[Stats]]
 * [[Stats Seeding]]
 
-## Storage Migration
+### Storage Migration
 
-* [[Storage Migration Additional Information]]
+* [[Storage Migration  Additional Information]]
