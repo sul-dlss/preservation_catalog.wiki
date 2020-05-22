@@ -1,9 +1,9 @@
-# About "PresCat"
+## About "PresCat"
 
 * [[ActiveRecord and Replication intro]]
 * [[Notes from Preservation Catalog knowledge transfer]]
 
-# Remediation
+## Remediation
 
 * [[A Moab Has Moved]]
 * [[Fixing a stuck Moab]]
@@ -11,7 +11,7 @@
 * [[Investigating a druid with replication errors]]
 * [[Replicating Moabs]]
 
-# Tech/Architecture
+## Tech/Architecture
 
 * [[Adding a new cloud provider]]
 * [[Architecture Review]]
@@ -23,17 +23,17 @@
 * [[Zip Creation]]
 * [[Zip Storage Cache Cleaning]]
 
-## AWS
+### AWS
 
 * [[AWS credentials, S3 configuration]]
 * [[S3 Deletions, Updates]]
 
-## Statistics
+### Statistics
 
 * [[SQL queries for stats]]
 * [[Stats]]
 * [[Stats Seeding]]
 
-## Storage Migration
+### Storage Migration
 
 * [[Storage Migration Additional Information]]
