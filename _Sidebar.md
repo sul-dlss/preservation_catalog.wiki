@@ -3,7 +3,7 @@
 * [[ActiveRecord and Replication intro]]
 * [[Notes from Preservation Catalog knowledge transfer]]
 
-# Remediation Recipes
+# Remediation
 
 * [[A Moab Has Moved]]
 * [[Fixing a stuck Moab]]
@@ -11,7 +11,7 @@
 * [[Investigating a druid with replication errors]]
 * [[Replicating Moabs]]
 
-# Tech/Architecture Docs
+# Tech/Architecture
 
 * [[Adding a new cloud provider]]
 * [[Architecture Review]]
