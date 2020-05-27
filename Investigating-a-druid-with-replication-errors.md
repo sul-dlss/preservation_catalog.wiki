@@ -46,7 +46,7 @@ zmv_on_ep_relation = cm.zipped_moab_versions.where(zip_endpoint: ZipEndpoint.whe
 ​
 zmv_on_ep = zmv_on_ep_relation.find_by(version: part_exist_check_version)
 ​
-audit_class = PreservationCatalog::S3::Audit # or could be PreservationCatalog::Ibm::Audit, depending on endpoint type
+audit_class = PreservationCatalog::Aws::Audit # or could be PreservationCatalog::Ibm::Audit, depending on endpoint type
 zmv_on_ep_audit = audit_class.new(zmv_on_ep, AuditResults.new(druid, part_exist_check_version, cm.moab_storage_root, 'manual_cloud_archive_audit'))
 ​
 zmv_on_ep_audit.send(:bucket)
