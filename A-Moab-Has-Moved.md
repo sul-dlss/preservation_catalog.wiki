@@ -1,8 +1,11 @@
 # A Moab Has Moved
 
+## Moving the Moab
+
 If a Moab already has a PO/CM record, and is moved on disk between storage roots, it is necessary to update the CM record to reflect the new destination. To update the CM record, follow the README instructions:  https://github.com/sul-dlss/preservation_catalog#migrate_moab_manually
 
 
+## confirming it worked
 
 Run M2C on the Moab to confirm all is well (CV will be queued automatically by the `#migrate_moab` call)
 ```ruby
