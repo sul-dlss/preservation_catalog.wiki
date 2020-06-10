@@ -54,7 +54,8 @@ zmv_on_ep_audit.send(:bucket)
 zip_parts_s3_objects = zmv_on_ep.zip_parts.map { |part| zmv_on_ep_audit.send(:bucket).object(part.s3_key) }
 
 zip_parts_s3_objects.each { |zpart| puts "Key = #{zpart.key} Found = #{zpart.exists?}" }
-​```
+
+```
 
 ### a couple other useful related scopes (which are used by the replication pipeline)
 
