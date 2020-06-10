@@ -96,17 +96,19 @@ def remediate(zmv_dupes)
     cloud_md5, cloud_parts_count = audit.send(:bucket).object(s3_key).metadata.slice('checksum_md5', 'parts_count').values
 
     parts_in_order = parts.order('created_at DESC')
-	most_recent_ok_part_where_database_matches_cloud = parts_in_order.where(status: 'ok').find do |part|
+	most_recent_part_where_database_matches_cloud = parts_in_order.find do |part|
   	  part.size == cloud_size && part.md5 == cloud_md5 && part.parts_count == cloud_parts_count.to_i
     end
 
-    if most_recent_ok_part_where_database_matches_cloud.blank?
-      warn "could not find a part w/ OK status whose metadata (md5/size/parts_count) matches all the same values in the cloud endpoint #{s3_key} zmv #{zmv_id} / suffix #{suffix} (druid: #{druid}, version #{version}, endpoint: #{endpoint.endpoint_name}), skipping"
+    if most_recent_part_where_database_matches_cloud.blank?
+      warn "could not find a part whose metadata (md5/size/parts_count) matches all the same values in the cloud endpoint #{s3_key} zmv #{zmv_id} / suffix #{suffix} (druid: #{druid}, version #{version}, endpoint: #{endpoint.endpoint_name}), skipping"
       next
     end
 
+    most_recent_part_where_database_matches_cloud.ok! unless most_recent_part_where_database_matches_cloud.ok?
+
     parts_in_order.each do |part|
-      next if part.id == most_recent_ok_part_where_database_matches_cloud.id
+      next if part.id == most_recent_part_where_database_matches_cloud.id
       puts "destroying ZipPart #{part.id} for zmv #{zmv_id} / suffix #{suffix} (druid: #{druid}, version #{version}, endpoint: #{endpoint.endpoint_name})"
       part.destroy!
     end
