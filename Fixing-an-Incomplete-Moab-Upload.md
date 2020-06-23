@@ -1,5 +1,3 @@
-# Fixing an Incomplete Moab Upload
-
 ## Symptoms:
 A large Moab (>10GB) has only uploaded a portion of its archive files.
 The sdr-transfer volume ran out of space during transfers/upload.
