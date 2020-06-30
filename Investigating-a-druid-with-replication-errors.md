@@ -46,13 +46,20 @@ zmv_on_ep_relation = cm.zipped_moab_versions.where(zip_endpoint: ZipEndpoint.whe
 ​
 zmv_on_ep = zmv_on_ep_relation.find_by(version: part_exist_check_version)
 ​
-audit_class = PreservationCatalog::Aws::Audit # or could be PreservationCatalog::Ibm::Audit, depending on endpoint type
-zmv_on_ep_audit = audit_class.new(zmv_on_ep, AuditResults.new(druid, part_exist_check_version, cm.moab_storage_root, 'manual_cloud_archive_audit'))
+audit_class = zmv_on_ep.zip_endpoint.audit_class # could be PreservationCatalog::Aws::Audit or PreservationCatalog::Ibm::Audit, depending on endpoint type
+audit_results = AuditResults.new(druid, part_exist_check_version, cm.moab_storage_root, 'manual_cloud_archive_audit')
+zmv_on_ep_audit = audit_class.new(zmv_on_ep, audit_results, true) # last param specifies that parts thought to be unreplicated should get checked
 ​
-zmv_on_ep_audit.send(:bucket)
-​
-zip_parts_s3_objects = zmv_on_ep.zip_parts.map { |part| zmv_on_ep_audit.send(:bucket).object(part.s3_key) }
+# run the audit
+zmv_on_ep_audit.check_replicated_zipped_moab_version
 
+audit_results
+# result array may include e.g. {:zip_part_not_found => "replicated part not found on aws_s3_east_1: bc/123/df/4567/bc123df4567.v0001.zip was not found on sul-sdr-aws-us-east-1-test"}
+# result array won't include entries for parts without issues (i.e. 'ok' parts that were found with the expected checksum metadata)
+
+# if you still want more part-by-part detail, you can call some of the code used by the canned audit...
+zmv_on_ep_audit.send(:bucket)
+zip_parts_s3_objects = zmv_on_ep.zip_parts.map { |part| zmv_on_ep_audit.send(:bucket).object(part.s3_key) }
 zip_parts_s3_objects.each { |zpart| puts "Key = #{zpart.key} Found = #{zpart.exists?}" }
 
 ```
