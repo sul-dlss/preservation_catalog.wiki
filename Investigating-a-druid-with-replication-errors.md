@@ -22,7 +22,15 @@ cm = CompleteMoab.by_druid(druid).first
 cm.zipped_moab_versions
 
 # see https://github.com/sul-dlss/preservation_catalog/blob/master/db/README.md#view-the-zip-parts-for-a-given-druid
-ZipPart.joins(zipped_moab_version: [{ complete_moab: [:preserved_object] }, :zip_endpoint]).where(preserved_objects: { druid: druid }).pluck(:druid, 'current_version AS highest_version', 'zipped_moab_versions.version AS zip_version', :endpoint_name, :status, :suffix, :parts_count, :size)
+ZipPart.joins(
+  zipped_moab_version: [{ complete_moab: [:preserved_object] }, :zip_endpoint]
+).where(
+  preserved_objects: { druid: druid }
+).order(
+  :druid, :zip_version, :endpoint_name # you could also provide an array of druids instead of `druid`, in which case this order will make for more readable results
+).pluck(
+  :druid, 'current_version AS highest_version', 'zipped_moab_versions.version AS zip_version', :endpoint_name, :status, :suffix, :parts_count, :size
+)
 ​
 # returns e.g.
 # [["bc123df4567", 1, 1, "aws_s3_west_2", "unreplicated", ".z01", 2, 10737418240],
