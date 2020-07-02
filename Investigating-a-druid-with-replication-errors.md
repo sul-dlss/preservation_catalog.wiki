@@ -69,6 +69,22 @@ audit_results
 zmv_on_ep_audit.send(:bucket)
 zip_parts_s3_objects = zmv_on_ep.zip_parts.map { |part| zmv_on_ep_audit.send(:bucket).object(part.s3_key) }
 zip_parts_s3_objects.each { |zpart| puts "Key = #{zpart.key} Found = #{zpart.exists?}" }
+# result might look something like
+# Key = bc/123/df/4567/bc123df4567.v0001.zip Found = true
+# Key = bc/123/df/4567/bc123df4567.v0001.z01 Found = true
+# => [#<Aws::S3::Object:0x0000000005efb9b0
+#   @bucket_name="sul-sdr-aws-us-west-2-test",
+#   @client=#<Aws::S3::Client>,
+#   @data=nil,
+#   @key="bc/123/df/4567/bc123df4567.v0001.zip",
+#   @waiter_block_warned=false>,
+#  <Aws::S3::Object:0x0000000004dea8af
+#   @bucket_name="sul-sdr-aws-us-west-2-test",
+#   @client=#<Aws::S3::Client>,
+#   @data=nil,
+#   @key="bc/123/df/4567/bc123df4567.v0001.z01",
+#   @waiter_block_warned=false>]
+
 
 ```
 
