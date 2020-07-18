@@ -17,19 +17,19 @@ If all parts are not replicated, you can re-push the object through replication 
 ```ruby
 druid = 'bc123df4567'
 
-cm = CompleteMoab.by_druid(druid).first
+po = PreservedObject.find_by!(druid: druid)
 ​
-cm.zipped_moab_versions
+po.zipped_moab_versions
 
 # see https://github.com/sul-dlss/preservation_catalog/blob/master/db/README.md#view-the-zip-parts-for-a-given-druid
 ZipPart.joins(
-  zipped_moab_version: [{ complete_moab: [:preserved_object] }, :zip_endpoint]
+  zipped_moab_version: [:preserved_object, :zip_endpoint]
 ).where(
   preserved_objects: { druid: druid }
 ).order(
   :druid, :zip_version, :endpoint_name, :suffix # you could also provide an array of druids instead of `druid`, in which case this order will make for more readable results
 ).pluck(
-  :druid, 'current_version AS highest_version', 'zipped_moab_versions.version AS zip_version', :endpoint_name, :status, :suffix, :parts_count, :size
+  :druid, 'current_version AS highest_version', 'zipped_moab_versions.version AS zip_version', :endpoint_name, :status, :suffix, :parts_count, :size, :updated_at
 )
 ​
 # returns e.g.
@@ -41,21 +41,21 @@ ZipPart.joins(
 #  ["bc123df4567", 1, 1, "ibm_us_south", "ok", ".z01", 2, 10737418240]]
 
 
-MoabReplicationAuditJob.perform_now(cm) # doesn't check unreplicated parts, but will update status for anything thought to have been replicated at one point
+MoabReplicationAuditJob.perform_now(po) # doesn't check unreplicated parts, but will update status for anything thought to have been replicated at one point
 ​
-cm.reload # can also confirm that last_archive_audit timestamp was updated
+po.reload # can also confirm that last_archive_audit timestamp was updated
 
 
 # if there are parts that are listed as `unreplicated`, and thus parts which need manual checking that the above audit job won't do, read on...
 part_exist_check_version = N # substitute the version you want to check based on the zip_parts query above
 endpoint_name = 'cloud_archive_endpoint' # substitute the endpoint you want to look at, based on the above query e.g. 'aws_s3_west_2'
 
-zmv_on_ep_relation = cm.zipped_moab_versions.where(zip_endpoint: ZipEndpoint.where(endpoint_name: endpoint_name))
+zmv_on_ep_relation = po.zipped_moab_versions.where(zip_endpoint: ZipEndpoint.where(endpoint_name: endpoint_name))
 ​
 zmv_on_ep = zmv_on_ep_relation.find_by(version: part_exist_check_version)
 ​
 audit_class = zmv_on_ep.zip_endpoint.audit_class # could be PreservationCatalog::Aws::Audit or PreservationCatalog::Ibm::Audit, depending on endpoint type
-audit_results = AuditResults.new(druid, part_exist_check_version, cm.moab_storage_root, 'manual_cloud_archive_audit')
+audit_results = AuditResults.new(druid, part_exist_check_version, zmv_on_ep.zip_endpoint, 'manual_cloud_archive_audit')
 zmv_on_ep_audit = audit_class.new(zmv_on_ep, audit_results, true) # last param specifies that parts thought to be unreplicated should get checked
 ​
 # run the audit
@@ -84,8 +84,6 @@ zip_parts_s3_objects.each { |zpart| puts "Key = #{zpart.key} Found = #{zpart.exi
 #   @data=nil,
 #   @key="bc/123/df/4567/bc123df4567.v0001.z01",
 #   @waiter_block_warned=false>]
-
-
 ```
 
 ### a couple other useful related scopes (which are used by the replication pipeline)
