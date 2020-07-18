@@ -29,7 +29,7 @@ ZipPart.joins(
 ).order(
   :druid, :zip_version, :endpoint_name, :suffix # you could also provide an array of druids instead of `druid`, in which case this order will make for more readable results
 ).pluck(
-  :druid, 'current_version AS highest_version', 'zipped_moab_versions.version AS zip_version', :endpoint_name, :status, :suffix, :parts_count, :size, :updated_at
+  :druid, 'current_version AS highest_version', 'zipped_moab_versions.version AS zip_version', :endpoint_name, :status, :suffix, :parts_count, :size, :created_at, :updated_at
 )
 ​
 # returns e.g.
