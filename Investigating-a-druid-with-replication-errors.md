@@ -19,7 +19,7 @@ druid = 'bc123df4567'
 
 po = PreservedObject.find_by!(druid: druid)
 ​
-po.zipped_moab_versions
+po.zipped_moab_versions.order(:version)
 
 # see https://github.com/sul-dlss/preservation_catalog/blob/master/db/README.md#view-the-zip-parts-for-a-given-druid
 ZipPart.joins(
