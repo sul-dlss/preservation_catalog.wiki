@@ -50,7 +50,7 @@ po.reload # can also confirm that last_archive_audit timestamp was updated
 part_exist_check_version = N # substitute the version you want to check based on the zip_parts query above
 endpoint_name = 'cloud_archive_endpoint' # substitute the endpoint you want to look at, based on the above query e.g. 'aws_s3_west_2'
 
-zmv_on_ep_relation = po.zipped_moab_versions.where(zip_endpoint: ZipEndpoint.where(endpoint_name: endpoint_name))
+zmv_on_ep_relation = po.zipped_moab_versions.where(zip_endpoint: ZipEndpoint.where(endpoint_name: endpoint_name)).order(:version)
 ​
 zmv_on_ep = zmv_on_ep_relation.find_by(version: part_exist_check_version)
 ​
