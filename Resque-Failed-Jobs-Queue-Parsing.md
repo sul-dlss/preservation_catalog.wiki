@@ -1,4 +1,4 @@
-If you want a more searchable ruby data structure/text dump of the a failure queue's errors, here's the little script i've used to capture them from zipmaker a couple times, based on reading some resque docs and source code:
+If you want a more searchable ruby data structure/text dump of a failure queue's errors, here's something generalized from the little script I've used to capture them from `zipmaker`'s error queue a couple times, based on reading some resque docs and source code:
 
 ```ruby
 # runnable from any pres cat rails console.  should give you a list of hashes.
