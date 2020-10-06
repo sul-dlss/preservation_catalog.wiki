@@ -18,7 +18,7 @@ def dump_and_return_failure_queue_entries(failure_queue_name, max_failures_to_du
   failures
 end
 
-e.g. to get zipmaker failures if there are less than 2000 entries in the failure queue (hopefully!):
+# e.g. to get zipmaker failures if there are less than 2000 entries in the failure queue (hopefully!):
 zipmaker_failures = dump_and_return_failure_queue_entries('zipmaker_failed')
 
 # if you're only interested in terser output, e.g. a list of arguments for the failed jobs, you could do something like this
