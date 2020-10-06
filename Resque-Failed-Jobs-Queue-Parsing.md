@@ -24,3 +24,5 @@ zipmaker_failures = dump_and_return_failure_queue_entries('zipmaker_failed')
 # if you're only interested in terser output, e.g. a list of arguments for the failed jobs, you could do something like this
 failure_queue_arg_lists = dump_and_return_failure_queue_entries('queue_name').map { |failure| failure[:args][0]['arguments'] }
 ```
+
+see also https://github.com/resque/resque/blob/7d586a2b316859e7a97e5800b694a29cf59c471f/lib/resque/failure/redis.rb#L29-L48
