@@ -8,7 +8,7 @@ Hopefully this won't be the case, but if there are too many `zipmaker` failures 
 
 If you're unsure of how to proceed after reading this wiki entry, feel free to file an issue (labeled [`replication_failure`](https://github.com/sul-dlss/preservation_catalog/issues?q=is%3Aissue+is%3Aopen+label%3Areplication_failure)), and/or ask for help in the `#dlss-preservation-dev` slack channel.
 
-## _requires cleanup_ of bad zip _before_ retry
+## Failure type: _requires cleanup_ of bad zip _before_ retry
 
 ### what to cleanup
 
@@ -142,7 +142,7 @@ Error
 ```
 
 
-## retriable without cleanup
+## Failure type: retriable without cleanup
 
 Failures that don't leave a bad zip file can be retried with no cleanup beforehand.  Once you've retried the failed Resque job, you can remove the entry from the failure queue (if the retry fails, another entry will land on the failure queue anew).
 
