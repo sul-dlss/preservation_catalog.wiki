@@ -6,6 +6,8 @@ Examples of each type below, with remediation steps for the first category.  Whe
 
 Hopefully this won't be the case, but if there are too many `zipmaker` failures to easily investigate each one manually (e.g. by `ls`ing the appropriate druid tree in the zip temp space), you can find some code in this issue comment for listing all of the bad zip files (i.e. ones that are smaller than the Moab version meant for archiving) that might exist for the `zipmaker` failure queue:  https://github.com/sul-dlss/preservation_catalog/issues/1638#issuecomment-704028901
 
+If you're unsure of how to proceed after reading this wiki entry, feel free to file an issue (labeled [`replication_failure`](https://github.com/sul-dlss/preservation_catalog/issues?q=is%3Aissue+is%3Aopen+label%3Areplication_failure)), and/or ask for help in the `#dlss-preservation-dev` slack channel.
+
 ## _requires cleanup_ of bad zip _before_ retry
 
 ### what to cleanup
