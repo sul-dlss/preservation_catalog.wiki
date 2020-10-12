@@ -8,6 +8,8 @@ Hopefully this won't be the case, but if there are too many `zipmaker` failures 
 
 ## _requires cleanup_ of bad zip _before_ retry
 
+### what to cleanup
+
 In cases like this, it's very likely that an incomplete or otherwise corrupt zip file will have been created.  If you retry the job without doing any cleanup, `ZipmakerJob` may attempt to deliver the incomplete zip file (thus archiving incomplete or corrupted data for a druid version).  To prevent this, clean out the zip file (and associated `.md5` file if any) from the zip temp directory (presently `/sdr-transfers`, but see shared_configs to confirm).
 
 For example, if there there was a failure to create a zip file for version 1 of `tr680fc9485`, and that failure was detected by a non-zero exit of the zip binary or a failure of the size check on the generated zip file, you'd want to delete:
@@ -18,7 +20,7 @@ Once you've deleted the zip file for the druid version, and any associated `.md5
 
 Note that a Moab version may be segmented into a multi-part zip if its over a certain size (10 GB at the time of this writing).  In such cases the zip will be a set of files named like `tr680fc9485.v0001.z00`, `tr680fc9485.v0001.z01`, ..., `tr680fc9485.v0001.zip` (each a <= 10 GB chunk, or whatever the threshold is).
 
-### size check fails after zip binary finishes (without zip binary indicating error)
+### scenario: size check fails after zip binary finishes (without zip binary indicating error)
 
 #### example HB alert
 
@@ -60,7 +62,7 @@ druid_version_zip.rb 40 create_zip!(...)
 
 _i didn't have an example of this sort of failure handy in resque console when writing this wiki entry, so you'll have to go on the honeybadger alert for now, sorry_
 
-### zip binary exits with non-zero status
+### scenario: zip binary exits with non-zero status
 
 #### example HB alert
 
@@ -142,7 +144,7 @@ Error
 
 Failures that don't leave a bad zip file can be retried with no cleanup beforehand.  Once you've retried the failed Resque job, you can remove the entry from the failure queue (if the retry fails, another entry will land on the failure queue anew).
 
-### readability check before zip creation fails
+### scenario: readability check before zip creation fails
 
 #### example HB alert
 
