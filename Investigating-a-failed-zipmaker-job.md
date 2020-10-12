@@ -16,7 +16,7 @@ For example, if there there was a failure to create a zip file for version 1 of 
 
 Once you've deleted the zip file for the druid version, and any associated `.md5` file, you can retry the failed Resque job.  Once you've retried the job, you can remove the entry from the failure queue (if the retry fails, another entry will land on the failure queue anew).
 
-Note that if a Moab version may be segmented into a multi-part zip if its over a certain size (10 GB at the time of this writing).
+Note that a Moab version may be segmented into a multi-part zip if its over a certain size (10 GB at the time of this writing).
 
 ### size check fails after zip binary finishes (without zip binary indicating error)
 
