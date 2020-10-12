@@ -10,6 +10,7 @@
 * [[Fixing a stuck Moab]]
 * [[Fixing an Incomplete Moab Upload]]
 * [[Investigating a druid with replication errors]]
+* [[Resque Failed Jobs Queue Parsing]]
 
 # Tech/Architecture
 
