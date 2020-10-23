@@ -10,8 +10,7 @@
 * [[Fixing a stuck Moab]]
 * [[Fixing an Incomplete Moab Upload]]
 * [[Investigating a druid with replication errors]]
-* [[Investigating a failed zipmaker job]]
-* [[Resque Failed Jobs Queue Parsing]]
+* [[Investigating failed Resque Jobs]]
 
 # Tech/Architecture
 
