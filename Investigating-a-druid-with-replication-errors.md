@@ -126,63 +126,8 @@ ZipEndpoint.which_need_archive_copy(druid, version)
 
 ### Code for de-duplicating zip parts in the database based on cloud state
 
+_NOTE: leaving a link for historical purposes, but the data model has shifted such that 1) the remediation code that was here will no longer work, and 2) the situation it's meant to remedy should no longer occur because new database constraints should make it impossible._
+
 See https://github.com/sul-dlss/preservation_catalog/issues/1546 for more information. Note that https://github.com/sul-dlss/preservation_catalog/pull/1549/files (adding a uniqueness db constraint) should make this unnecessary in the future.
 
-```ruby
-def remediate(zmv_dupes)
-  zmv_dupes.each do |zmv_id, suffix|
-    puts "analyzing zmv #{zmv_id} suffix #{suffix}"
-    zmv = ZippedMoabVersion.find(zmv_id)
-    druid = zmv.complete_moab.preserved_object.druid
-    version = zmv.version
-    endpoint =  zmv.zip_endpoint
-    parts = zmv.zip_parts.where(suffix: suffix)
-
-    unique_s3_keys = parts.map(&:s3_key).uniq
-    if unique_s3_keys.size > 1
-      warn "one or more replicated parts has different S3 keys! #{unique_s3_keys} for zmv #{zmv_id} / suffix #{suffix} (druid: #{druid}, version #{version}, endpoint: #{endpoint.endpoint_name}), skipping"
-      next
-    end
-
-    s3_key = unique_s3_keys.first
-    audit = endpoint.audit_class.new(zmv, AuditResults.new(druid, version, nil, 'manual_cloud_archive_audit'))
-
-    if !audit.send(:bucket).object(s3_key).exists?
-      warn "part does not exist in the cloud for #{s3_key} zmv #{zmv_id} / suffix #{suffix} (druid: #{druid}, version #{version}, endpoint: #{endpoint.endpoint_name}), skipping"
-      next
-    end
-
-    cloud_size = audit.send(:bucket).object(s3_key).content_length
-    cloud_md5, cloud_parts_count = audit.send(:bucket).object(s3_key).metadata.slice('checksum_md5', 'parts_count').values
-
-    parts_in_order = parts.order('created_at DESC')
-	most_recent_part_where_database_matches_cloud = parts_in_order.find do |part|
-  	  part.size == cloud_size && part.md5 == cloud_md5 && part.parts_count == cloud_parts_count.to_i
-    end
-
-    if most_recent_part_where_database_matches_cloud.blank?
-      warn "could not find a part whose metadata (md5/size/parts_count) matches all the same values in the cloud endpoint #{s3_key} zmv #{zmv_id} / suffix #{suffix} (druid: #{druid}, version #{version}, endpoint: #{endpoint.endpoint_name}), skipping"
-      next
-    end
-
-    most_recent_part_where_database_matches_cloud.ok! unless most_recent_part_where_database_matches_cloud.ok?
-
-    parts_in_order.each do |part|
-      next if part.id == most_recent_part_where_database_matches_cloud.id
-      puts "destroying ZipPart #{part.id} for zmv #{zmv_id} / suffix #{suffix} (druid: #{druid}, version #{version}, endpoint: #{endpoint.endpoint_name})"
-      part.destroy!
-    end
-  end
-end
-
-zmvs_with_dupe_suffixes = ZipPart.group(:zipped_moab_version_id, :suffix).having('count(id) > 1').pluck(:zipped_moab_version_id, :suffix)
-
-# NOTE: If useful to subdivide the dups by status, you can do that as follows:
-#
-# zmvs_one_ok_one_unrepl = zmvs_with_dupe_suffixes.select { |zmv_id, suffix| ZipPart.where(zipped_moab_version_id: zmv_id, suffix: suffix).pluck(:status).sort == ['ok', 'unreplicated']} # 4,000+
-# zmvs_both_ok = zmvs_with_dupe_suffixes.select { |zmv_id, suffix| ZipPart.where(zipped_moab_version_id: zmv_id, suffix: suffix).pluck(:status) == ['ok', 'ok']} # ~1,000
-# zmvs_three_or_more_statuses = zmvs_with_dupe_suffixes.select { |zmv_id, suffix| ZipPart.where(zipped_moab_version_id: zmv_id, suffix: suffix).count > 2 } # ~300
-# zmvs_both_unrepl = zmvs_with_dupe_suffixes.select { |zmv_id, suffix| ZipPart.where(zipped_moab_version_id: zmv_id, suffix: suffix).pluck(:status) == ['unreplicated', 'unreplicated']} # 1
-
-remediate(zmvs_with_dupe_suffixes)
-```
+_removed:  for the last revision that contained this now outdated info, see_ see https://github.com/sul-dlss/preservation_catalog/wiki/Investigating-a-druid-with-replication-errors/aef670a4a5c60c111447fccb7cd84248fdb6aa89#code-for-de-duplicating-zip-parts-in-the-database-based-on-cloud-state
