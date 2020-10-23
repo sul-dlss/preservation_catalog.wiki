@@ -66,7 +66,7 @@ bad_druid_version_zips.each { |bad_dvz| bad_dvz.send(:cleanup_zip_parts!) }
 # re-running the above `bad_druid_version_zips = zm_druid_version_zips.map do |dvz|...` code should result in an empty bad_druid_version_zips, since the cleanup loop should've removed any busted zip files.
 ```
 
-see
+see also:
 * https://github.com/sul-dlss/preservation_catalog/wiki/Investigating-a-failed-zipmaker-job/6f2d65706ec1c963ecd62ee8e82ec25f54c65999
 * https://github.com/sul-dlss/preservation_catalog/issues/1638#issuecomment-704028901
 * https://github.com/sul-dlss/preservation_catalog/issues/1648 (issues 1637 and 1642 are what made `ZipmakerJob` mindlessly retriable, which made the more complex wiki entry about investigating `ZipmakerJob` failures obsolete)
