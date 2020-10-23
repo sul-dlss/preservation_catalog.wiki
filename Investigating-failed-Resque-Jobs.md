@@ -58,6 +58,8 @@ bad_druid_version_zips = zm_druid_version_zips.map do |dvz|
     nil
   end
 end.compact ; nil
+# it's possible that not all entries in the failure queue will have bad zips sticking around:  for example, ZipmakerJob might've detected the moab
+# was unreadable before trying to create the zip, the zip may have already aged out of temp space if the failed job is old enough, etc.
 
 # use DruidVersionZip#cleanup_zip_parts! to handle the cleanup for us
 bad_druid_version_zips.each { |bad_dvz| bad_dvz.send(:cleanup_zip_parts!) }
