@@ -1,10 +1,8 @@
-_**NOTE: will need updates upon completion of https://github.com/sul-dlss/preservation_catalog/issues/1530 and https://github.com/sul-dlss/preservation_catalog/issues/1535**_
-
 If you are investigating whether an object is missing archive zips for any of its versions on any of the endpoints to which it should be replicated, you can use the following code to check:
 * what `ZippedMoabVersions` and `ZipParts` exist for the druid
 * what state they're in according to the catalog
 * whether the cloud endpoints are in fact missing anything that's listed as `unreplicated`
-  * most of the below is copypasta from https://github.com/sul-dlss/preservation_catalog/blob/808b74b7387e36d61fa24e737f95beabe1bc5db2/app/lib/preservation_catalog/s3/audit.rb#L23-L31 and https://github.com/sul-dlss/preservation_catalog/blob/808b74b7387e36d61fa24e737f95beabe1bc5db2/app/lib/preservation_catalog/ibm/audit.rb#L23-L31, but with the modification that `unreplicated` parts aren't skipped
+  * most of the below is copypasta from [`PreservationCatalog::S3Audit`](https://github.com/sul-dlss/preservation_catalog/blob/11a3d9d005021ac065b7a915a406d281223ebd68/app/lib/preservation_catalog/s3_audit.rb#L24-L32), [`PartReplicationAuditJob`](https://github.com/sul-dlss/preservation_catalog/blob/885a6a24fc4ce7571bd37974d499c4715647b5ed/app/jobs/part_replication_audit_job.rb#L14-L27), and related code, but hacked up and re-arranged with the modification that `unreplicated` parts aren't skipped.  we started packaging this up to make it less manual, but didn't have time to finish that during the last pres work cycle, see https://github.com/sul-dlss/preservation_catalog/pull/1543
 
 If all parts are in fact replicated, you can:
 * consider the issue resolved if the database reflects that
