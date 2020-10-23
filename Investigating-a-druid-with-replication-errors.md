@@ -122,10 +122,10 @@ ZipEndpoint.which_have_archive_copy(druid, version)
 ZipEndpoint.which_need_archive_copy(druid, version)
 ```
 
-### Code for de-duplicating zip parts in the database based on cloud state
-
-_NOTE: leaving a link for historical purposes, but the data model has shifted such that 1) the remediation code that was here will no longer work, and 2) the situation it's meant to remedy should no longer occur because new database constraints should make it impossible._
-
-See https://github.com/sul-dlss/preservation_catalog/issues/1546 for more information. Note that https://github.com/sul-dlss/preservation_catalog/pull/1549/files (adding a uniqueness db constraint) should make this unnecessary in the future.
+### _obsolete_: Code for de-duplicating zip parts in the database based on cloud state
 
 _removed:  for the last revision that contained this now outdated info, see_ see https://github.com/sul-dlss/preservation_catalog/wiki/Investigating-a-druid-with-replication-errors/aef670a4a5c60c111447fccb7cd84248fdb6aa89#code-for-de-duplicating-zip-parts-in-the-database-based-on-cloud-state
+
+_NOTE: leaving a link for historical purposes, but the data model has shifted such that 1) the remediation code that was in this one section would no longer work, and 2) the situation it was meant to remedy should no longer occur because new database constraints should make it impossible._
+
+_See https://github.com/sul-dlss/preservation_catalog/issues/1546 for more information. Note that https://github.com/sul-dlss/preservation_catalog/pull/1549/files (adding a uniqueness db constraint) should make this unnecessary in the future._
