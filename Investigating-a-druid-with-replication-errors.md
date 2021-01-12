@@ -115,6 +115,16 @@ druid_endpoint_replication_debug('bc123df4567', 1, 'aws_s3_east_1')
 #     ** part info:  Key = bc/123/df/4567/bc123df4567.v0002.zip Found = true
 ```
 
+# for a list of PreservedObject instances (e.g. from something like `PreservedObject.where(druid: druid_list)`), you could use:
+preserved_objects.each { |po|
+  (1..po.current_version).each { |v|
+    %w[aws_s3_east_1 aws_s3_west_2 ibm_us_south].each { |ep_name|
+      druid_endpoint_replication_debug(po.druid, v, ep_name)
+    }
+  }
+}
+
+
 ### a couple other useful related scopes (which are used by the replication pipeline)
 
 ```ruby
