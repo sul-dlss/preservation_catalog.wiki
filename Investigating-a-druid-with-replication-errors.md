@@ -115,7 +115,7 @@ druid_endpoint_replication_debug('bc123df4567', 1, 'aws_s3_east_1')
 #     ** part info:  Key = bc/123/df/4567/bc123df4567.v0002.zip Found = true
 ```
 
-# for a list of PreservedObject instances (e.g. from something like `PreservedObject.where(druid: druid_list)`), you could use:
+# for a list of PreservedObject instances (e.g. from something like PreservedObject.where(druid: druid_list)), you could use:
 preserved_objects.each { |po|
   (1..po.current_version).each { |v|
     %w[aws_s3_east_1 aws_s3_west_2 ibm_us_south].each { |ep_name|
@@ -123,6 +123,38 @@ preserved_objects.each { |po|
     }
   }
 }
+
+# which would give you output like:
+# ** bucket info:  #<Aws::S3::Bucket:0x00000000081f5ce0 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z01 Found = true
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z02 Found = true
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x0000000004da4630 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z01 Found = true
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z02 Found = true
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x0000000006413b50 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z01 Found = true
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z02 Found = true
+#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x0000000004c8cec8 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
+#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0001.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x0000000008bf4e58 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
+#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0001.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x0000000008ad9ac8 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
+#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0001.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x00000000089cb078 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
+#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0002.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x00000000088b5738 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
+#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0002.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x00000000087a2710 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
+#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0002.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x0000000008698158 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
+#    ** part info:  Key = yk/611/qj/3118/yk611qj3118.v0001.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x000000000856e778 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
+#    ** part info:  Key = yk/611/qj/3118/yk611qj3118.v0001.zip Found = true
+# ** bucket info:  #<Aws::S3::Bucket:0x00000000084c7978 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
+#    ** part info:  Key = yk/611/qj/3118/yk611qj3118.v0001.zip Found = true
 
 
 ### a couple other useful related scopes (which are used by the replication pipeline)
