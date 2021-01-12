@@ -113,7 +113,6 @@ druid_endpoint_replication_debug('bc123df4567', 1, 'aws_s3_east_1')
 #     ** part info:  Key = bc/123/df/4567/bc123df4567.v0002.zip Found = true
 #  ** bucket info:  #<Aws::S3::Bucket:0x0000000005ffa0f0 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
 #     ** part info:  Key = bc/123/df/4567/bc123df4567.v0002.zip Found = true
-```
 
 # for a list of PreservedObject instances (e.g. from something like PreservedObject.where(druid: druid_list)), you could use:
 preserved_objects.each { |po|
@@ -155,6 +154,7 @@ preserved_objects.each { |po|
 #    ** part info:  Key = yk/611/qj/3118/yk611qj3118.v0001.zip Found = true
 # ** bucket info:  #<Aws::S3::Bucket:0x00000000084c7978 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
 #    ** part info:  Key = yk/611/qj/3118/yk611qj3118.v0001.zip Found = true
+```
 
 
 ### a couple other useful related scopes (which are used by the replication pipeline)
