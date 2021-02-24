@@ -26,7 +26,8 @@ ZipPart.where(zipped_moab_version: all_zmv).pluck(:status)
 # and all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
 # if you get no entries for 'zp', you may have a mismatch between the failure and zip endpoint you specified
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
-zp = ZipPart.where(zipped_moab_version: zmv, status: 'unreplicated')
+zp = ZipPart.where(zipped_moab_version: zmv)
+# zp = ZipPart.where(zipped_moab_version: zmv, status: 'unreplicated')  # note: you can't do this because you may have a multi-file zip that was split, and some of the parts may be ok, and others may be unreplicated
 
 # destroy them all (note, cascading deletes don't work, so you need to delete the parts before the moab_version)
 zp.destroy_all
