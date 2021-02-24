@@ -33,5 +33,3 @@ ZipmakerJob.perform_later(druid, version, p.send(:moab_replication_storage_locat
 ```
 
 Todo:
-
-- [x] vv097kh3938 may be in a partially completed state
