@@ -19,7 +19,7 @@ puts File.exists?(dvz.file_path) # do the zip files exist already on the file sy
 # note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists already manually
 
 # get all of the ZippedMoabVersions for the all endpoints (some may be ok) and look at all of the statuses (more than one unreplicated means you will have to do this for more than one queue)
-all_zmv = ZippedMoabVersion.by_druid(druid).where(version: version)
+all_zmv = ZippedMoabVersion.by_druid(druid).where(version: version);nil
 ZipPart.where(zipped_moab_version: all_zmv).pluck(:status)
 
 # get all of the ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
