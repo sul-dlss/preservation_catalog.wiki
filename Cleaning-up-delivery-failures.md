@@ -14,7 +14,6 @@ puts File.exists?(dvz.file_path) # do the zip files exist already?
 version = 1
 
 # get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
-zip_endpoint_id = ZipEndpoint.which_need_archive_copy(druid, version) # using the code path that should tell us?
 zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
 
 # get the unreplicated zip_parts
