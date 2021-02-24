@@ -1,20 +1,23 @@
 If you discover failures in the delivery queues, you may need to delete and re-create zip parts and zipped moab versions in the database and then re-created them on the rails console. You can then simply remove the failed queue jobs for that druid since the work will be done.  See also https://github.com/sul-dlss/preservation_catalog/issues/1643
 
 ```
+### Get the specifics for this failed item
 # the druid for the failed item
 druid='vv097kh3938'
 
 # get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
 zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
 
+# specify the specific version you want to operate on (likely p.current_version but look at the resque failed job to see which version failed)
+version = 1
+
+### Now start the remediation
 p = PreservedObject.find_by(druid:druid)
 
 dvz = DruidVersionZip.new(druid, p.current_version, p.send(:moab_replication_storage_location))
 puts File.exists?(dvz.file_path) # do the zip files exist already on the file system?
 # note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists already manually
 
-# specify the specific version you want to operate on (likely p.current_version but look at the resque failed job to see which version failed)
-version = 1
 
 # get all of the ZippedMoabVersions for the all endpoints (some may be ok) and look at all of the statuses (more than one unreplicated means you will have to do this for more than one queue)
 all_zmv = ZippedMoabVersion.by_druid(druid).where(version: version)
