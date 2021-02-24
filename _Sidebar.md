@@ -11,6 +11,7 @@
 * [[Fixing an Incomplete Moab Upload]]
 * [[Investigating a druid with replication errors]]
 * [[Investigating failed Resque Jobs]]
+* [[Cleaning up delivery failures]]
 
 # Tech/Architecture
 
