@@ -4,21 +4,28 @@ If you discover failures in the delivery queues, you may need to delete and zip 
 druid='vv097kh3938'
 
 p = PreservedObject.find_by(druid:druid)
-File.exists?(dvz.file_path)
 dvz = DruidVersionZip.new(druid, p.current_version, p.send(:moab_replication_storage_location))
-#dvz.find_or_create_zip!
+puts File.exists?(dvz.file_path)
+#dvz.find_or_create_zip!  # if you need to recreate the zip file for some reason
 
-# note: may need to delete the zip and md5 file in the /sdr-transfers if it exists using the dvz object
-# note: get the appropriate endpoint for the queue showing the delivery failure and use it below
-# note: specify the specific version you want to operate on
+# note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists using the dvz.send('cleanup_zip_parts!')
 
+# get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
 zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south')
+
+# specify the specific version you want to operate on (likely p.current_version) and get the unreplicated zip_parts
 p.zipped_moab_versions.joins(:zip_parts).where(version: 1, zip_endpoint_id: zip_endpoint_id, zip_parts: {status:'unreplicated'})
 
-p.zipped_moab_versions.joins(:zip_parts).where(version: 1, zip_endpoint_id: zip_endpoint_id, zip_parts: {status:'unreplicated'}).first.zip_parts.first.destroy
+# destroy these zip parts if neeed
+p.zipped_moab_versions.joins(:zip_parts).where(version: 1, zip_endpoint_id: zip_endpoint_id, zip_parts: {status:'unreplicated'}).first.zip_parts.destroy_all
+
+# now destroy the corresponding zipped_moab_version
 p.zipped_moab_versions.where(version: 1, zip_endpoint_id: zip_endpoint_id).first.destroy
+
+# now re-created the zipped moab version and let it queue the jobs
 p.create_zipped_moab_versions!
 ```
 
 Todo:
-- vv097kh3938 may be in a partially completed state
+
+- [ ] vv097kh3938 may be in a partially completed state
