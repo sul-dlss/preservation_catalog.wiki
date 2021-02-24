@@ -23,9 +23,9 @@ all_zmv = ZippedMoabVersion.by_druid(druid).where(version: version);nil
 ZipPart.where(zipped_moab_version: all_zmv).pluck(:status)
 
 # get all of the ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
+# and all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
+# if you get no entries for 'zp', you may have a mismatch between the failure and zip endpoint you specified
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
-
-# get all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
 zp = ZipPart.where(zipped_moab_version: zmv, status: 'unreplicated')
 
 # destroy them all (note, cascading deletes don't work, so you need to delete the parts before the moab_version)
