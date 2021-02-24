@@ -5,7 +5,11 @@ Important caveats:
 - it seemed to work when we deleted all of the zipped_moab_versions for the given version in the database (though in our case, all were unreplicated)
 
 ```
+# the druid for the failed item
 druid='vv097kh3938'
+
+# get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
+zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
 
 p = PreservedObject.find_by(druid:druid)
 
@@ -17,14 +21,11 @@ puts File.exists?(dvz.file_path) # do the zip files exist already on the file sy
 # specify the specific version you want to operate on (likely p.current_version but look at the resque failed job to see which version failed)
 version = 1
 
-# get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
-zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
-
 # get all of the ZippedMoabVersions for the endpoint that shows the queue failure
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
 
-# get all the zip_parts for these zipped moab versions
-zp = ZipPart.where(zipped_moab_version: zmv)
+# get all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
+zp = ZipPart.where(zipped_moab_version: zmv, status: 'unreplicated')
 
 # look at the replication status, expect to see "unreplicated"
 zp.pluck(:status)
