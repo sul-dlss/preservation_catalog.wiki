@@ -39,7 +39,7 @@ p.create_zipped_moab_versions!
 
 p.reload
 zmv.reload
-ZipPart.where(zipped_moab_version: zmv, status: 'ok') # do we have a new part?  expect to see one now (maybe after a brief delay)
+ZipPart.where(zipped_moab_version: zmv, status: 'ok') # do we have new parts?  expect to see some (a large file with many parts may take a while though)
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
 ```
