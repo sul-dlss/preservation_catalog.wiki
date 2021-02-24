@@ -20,9 +20,8 @@ version = 1
 # get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
 zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
 
-# get all of the ZippedMoabVersions (note: it would be nice to scope by zip_endpoint_id, but we are not sure this actually works)
-# zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
-zmv = ZippedMoabVersion.by_druid(druid).where(version: version)
+# get all of the ZippedMoabVersions for the endpoint that shows the queue failure
+zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
 
 # get all the zip_parts for these zipped moab versions
 zp = ZipPart.where(zipped_moab_version: zmv)
