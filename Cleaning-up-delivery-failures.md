@@ -5,10 +5,10 @@ druid='vv097kh3938'
 
 p = PreservedObject.find_by(druid:druid)
 dvz = DruidVersionZip.new(druid, p.current_version, p.send(:moab_replication_storage_location))
-puts File.exists?(dvz.file_path)
-#dvz.find_or_create_zip!  # if you need to recreate the zip file for some reason
-
+puts File.exists?(dvz.file_path) # do the zip files exist already?
 # note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists using the dvz.send('cleanup_zip_parts!')
+
+#dvz.find_or_create_zip!  # if you need to recreate the zip file for some reason, but don't think this should be needed specifically since it is taken care of by other processes below
 
 # get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
 zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south')
