@@ -1,4 +1,4 @@
-If you discover failures in the delivery queues, you may need to delete and zip parts and re-kick off the jobs.
+If you discover failures in the delivery queues, you may need to delete and re-create zip parts and re-kick off the jobs.
 
 ```
 druid='vv097kh3938'
