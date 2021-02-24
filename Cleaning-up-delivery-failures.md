@@ -21,14 +21,15 @@ puts File.exists?(dvz.file_path) # do the zip files exist already on the file sy
 # specify the specific version you want to operate on (likely p.current_version but look at the resque failed job to see which version failed)
 version = 1
 
-# get all of the ZippedMoabVersions for the endpoint that shows the queue failure
+# get all of the ZippedMoabVersions for the all endpoints (some may be ok) and look at all of the statuses (more than one unreplicated means you will have to do this for more than one queue)
+all_zmv = ZippedMoabVersion.by_druid(druid).where(version: version)
+ZipPart.where(zipped_moab_version: all_zmv).pluck(:status)
+
+# get all of the ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
 
 # get all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
 zp = ZipPart.where(zipped_moab_version: zmv, status: 'unreplicated')
-
-# look at the replication status, expect to see "unreplicated"
-zp.pluck(:status)
 
 # destroy them all (note, cascading deletes don't work, so you need to delete the parts before the moab_version)
 zp.destroy_all
