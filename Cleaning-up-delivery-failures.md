@@ -10,20 +10,27 @@ puts File.exists?(dvz.file_path) # do the zip files exist already?
 
 #dvz.find_or_create_zip!  # if you need to recreate the zip file for some reason, but don't think this should be needed specifically since it is taken care of by other processes below
 
-# get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
-zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south')
+# specify the specific version you want to operate on (likely p.current_version)
+version = 1
 
-# specify the specific version you want to operate on (likely p.current_version) and get the unreplicated zip_parts
-p.zipped_moab_versions.joins(:zip_parts).where(version: 1, zip_endpoint_id: zip_endpoint_id, zip_parts: {status:'unreplicated'})
+# get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
+zip_endpoint_id = ZipEndpoint.which_need_archive_copy(druid, version) # using the code path that should tell us?
+zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
+
+# get the unreplicated zip_parts
+p.zipped_moab_versions.joins(:zip_parts).where(version: version, zip_endpoint_id: zip_endpoint_id, zip_parts: {status:'unreplicated'})
 
 # destroy these zip parts if neeed
-p.zipped_moab_versions.joins(:zip_parts).where(version: 1, zip_endpoint_id: zip_endpoint_id, zip_parts: {status:'unreplicated'}).first.zip_parts.destroy_all
+p.zipped_moab_versions.joins(:zip_parts).where(version: version, zip_endpoint_id: zip_endpoint_id, zip_parts: {status:'unreplicated'}).first.zip_parts.destroy_all
 
 # now destroy the corresponding zipped_moab_version
-p.zipped_moab_versions.where(version: 1, zip_endpoint_id: zip_endpoint_id).first.destroy
+p.zipped_moab_versions.where(version: version, zip_endpoint_id: zip_endpoint_id).first.destroy
 
 # now re-created the zipped moab version and let it queue the jobs
 p.create_zipped_moab_versions!
+
+# queue the ZipmakerJob manually (done as part of the zipped_moab_versions! if everything in the database is consistent)
+ZipmakerJob.perform_later(druid, version, p.send(:moab_replication_storage_location))
 ```
 
 Todo:
