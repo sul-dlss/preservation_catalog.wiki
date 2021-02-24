@@ -15,3 +15,6 @@ p.zipped_moab_versions.joins(:zip_parts).where(version: 1, zip_endpoint_id: zip_
  p.zipped_moab_versions.where(version: 1, zip_endpoint_id: zip_endpoint_id).first.destroy
 p.create_zipped_moab_versions!
 ```
+
+Todo:
+- vv097kh3938 may be in a partially completed state
