@@ -55,3 +55,4 @@ ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| z
 Still cranking:
 
 - [ ] sz055vf0020
+- [ ] gm209qv2984 (aws_west)
