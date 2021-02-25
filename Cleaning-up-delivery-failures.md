@@ -57,7 +57,7 @@ po.reload;nil
 po.create_zipped_moab_versions!
 po.reload;nil
 
-ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status) # status of all endpoints you restarted
+ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status) # status of endpoints restarted
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
 ```
