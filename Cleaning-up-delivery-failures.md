@@ -38,12 +38,10 @@ zp.pluck(:status)
 
 # or skip searching by the queue name and instead search the database by status to find unreplicated endpoints
 eps = ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.id}
+ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.endpoint_name}
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: eps)
 zp = ZipPart.where(zipped_moab_version: zmv)
 zp.pluck(:status)
-
-# note: you can't do this because you may have a multi-file zip that was split, and some of the parts may be ok, and others may be unreplicated:
-# zp = ZipPart.where(zipped_moab_version: zmv, status: 'unreplicated')  
 
 zp.size
 zmv.size
