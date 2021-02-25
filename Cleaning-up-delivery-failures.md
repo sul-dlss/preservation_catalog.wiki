@@ -7,13 +7,14 @@ druid='vv097kh3938'
 
 # get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
 # endpoint names are 'aws_s3_west_2', 'aws_s3_east_1', and 'ibm_us_south'
-zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
+zip_endpoint = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
 
 # specify the specific version you want to operate on (likely po.current_version but look at the resque failed job to see which version failed)
 version = 1
 
 ### Now start the remediation
 po = PreservedObject.find_by(druid:druid)
+po.current_version
 
 # note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists already manually
 dvz = DruidVersionZip.new(druid, version, po.send(:moab_replication_storage_location));nil
@@ -32,7 +33,7 @@ zp.pluck(:status)
 # getting only the ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
 # and all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
 # if you get no entries for 'zp', you may have a mismatch between the failure and zip endpoint you specified
-zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id);nil
+zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint: zip_endpoint);nil
 zp = ZipPart.where(zipped_moab_version: zmv);nil
 zp.pluck(:status)
 
