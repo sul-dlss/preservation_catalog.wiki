@@ -54,8 +54,8 @@ zmv.destroy_all;nil
 # now re-created the zipped moab version, which should create the zip file on the file system, and kick off the jobs that create all the database entries do the transfers
 po.reload;nil
 po.create_zipped_moab_versions!
-
 po.reload;nil
+
 ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status) # status of all endpoints
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
