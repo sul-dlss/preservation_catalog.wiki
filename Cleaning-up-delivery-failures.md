@@ -44,7 +44,10 @@ p.reload;nil
 p.create_zipped_moab_versions!
 
 p.reload;nil
-ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status)
+ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status) # status of all endpoints
+
+# show the unreplicated endpoints
+ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.endpoint_name}
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
 ```
