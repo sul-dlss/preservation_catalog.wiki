@@ -95,7 +95,3 @@ ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status)
 dvz = DruidVersionZip.new(druid, version, po.send(:moab_replication_storage_location));
 puts File.exists?(dvz.file_path) # do the zip files exist already on the file system?
 ```
-
-Still cranking:
-
-- [ ] sz055vf0020
