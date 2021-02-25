@@ -44,6 +44,7 @@ zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id:
 zp = ZipPart.where(zipped_moab_version: zmv);nil
 zp.pluck(:status)
 
+# verify what you are about to delete
 zp.size
 zmv.size
 
@@ -52,7 +53,7 @@ zmv.size
 zp.destroy_all;nil
 zmv.destroy_all;nil
 
-# now re-created the zipped moab version, which should create the zip file on the file system, and kick off the jobs that create all the database entries do the transfers
+# now re-create the zipped moab version, which should create the zip file on the file system, and kick off the jobs that create all the database entries do the transfers
 po.reload;nil
 po.create_zipped_moab_versions!
 po.reload;nil
