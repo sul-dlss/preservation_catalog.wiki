@@ -29,10 +29,17 @@ zp.pluck(:status)
 # queues at the end too instead of just the one you started in
 
 # if only some of the endpoints show unreplicated, then do them one by one by 
-# getting onlythe ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
+# getting only the ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
 # and all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
 # if you get no entries for 'zp', you may have a mismatch between the failure and zip endpoint you specified
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
+zp = ZipPart.where(zipped_moab_version: zmv)
+zp.pluck(:status)
+
+# or by status
+# show the unreplicated endpoints
+eps = ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.id}
+zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: eps)
 zp = ZipPart.where(zipped_moab_version: zmv)
 zp.pluck(:status)
 
@@ -52,10 +59,6 @@ p.create_zipped_moab_versions!
 
 p.reload;nil
 ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status) # status of all endpoints
-
-# show the unreplicated endpoints
-ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.endpoint_name}
-ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.id}
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
 ```
