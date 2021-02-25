@@ -36,16 +36,16 @@ zp = ZipPart.where(zipped_moab_version: zmv)
 # zp = ZipPart.where(zipped_moab_version: zmv, status: 'unreplicated')  # note: you can't do this because you may have a multi-file zip that was split, and some of the parts may be ok, and others may be unreplicated
 
 # destroy them all (note, cascading deletes don't work, so you need to delete the parts before the moab_version)
-zp.destroy_all
-zmv.destroy_all
+zp.destroy_all;nil
+zmv.destroy_all;nil
 
 # now re-created the zipped moab version, which should create the zip file on the file system, and kick off the jobs that create all the database entries do the transfers
-p.reload
+p.reload;nil
 p.create_zipped_moab_versions!
 
-p.reload
-zmv.reload
-ZipPart.where(zipped_moab_version: zmv, status: 'ok') # do we have new parts?  expect to see some (a large file with many parts may take a while though)
+p.reload;nil
+zmv.reload;nil
+ZipPart.where(zipped_moab_version: zmv, status: 'ok') # expect to see some (large file with many parts may take a while though)
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
 ```
