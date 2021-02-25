@@ -36,8 +36,7 @@ zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id:
 zp = ZipPart.where(zipped_moab_version: zmv)
 zp.pluck(:status)
 
-# or by status
-# show the unreplicated endpoints
+# or skip searching by the queue name and instead search the database by status to find unreplicated endpoints
 eps = ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.id}
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: eps)
 zp = ZipPart.where(zipped_moab_version: zmv)
@@ -49,6 +48,7 @@ zp.pluck(:status)
 zp.size
 zmv.size
 
+# start here after fetching the zmv or zp (either all or only unreplicated)
 # destroy them all (note, cascading deletes don't work, so you need to delete the parts before the moab_version)
 zp.destroy_all;nil
 zmv.destroy_all;nil
