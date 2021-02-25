@@ -32,15 +32,15 @@ zp.pluck(:status)
 # getting only the ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
 # and all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
 # if you get no entries for 'zp', you may have a mismatch between the failure and zip endpoint you specified
-zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
-zp = ZipPart.where(zipped_moab_version: zmv)
+zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id);nil
+zp = ZipPart.where(zipped_moab_version: zmv);nil
 zp.pluck(:status)
 
 # or skip searching by the queue name and instead search the database by status to find unreplicated endpoints
 eps = ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.id}
 ZipPart.where(zipped_moab_version: zmv.reload, status:'unreplicated').map{|zp| zp.zipped_moab_version.zip_endpoint.endpoint_name}
-zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: eps)
-zp = ZipPart.where(zipped_moab_version: zmv)
+zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: eps);nil
+zp = ZipPart.where(zipped_moab_version: zmv);nil
 zp.pluck(:status)
 
 zp.size
