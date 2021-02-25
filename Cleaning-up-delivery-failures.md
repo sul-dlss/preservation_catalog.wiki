@@ -1,4 +1,6 @@
-If you discover failures in the endpoint delivery queues at https://preservation-catalog-prod-01.stanford.edu/resque/overview, you may need to delete and re-create zip parts and zipped moab versions in the database and then re-create them on the rails console. You can then simply remove the failed queue jobs for that druid since the work will be done.   
+If you discover failures in the endpoint delivery queues at https://preservation-catalog-prod-01.stanford.edu/resque/overview that are recent, you may be able to just retry them because the zip files are likely still on the file system.
+
+If the failures are old though, you may need to delete and re-create zip parts and zipped moab versions in the database and then re-create them on the rails console. You can then simply remove the failed queue jobs for that druid since the work will be done.   
 
 Currently there are three endpoints: ibm_us_south, us_east and us_west.  Sometimes you will find the same druid failed across all three, sometimes only one of the three.  The starting point is the same in all cases, but if it has failed in more than one, you can fix more than one endpoint at once.
 
