@@ -2,7 +2,7 @@ If you discover failures in the endpoint delivery queues at https://preservation
 
 Currently there are three endpoints: ibm_us_south, us_east and us_west.  Sometimes you will find the same druid failed across all three, sometimes only one of the three.  The starting point is the same in all cases, but if it has failed in more than one, you can fix more than one endpoint at once.
 
-Note that the commands below are run on the rails console, but for large batches, this will be inefficient since they are run one by one.  A more expedient approach could be coded that would automatically do the checks, guard against bad deletions, and perhaps even examine the queues directly to remove failed attempts that are no longer needed.
+Note that the commands below are run on the rails console, but for large batches, this will be inefficient since they are run one by one.  A more expedient approach could be coded that would automatically do the checks, guard against bad deletions, and perhaps even examine the queues directly to remove failed attempts that are no longer needed.  We could leverage the code that checks the queues for failed jobs shown in https://github.com/sul-dlss/preservation_catalog/wiki/Investigating-failed-Resque-Jobs to help with this.
 
 See also https://github.com/sul-dlss/preservation_catalog/issues/1643 for related previous attempts at fixing errors like this.
 
