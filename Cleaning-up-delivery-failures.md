@@ -14,9 +14,9 @@ version = 1
 ### Now start the remediation
 p = PreservedObject.find_by(druid:druid)
 
+# note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists already manually
 dvz = DruidVersionZip.new(druid, version, p.send(:moab_replication_storage_location));nil
 puts File.exists?(dvz.file_path) # do the zip files exist already on the file system?
-# note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists already manually
 
 # get all of the ZippedMoabVersions for the all endpoints (some may be ok) and look at all of the statuses (more than one unreplicated means you will have to do this for more than one queue)
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version);nil
