@@ -64,4 +64,3 @@ ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status) # status of all en
 Still cranking:
 
 - [ ] sz055vf0020
-- [ ] gm209qv2984 (aws_west)
