@@ -37,7 +37,7 @@ see also https://github.com/resque/resque/blob/7d586a2b316859e7a97e5800b694a29cf
 
 ## Dealing with Failed Delivery Queues
 
-See the specific wiki page for this
+See the specific wiki page for this at https://github.com/sul-dlss/preservation_catalog/wiki/Cleaning-up-delivery-failures
  
 ## Dealing with `ZipmakerJob` failures
 
@@ -74,6 +74,7 @@ bad_druid_version_zips.each { |bad_dvz| bad_dvz.send(:cleanup_zip_parts!) }
 
 see also:
 * https://github.com/sul-dlss/preservation_catalog/wiki/Investigating-a-failed-zipmaker-job/6f2d65706ec1c963ecd62ee8e82ec25f54c65999
+* https://github.com/sul-dlss/preservation_catalog/wiki/Cleaning-up-delivery-failures
 * https://github.com/sul-dlss/preservation_catalog/issues/1638#issuecomment-704028901 _(obsolete, deleted page)_
 * https://github.com/sul-dlss/preservation_catalog/issues/1648 (issues 1637 and 1642 are what made `ZipmakerJob` mindlessly retriable, which made the more complex wiki entry about investigating `ZipmakerJob` failures obsolete)
   * https://github.com/sul-dlss/preservation_catalog/issues/1637
