@@ -9,14 +9,14 @@ druid='vv097kh3938'
 # endpoint names are 'aws_s3_west_2', 'aws_s3_east_1', and 'ibm_us_south'
 zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
 
-# specify the specific version you want to operate on (likely p.current_version but look at the resque failed job to see which version failed)
+# specify the specific version you want to operate on (likely po.current_version but look at the resque failed job to see which version failed)
 version = 1
 
 ### Now start the remediation
-p = PreservedObject.find_by(druid:druid)
+po = PreservedObject.find_by(druid:druid)
 
 # note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists already manually
-dvz = DruidVersionZip.new(druid, version, p.send(:moab_replication_storage_location));nil
+dvz = DruidVersionZip.new(druid, version, po.send(:moab_replication_storage_location));nil
 puts File.exists?(dvz.file_path) # do the zip files exist already on the file system?
 
 # get all of the ZippedMoabVersions for the all endpoints (some may be ok) and look at all of the statuses (more than one unreplicated means you will have to do this for more than one queue)
@@ -52,10 +52,10 @@ zp.destroy_all;nil
 zmv.destroy_all;nil
 
 # now re-created the zipped moab version, which should create the zip file on the file system, and kick off the jobs that create all the database entries do the transfers
-p.reload;nil
-p.create_zipped_moab_versions!
+po.reload;nil
+po.create_zipped_moab_versions!
 
-p.reload;nil
+po.reload;nil
 ZipPart.where(zipped_moab_version: zmv.reload).pluck(:status) # status of all endpoints
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
