@@ -44,8 +44,7 @@ p.reload;nil
 p.create_zipped_moab_versions!
 
 p.reload;nil
-zmv.reload;nil
-ZipPart.where(zipped_moab_version: zmv, status: 'ok') # expect to see some (large file with many parts may take a while though)
+ZipPart.where(zipped_moab_version: zmv.reload, status: 'ok') # expect to see some (large file with many parts may take a while though)
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
 ```
