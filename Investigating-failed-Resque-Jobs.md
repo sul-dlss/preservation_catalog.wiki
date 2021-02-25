@@ -35,6 +35,10 @@ failure_queue_arg_lists = dump_and_return_failure_queue_entries('queue_name').ma
 
 see also https://github.com/resque/resque/blob/7d586a2b316859e7a97e5800b694a29cf59c471f/lib/resque/failure/redis.rb#L29-L48
 
+## Dealing with Failed Delivery Queues
+
+See the specific wiki page for this
+ 
 ## Dealing with `ZipmakerJob` failures
 
 _For druids that repeatedly wind up in the `zipmaker_failed` queue, the below code can help to safely automate cleanup.  Since `ZipmakerJob` (via `DruidVersionZip`) now attempts to delete any bad zip files it creates, this should rarely be necessary.  But for cases where the cleanup failed, and the zip file hasn't aged out of temp space, some manual cleanup may be needed._
