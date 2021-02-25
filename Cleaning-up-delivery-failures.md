@@ -14,15 +14,21 @@ version = 1
 ### Now start the remediation
 p = PreservedObject.find_by(druid:druid)
 
-dvz = DruidVersionZip.new(druid, p.current_version, p.send(:moab_replication_storage_location))
+dvz = DruidVersionZip.new(druid, p.current_version, p.send(:moab_replication_storage_location));nil
 puts File.exists?(dvz.file_path) # do the zip files exist already on the file system?
 # note: may need to delete the existing zip and md5 file in the /sdr-transfers if it exists already manually
 
 # get all of the ZippedMoabVersions for the all endpoints (some may be ok) and look at all of the statuses (more than one unreplicated means you will have to do this for more than one queue)
-all_zmv = ZippedMoabVersion.by_druid(druid).where(version: version);nil
-ZipPart.where(zipped_moab_version: all_zmv).pluck(:status)
+zmv = ZippedMoabVersion.by_druid(druid).where(version: version);nil
+zp = ZipPart.where(zipped_moab_version: zmv);nil
+zp.pluck(:status)
 
-# get all of the ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
+# if everything is unreplicated here, skip the following block of queries and just destroy all the versions and parts 
+# instead of only one endpoint as this will save you time...you will then need to clear the druid from all of the failed
+# queues at the end too instead of just the one you started in
+
+# if only some of the endpoints show unreplicated, then do them one by one by 
+# getting onlythe ZippedMoabVersions for the endpoint that shows the queue failure for the given endpoint
 # and all the zip_parts for these zipped moab versions, ensuring you only get unreplicated entries
 # if you get no entries for 'zp', you may have a mismatch between the failure and zip endpoint you specified
 zmv = ZippedMoabVersion.by_druid(druid).where(version: version, zip_endpoint_id: zip_endpoint_id)
@@ -43,3 +49,7 @@ ZipPart.where(zipped_moab_version: zmv, status: 'ok') # do we have new parts?  e
 
 # now go to the resque and remove this druid - it does not need to be delivered anymore
 ```
+
+Still cranking:
+
+- [ ] sz055vf0020
