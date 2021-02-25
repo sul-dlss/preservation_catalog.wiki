@@ -6,6 +6,7 @@ If you discover failures in the delivery queues, you may need to delete and re-c
 druid='vv097kh3938'
 
 # get the appropriate endpoint for the queue showing the delivery failure and use it below (switch queue name to rails like snake_case)
+# endpoint names are 'aws_s3_west_2', 'aws_s3_east_1', and 'ibm_us_south'
 zip_endpoint_id = ZipEndpoint.find_by(endpoint_name:'ibm_us_south') # manually by passing in an endpoint name
 
 # specify the specific version you want to operate on (likely p.current_version but look at the resque failed job to see which version failed)
