@@ -5,7 +5,7 @@
 For each object encountered on a storage_root, performs Moab Validation (`moab-versioning` gem code confirming the Moab object is consistent with itself - has correct manifests and versions, etc.) and ensures the Preservation Catalog db has correct information for a Moab (e.g. which version), etc.
 
 See:
-- app/models/moab_stroage_root.rg (method `m2c_check!`)
+- app/models/moab_stroage_root.rb (method `m2c_check!`)
 - app/jobs/moab_to_catalog_job.rb
 - lib/audit/preserved_object_handler.rb (method `check_existence` in particular)
 - lib/services/moab_validation_handler.rb (method `set_status_as_seen_on_disk` in particular)
