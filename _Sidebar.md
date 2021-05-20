@@ -7,12 +7,12 @@
 # Remediation
 
 ## Async Job failures
-* [[Investigating failed Resque Jobs]] -- Info for programmatically examining failures in general, and for cleaning up after `ZipmakerJob` failures in particular (the `zipmaker_failed` queue -- successful zip creation is necessary for replication, since that's what we archive to the cloud).
+* [[Investigating failed Resque Jobs]] -- programmatically examining failures in general, cleaning up `ZipmakerJob` failures in particular (`zipmaker_failed` queue -- feeds rest of replication pipeline)
 
-### Cloud Replication/Delivery -- Useful for looking into failures listed in the `*_delivery_failed` queues (e.g. `s3_us_west_2_delivery_failed`) and the `zip_endpoint_events_failed` queue
+### Cloud Replication/Delivery -- investigate failures listed in `*_delivery_failed` queues (e.g. `s3_us_west_2_delivery_failed`) & `zip_endpoint_events_failed` queue
 * [[Investigating a druid with replication errors]]
 * [[Cleaning up delivery failures]]
-* [[Fixing an Incomplete Moab Upload]] -- Useful when a multi-part (> 10 GB) zip file for a Moab version has been partially uploaded to one or more of the cloud endpoints.  Useful when investigating Honeybadger alerts such as `PartReplicationAuditJob(druid:md400hh2573, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`.
+* [[Fixing an Incomplete Moab Upload]] -- multi-part (> 10 GB) zip file for Moab version is partially uploaded to a cloud endpoint.  e.g. Honeybadger alerts like `PartReplicationAuditJob(druid:md400hh2573, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`.
 * [[Fixing a stuck Moab]] _a bit old/specific, but useful example_
 
 ## Moabs In On Prem Storage Roots
