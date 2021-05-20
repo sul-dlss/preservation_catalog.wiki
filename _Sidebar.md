@@ -9,9 +9,9 @@
 * [[Audit Failures (Checksum Validation, etc)]]
 
 #### Async Job failures
-* [[Investigating failed Resque Jobs]] -- programmatically examining failures in general, cleaning up `zipmaker_failed` queue in particular (feeds rest of replication pipeline)
+* [[Investigating failed Resque Jobs]] -- programmatically examining failures in general, cleaning up `zipmaker_failed` queue in particular
 
-##### Replication to Cloud -- e.g.: `*_delivery_failed` queues (e.g. `s3_us_west_2_delivery_failed`), `zip_endpoint_events_failed` queue, & Honeybadger alerts like `PartReplicationAuditJob(druid:bc123df4567, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`
+##### Replication to Cloud -- `*_delivery_failed` queues (e.g. `s3_us_west_2_delivery_failed`), `zip_endpoint_events_failed` queue, & Honeybadger alerts like `PartReplicationAuditJob(druid:bc123df4567, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`
 * [[Investigating a druid with replication errors]]
 * [[Cleaning up delivery failures]]
 * [[Fixing an Incomplete Moab Upload]] -- for large (>10 GB) Moab versions split into multiple `ZipPart`s
