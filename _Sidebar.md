@@ -6,6 +6,8 @@
 
 # Remediation
 
+* [[Audit Failures (Checksum Validation, etc)]]
+
 #### Async Job failures
 * [[Investigating failed Resque Jobs]] -- programmatically examining failures in general, cleaning up `ZipmakerJob` failures in particular (`zipmaker_failed` queue -- feeds rest of replication pipeline)
 
