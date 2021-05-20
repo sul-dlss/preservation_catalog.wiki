@@ -6,16 +6,16 @@
 
 # Remediation
 
-## Async Job failures
+#### Async Job failures
 * [[Investigating failed Resque Jobs]] -- programmatically examining failures in general, cleaning up `ZipmakerJob` failures in particular (`zipmaker_failed` queue -- feeds rest of replication pipeline)
 
-##### Cloud Replication/Delivery -- investigate failures listed in `*_delivery_failed` queues (e.g. `s3_us_west_2_delivery_failed`), `zip_endpoint_events_failed` queue, & Honeybadger alerts like `PartReplicationAuditJob(druid:bc123df4567, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`
+##### Replication to Cloud -- e.g.: `*_delivery_failed` queues (e.g. `s3_us_west_2_delivery_failed`), `zip_endpoint_events_failed` queue, & Honeybadger alerts like `PartReplicationAuditJob(druid:bc123df4567, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`
 * [[Investigating a druid with replication errors]]
 * [[Cleaning up delivery failures]]
 * [[Fixing an Incomplete Moab Upload]] -- for large (>10 GB) Moab versions split into multiple `ZipPart`s
 * [[Fixing a stuck Moab]] _a bit old/specific, but useful example_
 
-## Moabs In On Prem Storage Roots
+#### Moabs In On Prem Storage Roots
 * [[A Moab Has Moved]]
 
 # Tech/Architecture
