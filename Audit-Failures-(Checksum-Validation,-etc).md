@@ -1,5 +1,7 @@
 # Audit jobs detect errors
 
+Note that the jobs which regularly run audit tasks should not fail from the Resque/ActiveJob queue management perspective when they detect errors.  Rather, they should update the `status` on the relevant database field (e.g. `complete_moabs.status`, `zip_parts.status`) and send a Honeybadger alert.  However, we sometimes fall short of this goal in the face of unforeseen failure modes, e.g. https://github.com/sul-dlss/preservation_catalog/issues/1696. 
+
 ## On Premises Storage Roots
 
 If auditing alerts about possible corruption of a Moab that resides in a local storage root, e.g. if `ChecksumValidator` (or `MoabToCatalog` or `CatalogToMoab`) sends an alert or sets a status such as `invalid_checksum`, there is unfortunately no one size fits all approach to remediation.  These occurrences are fortunately rare, but may require anything from undoing mistaken hand edits to a manifest file, to decommissioning the Moab and re-accessioning the content if the preserved content is deemed missing or corrupt (assuming the original content is still attainable).
