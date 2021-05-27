@@ -22,7 +22,7 @@ The basic approach is:
 - either way, remediation involves deleting the associated `ZippedMoabVersion` and `ZipParts` for each failed endpoint, and then recreating them 
 - you then remove the failed jobs from the queue, as they will have been re-run automatically after you re-create them on the console
 
-```
+```ruby
 ##### SETUP
 
 # get the appropriate endpoint for the queue showing the delivery failure (switch queue name to snake_case)
