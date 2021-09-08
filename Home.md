@@ -54,6 +54,7 @@ An audit job (scheduled or manually triggered) examines an on prem or cloud copy
 
 ##### Useful troubleshooting links
 
+[[More than the expected number of Resque workers are running]]
 
 #### Too few workers
 
