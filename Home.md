@@ -33,7 +33,7 @@ _Note:_ Here we mean detection of a problem with content, where the job doing th
 
 #### How you might notice this problem
 
-* Honeybadger sends and alert stating an audit of a particular druid (e.g. checksum validation, part replication audit) determined that there is a problem with the Moab and/or its expected cloud copies.
+* Honeybadger sends an alert stating an audit of a particular druid (e.g. checksum validation, part replication audit) determined that there is a problem with the Moab and/or its expected cloud copies.
 * An audit is run manually, and the status of the relevant `CompleteMoab`s or `ZipPart`s is queried when the job completes, and is found not to be `ok`.
 
 #### Useful troubleshooting links
