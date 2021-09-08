@@ -12,6 +12,8 @@ See the sidebar to drill down and find the documentation you seek.
 
 ### Asynchronous Job Failures
 
+A job throws an error while executing.
+
 #### How you might notice this problem
 
 * Honeybadger alerts on code in `app/jobs/`
