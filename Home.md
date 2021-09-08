@@ -43,7 +43,7 @@ An audit job (scheduled or manually triggered) examines an on prem or cloud copy
 * [[Fixing a stuck Moab]] _a bit old/specific, but useful example_
 * [[A Moab Has Moved]]
 
-### Something is wrong with the job system (too many workers, too few workers, resque-pool start/re-start/stability problems, etc)
+### Something is wrong with the job system (unexpected worker count, resque-pool stability problems, etc)
 
 #### Too many workers
 
