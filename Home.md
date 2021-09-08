@@ -23,6 +23,7 @@ See the sidebar to drill down and find the documentation you seek.
 * [[Error reading file content or metadata from Ceph backed storage roots]] -- the cause of many a `zipmaker_failed` entry
 * [[Cleaning up delivery failures]]
 * [[Fixing an Incomplete Moab Upload]] -- for large (>10 GB) Moab versions split into multiple `ZipPart`s
+* `zip_endpoint_events_failed` -- If you can't turn up any issues with replication using [this](https://github.com/sul-dlss/preservation_catalog/wiki/Investigating-a-druid-with-replication-errors#code-for-investigating-the-state-of-things-on-the-archive-endpoints) debugging code, and the error was on a failed call to the event service (e.g. due to blip in our network), it's safe to disregard the error and drop it from the failure queue (tolerable rough edge: the dor-services-app event log will be missing an entry for the successful replication).
 
 ### Audit Failures
 
