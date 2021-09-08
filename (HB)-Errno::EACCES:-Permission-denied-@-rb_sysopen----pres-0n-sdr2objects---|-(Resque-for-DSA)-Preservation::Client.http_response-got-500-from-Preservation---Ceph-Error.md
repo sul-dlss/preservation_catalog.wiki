@@ -1,5 +1,7 @@
 # Ceph Errors 
 
+_alias page with more linkable title:_ [[Error reading file content or metadata from Ceph backed storage roots]]
+
 ## What Do They Look Like?  How Do We Know If It's a Ceph Error?
 
 Ceph Errors can show up as:
@@ -23,6 +25,8 @@ total 3
 -????????? ? ?    ?       ?            ? versionMetadata.xml
 -????????? ? ?    ?       ?            ? workflows.xml
 ```
+
+Errors like this will often cause downstream failures in accessioning or preservation, which may manifest themselves as Zipmaker failures in preservation (see https://preservation-catalog-prod-01.stanford.edu/resque/failed and https://github.com/sul-dlss/preservation_catalog/wiki/Investigating-failed-Resque-Jobs)
 
 ## What To Do
 Julian likes to see if Ceph can recover by itself but we’re not sure how long he waits.  Andrew says "the longest I’ve waited out ceph is over a week."  (Ew)
