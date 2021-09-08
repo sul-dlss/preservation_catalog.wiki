@@ -12,7 +12,7 @@
 * [[Investigating failed Resque Jobs]] -- programmatically examining failures in general, cleaning up `zipmaker_failed` queue in particular
 * [[Error reading file content or metadata from Ceph backed storage roots]] -- the cause of many a `zipmaker_failed` entry
 
-##### Cloud Replication -- `*_delivery_failed` queues, `zip_endpoint_events_failed` queue, Honeybadger alerts like `PartReplicationAuditJob(druid:bc123df4567, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`
+##### Cloud Replication -- `*_delivery_failed` queues, `zip_endpoint_events_failed` queue, HB alerts like `PartReplicationAuditJob(druid:bc123df4567, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`
 * [[Investigating a druid with replication errors]]
 * [[Cleaning up delivery failures]]
 * [[Fixing an Incomplete Moab Upload]] -- for large (>10 GB) Moab versions split into multiple `ZipPart`s
