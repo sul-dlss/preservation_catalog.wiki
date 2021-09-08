@@ -49,16 +49,26 @@ An audit job (scheduled or manually triggered) examines an on prem or cloud copy
 
 ##### How you might notice this problem
 
-* nagios alert that worker count is too high
+* nagios alert that worker count is too high ("feature-worker-count: FAILED TOO MANY WORKERS")
 * notice that worker count is too high when manually visiting the Resque web console or the okcomputer status page (`/status/all`)
 
-##### Troubleshooting
+##### Useful troubleshooting links
 
-* when re-starting (as happens when deploying), resque-pool hotswap attempts to wind down all work in progress gracefully, by first shutting down all idle workers in the current pool, then starting a new pool, then allowing the old pool to shut down once all of its busy workers have finished and terminated upon completing their WIP.
-  * you can detect this by running `ps -ef | grep resque` on each of the worker VMs.
 
 #### Too few workers
 
 * is resque-pool currently running on all of the worker boxes?
+* at times we've under-resourced QA and stage relative to the number of workers running, causing worker processes and/or resque-pool to crash intermittently (especially when re-starting while workers have jobs in progress).  consider allocating fewer workers or more computing resources, depending on whether all workers are actually being utilized.
 
 #### resque-pool seems to be crashing periodically, not restarting correctly, etc
+
+##### How you might notice this problem
+
+* only a fraction (e.g. 2/3) of the expected workers are up
+* worker counts fluctuate every few minutes or hours by the number of workers expected to be running on one VM
+* resque-pool hotswap will be invoked (either directly, or by way of deployment) and the worker count will be fine, but then some number of minutes or hours later, it is noticed that one or more worker VMs do not have resque-pool running anymore.
+
+##### Useful troubleshooting links
+
+* https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/preservation/preservation_catalog/pres_catalog-ops-concerns.md#to-restart-the-workers-via-capistrano
+* https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/preservation/preservation_catalog/pres_catalog-ops-concerns.md#to-restart-the-worker-pool-on-prod-020304--stage-02--qa-02
