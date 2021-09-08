@@ -16,7 +16,7 @@ A job throws an error while executing.
 
 #### How you might notice this problem
 
-* Honeybadger alerts on code in `app/jobs/`
+* Honeybadger alerts about an uncaught error in code from `app/jobs/`
 * entries in a Resque web console failure queue -- e.g. `zipmaker_failed`, `*_delivery_failed` (e.g. `s3_us_west_2_delivery_failed`), `zip_endpoint_events_failed`, etc.
 
 #### Useful troubleshooting links
@@ -42,7 +42,7 @@ _Note:_ Here we mean detection of a problem with content, where the job doing th
 
 * [[Validations for Moabs]]
 * [[Audit Failures (Checksum Validation, etc)]]
-* [[Investigating a druid with replication errors]]
+* [[Investigating a druid with replication errors]] -- e.g. an alert like `PartReplicationAuditJob(druid:bc123df4567, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`
 * [[Fixing an Incomplete Moab Upload]] -- for large (>10 GB) Moab versions split into multiple `ZipPart`s
 * [[Cleaning up delivery failures]]
 * [[Fixing a stuck Moab]] _a bit old/specific, but useful example_
