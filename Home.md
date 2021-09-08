@@ -29,6 +29,8 @@ See the sidebar to drill down and find the documentation you seek.
 
 An audit job (scheduled or manually triggered) examines an on prem or cloud copy, and detects possibly missing or corrupt data.
 
+_Note:_ Here we mean detection of a problem with content, where the job doing the audit work completes execution successfully from an ActiveJob perspective.
+
 #### How you might notice this problem
 
 * Honeybadger sends and alert stating an audit of a particular druid (e.g. checksum validation, part replication audit) determined that there is a problem with the Moab and/or its expected cloud copies.
