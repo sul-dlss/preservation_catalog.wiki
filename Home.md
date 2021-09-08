@@ -4,7 +4,7 @@ Welcome to the Preservation Catalog wiki! Preservation Catalog, or "PresCat," is
 
 See the sidebar to drill down and find the documentation you seek.
 
-**Note to wiki editors**: if you add a page, please remember to add a link into the sidebar for easier discovery and navigation!  Please also consider updating the troubleshooting guide below.
+**Note to wiki editors**: if you add a page, please remember to add a link into the sidebar for easier discovery and navigation!  Please also update the troubleshooting guide below if an added or removed page is relevant to triaging production problems.
 
 **Note to readers**:  if you don't see what you're looking for in the sidebar's Table of Contents, browse/search Github's autogen ToC in the "Pages" section above the handmade ToC (this links to all pages in the wiki).
 
