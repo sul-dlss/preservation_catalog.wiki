@@ -79,6 +79,10 @@ zmv.destroy_all;
 # now re-create the database entries, which should (a) create the zip file on the file system, 
 # (b) create the necessary database rows, and (c) kick off new jobs in the queues to do the work
 # this code is also smart enough to not recreate rows for already replicated endpoints
+# NOTE: this will only work if the zip parts and zipped moab versions that were cleaned up were also entirely
+# unreplicated.  in the case of a multipart zipped moab version where some parts were replicated to an endpoint,
+# the parts for the partially replicated zip will need to be deleted by ops before they can be recreated and repushed
+# by pres cat.
 po.reload;
 po.create_zipped_moab_versions!;
 
