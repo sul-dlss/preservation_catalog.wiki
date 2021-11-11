@@ -59,7 +59,7 @@ _Note:_ Here we mean detection of a problem with content, where the job doing th
 
 ##### Useful troubleshooting links
 
-[[More than the expected number of Resque workers are running]]
+[[More than the expected number of Resque workers are running / too many resque workers / worker count high]]
 
 #### Too few workers
 
