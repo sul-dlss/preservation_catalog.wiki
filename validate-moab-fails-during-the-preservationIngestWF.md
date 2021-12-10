@@ -1,0 +1,44 @@
+**Note**: this remediation involves working with the preservation-robots server rather than prescat but 
+
+1. the issue happens at the point where a moab is created and handed off for prescat to pick up
+2. there's no wiki for preservation robots and it seems easier to put the document here for now
+
+**Description of the issue**
+
+The `validate-moab` step stops at an error because one or more files in the moab do not match the checksums on the moab manifest. The error will look something like this:
+
+```
+"Problem with Moab validation run on preservation-catalog-prod-03.stanford.edu: [{"druid:gp362tm4122-v0001: version_additions: file_differences"=>{"digital_object_id"=>"druid:gp362tm4122|", "difference_count"=>1, "basis"=>"v1", "other"=>"/pres-03/sdr2objects/gp/362/tm/4122/gp362tm4122/v0001/data/content|/pres-03/sdr2objects/gp/362/tm/4122/gp362tm4122/v0001/data/metadata", "report_datetime"=>"2021-12-09T05:55:51Z", "group_differences"=>{"content"=>{"group_id"=>"content", "difference_count"=>1, "identical"=>4, "modified"=>1, "subsets"=>{"modified"=>{"change"=>"modified", "count"=>1, "files"=>{0=>{"change"=>"modified", "basis_path"=>"36105062472159-gb-jp2.zip", "other_path"=>"same", "signatures"=>{0=>{"size"=>376008908, "md5"=>"136e0ba1ad9aa1a3755a6a93fc389f0e", "sha1"=>"7098f91cec01490451398be324a2430256fb9be1", "sha256"=>"5737e26ab4c87dc347762d58aed5c0e3c8d347e1c6ab71e197e1d555baeacdc3"}, 1=>{"size"=>376008908, "md5"=>"8fe5db9211ea97dcbb05020afb316f06", "sha1"=>nil, "sha256"=>nil}}}}}}}, "metadata"=>{"group_id"=>"metadata", "difference_count"=>0, "identical"=>7}}}}]"
+```
+
+The problem is that one of the files got corrupted while being copied into the new moab version for that druid. When this has happened, it has corresponded to an issue with Ceph that required Ops to reboot one or more servers.
+
+**Context: How a moab is made and updated**
+
+Remediating this issue requires cleaning up (deleting) some files from the preservation storage system, so it's worth reviewing how the files got there. The preservationIngestWF does the following to create a moab:
+
+- `transfer-object`: copies the files to be stored in the latest version of a druid from the `/dor/export/druid` folder in common-accessioning to the a `deposit` folder on the appropriate preservation mount (e.g. `/pres-##/deposit/druid`). The files in this folder are structured according to the BagIt specification.
+- `validate-bag`: runs BagIt validation to make sure that all files in the bag were copied correctly
+- `update-moab`: transforms the data contained in the bag (including some of the checksum info in the manifests) into the next moab version of the druid. At this point, data is copied from `/pres-##/deposit/druid` to the new version folder for the moab following this pattern `/pres-##/sdr2objects/druidtree/druid/v####`
+- `validate-moab`: validates that the files in the new moab version at `/pres-##/sdr2objects/druidtree/druid/v####` are valid using the checksums in the moab manifests. This check runs because data could have been corrupted when copied to the moab.
+
+**Remediation**
+
+What this means is that when `validate-moab` fails, it's because some files were corrupted when the new moab version was created. The corruption could be to one or more of the content files, the metadata files, or the manifest files. Unfortunately, the deposit folder bag is usually also corrupted at this point, possibly because of the way the robots use "hard links" to copy the files between folders.
+
+Since the moab is not valid and you generally can't trust the files in the bag either, remediating this issue means re-running the whole preservationIngestWF from the start, to re-copy the files from the `/dor/export/druid` folder, which should have been unaffected by any corruption in the preservation system.
+
+To do this, you first need to remove the invalid moab version folder that failed the `update-moab` step. To do this:
+
+1. ssh into the `preservation-robots` folder. You have to use this server because it mounts the preservation system read-write. You can't use prescat because the mounts are read-only.
+
+2. cd into the moab folder for the affected druid, for example 
+`cd /pres-03/sdr2objects/yy/889/cc/1416/yy889cc1416/`
+
+3. Delete the folder for the invalid moab version. Be careful not to delete the whole moab, just the one (most recent) version that failed validation. This is a risky operation since it's just you typing `rm` commands, but there may not be a way to make it safer without updating the robots code to handle this issue in a different way.
+
+So far the items requiring this remediation have all been the initial versions of objects, so the `v0001` folder was the one to delete. But if the version that failed at update-moab was version 3, then you'd remove only the `v0003` folder. The earlier version folders should be fine because that data remained at rest when the problem occurred, and regular preservation audits are made of that data.
+
+4. Once the moab is cleaned up, go to the workflow server and restart the preservationIngestWF from the beginning. It will recopy the data from common-accessioning and, assuming that data is still valid, the workflow will complete on its own.
+
+5. To be extra safe, you may want to run a preservation audit on the druid rather than wait for the automated check to run in 90 days.
