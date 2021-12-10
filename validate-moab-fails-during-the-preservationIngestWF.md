@@ -1,4 +1,4 @@
-**Note**: this remediation involves working with the preservation-robots server rather than prescat but 
+**Note**: this remediation involves working with the preservation-robots server rather than prescat but it is documented in the prescat wiki because
 
 1. the issue happens at the point where a moab is created and handed off for prescat to pick up
 2. there's no wiki for preservation robots and it seems easier to put the document here for now
