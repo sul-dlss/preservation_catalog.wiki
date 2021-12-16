@@ -19,13 +19,14 @@ Remediating this issue requires cleaning up (deleting) some files from the prese
 
 - `validate-bag`: runs BagIt validation to make sure that all files in the bag were copied correctly
 
-- `update-moab`: transforms the data contained in the bag (including some of the checksum info in the manifests) into the next moab version of the druid. At this point, data is copied from `/pres-##/deposit/{druid}` to the new version folder for the moab following this pattern `/pres-##/sdr2objects/{druidtree}/{druid}/v####`
+- `update-moab`: transforms the data contained in the bag (including some of the checksum info in the manifests) into the next moab version of the druid. At this point, data is copied from `/pres-##/deposit/{druid}` to the new version folder for the moab following this pattern `/pres-##/sdr2objects/{druidtree}/{druid}/v####`. This copy is made by hard linking the files in the deposit folder at `/pres-##/deposit/{druid}` to the new version folder in the moab at `/pres-##/sdr2objects/{druidtree}/{druid}/v####`.  
+<br>The intention seems to have been to carry out this operation as a "move", which doesn't involve writing new bytes, but the current preservation filesystem processes this operation as a "copy" and writes to the new location, making it necessary to validate the moab in the following step. A side effect of this hard linking seems to be that the files in `/pres-##/deposit/{druid}` get replaced with the data written to the moab folder, so if a file gets corrupted in this process, it's corrupted at both file paths since it's the same file.
 
-- `validate-moab`: validates that the files copied into the new moab version at `/pres-##/sdr2objects/{druidtree}/{druid}/v####` are valid using the checksums in the moab manifests.
+- `validate-moab`: validates that the files copied into the new moab version at `/pres-##/sdr2objects/{druidtree}/{druid}/v####` are valid using the checksums in the moab manifests. If the validation passes, the hard links between the `/pres-##/deposit/{druid}` and the moab folder and then the deposit folder is cleaned up.
 
 **Remediation**
 
-What this means is that when `validate-moab` fails, it's because some files were corrupted when the new moab version was created. The corruption could be to one or more of the content files, the metadata files, or the manifest files. Unfortunately, the deposit folder bag is usually also corrupted at this point, possibly because of the way the robots use "hard links" to copy the files between folders.
+What this means is that when `validate-moab` fails, it's because some files were corrupted when the new moab version was created. The corruption could be to one or more of the content files, the metadata files, or the manifest files. Unfortunately, the deposit folder bag is usually also corrupted at this point, possibly because of the way the robots use hard links to copy the files between folders.
 
 Since the moab is not valid and you generally can't trust the files in the bag either, remediating this issue means re-running the whole preservationIngestWF from the start, to re-copy the files from the `/dor/export/{druid}` folder, which should have been unaffected by any corruption in the preservation system.
 
