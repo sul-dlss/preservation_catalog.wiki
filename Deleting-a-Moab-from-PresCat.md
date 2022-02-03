@@ -29,12 +29,18 @@ This is left as an exercise for the reader.
 ## Delete records from PresCat
 
 ```
+# NOTE, tested a bit indirectly: @jmartin-sul wrote this snippet, and @andrewjbtw used it and said it worked
+# zip parts destroyed first because they have FK pointing back to parent ZMV.
+# then ZMVs can be done.  similary, complete moabs first because they have FK
+# back to parent preserved object.  then finally, preserved object.
 po = PreservedObject.find_by!(druid: 'mg599hw5271')
-po.complete_moabs.find_each do |cm| 
-  cm.zipped_moab_versions.destroy(cm.zipped_moab_versions)
-  cm.destroy
+po.zipped_moab_versions.find_each do |zmv|
+  zmv.zip_parts.destroy_all
 end
+po.zipped_moab_versions.destroy_all
+po.complete_moabs.destroy_all
 po.destroy
+po.save! # maybe unnecessary?  might even throw an error? :shrug:
 ```
 
 ## If necessary, re-ingest new v1
