@@ -30,6 +30,7 @@ This is left as an exercise for the reader.
 
 ```
 # NOTE, tested a bit indirectly: @jmartin-sul wrote this snippet, and @andrewjbtw used it and said it worked
+#
 # zip parts destroyed first because they have FK pointing back to parent ZMV.
 # then ZMVs can be done.  similary, complete moabs first because they have FK
 # back to parent preserved object.  then finally, preserved object.
