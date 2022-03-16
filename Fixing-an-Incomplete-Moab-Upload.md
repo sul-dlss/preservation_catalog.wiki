@@ -58,6 +58,8 @@ I, [2022-03-16T09:22:40.579252 #3483337]  INFO -- : Replication failure error(s)
 Destroying zip parts ([13381434, 13381411, 13381418, 13381426, 13381627, 13381438, 13381441, 13381445, 13381453, 13381457, 13381460, 13381464, 13381470, 13381483, 13381491, 13381499, 13381507, 13381521, 13381528, 13381531, 13381534, 13381538, 13381541, 13381544, 13381552, 13381561, 13381577, 13381585, 13381590, 13381599, 13381604, 13381612, 13381622, 13381408]) and zipped moab version (13294700)
 ```
 
+In the above example, you can see that zy046vr4617 v1 is a 30 part druid version of which one part failed to replicate successfully.  Once ops cleans up the other 29 (😢), it can be pushed through replication again (see below).  bb001zc5754 can be pushed through immediately, as there were no zip parts pushed to S3.
+
 #### Example: Triggering replication for a druid where partial replication problems have been cleaned up
 
 **NOTE**: if there were any `zip_parts` records that were cleaned up for the druid version, confirm that any partial replication for the druid version has been cleaned up from S3.  The most common way this situation occurs is when a large (> 10 GB) druid ran into network issues on delivery attempts for some but not all zip parts, e.g. if the failure queues show entries for a `.z02` zip part but not for e.g. the `.zip` or `.z01` parts.
