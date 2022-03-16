@@ -45,7 +45,7 @@ pruned zipped moab version 1 on ibm_us_south
 You can pass along the above info to ops, e.g.: "Please delete the zip parts for version 1 of zy046vr4617 from ibm_us_south, if any exist."
 
 If you want to see more detail from the logs about what was cleaned up, you can do something like:
-```sh
+```
 pres@preservation-catalog-prod-02:~/preservation_catalog/current$ grep -B1 'Destroying zip parts' log/production.log
 I, [2022-03-16T08:27:09.586829 #3477151]  INFO -- : Replication failure error(s) found with bb001zc5754 (v9): [{:zip_parts_not_created=>"9 on aws_s3_west_2: no zip_parts exist yet for this ZippedMoabVersion"}]
 Destroying zip parts ([]) and zipped moab version (20706447)
