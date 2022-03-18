@@ -1,11 +1,11 @@
 ## Possible Symptoms (it's possible only a subset will apply)
 
-* There are entries in the delivery failure (`*_delivery_failed`, e.g. `s3_us_east_1_delivery_failed`).
-  * The most common cause of this is a network blip when trying to reach the AWS or IBM S3 endpoint(s).
 * A large Moab (>10GB) has only uploaded a portion of its archive files.
 * `PartReplicationAuditJob` detects a problem with a replicated Moab (e.g. https://app.honeybadger.io/projects/54415/faults/64996758)
 * The `Settings.zip_storage` volume (e.g. `sdr-transfers`) ran out of space during transfers/upload.
 * The `parts_count` value of the uploaded segments is incorrect.
+* There are entries in the delivery failure (`*_delivery_failed`, e.g. `s3_us_east_1_delivery_failed`), esp for a druid version that had to be split into multiple (10 GB) segments.
+  * The most common cause of this is a network blip when trying to reach the AWS or IBM S3 endpoint(s).
 
 ## Fix
 
