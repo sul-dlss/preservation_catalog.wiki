@@ -68,4 +68,4 @@ In the above example, you can see that zy046vr4617 v1 is a 30 part druid version
 [1] pry(main)> PreservedObject.find_by(druid: 'dc156hp0190').create_zipped_moab_versions!
 ```
 
-The `create_zipped_moab_versions!` call forces PresCat to re-create any missing `zipped_moab_versions` for the druid, including anything that was cleaned up by the remediation described above.  This will also trigger the rest of the replication pipeline, causing fresh archive zips to be generated and pushed to the S3 endpoints (hence why any partial uploads must be cleaned up from S3 before that's done, since pres cat can't overwrite zip parts that've been uploaded to S3 already).
+The `create_zipped_moab_versions!` call forces PresCat to re-create any missing `zipped_moab_versions` for the druid, including anything that was cleaned up by the remediation described above.  This will also trigger the rest of the replication pipeline, causing fresh archive zips to be generated and pushed to the S3 endpoints (hence why any partial uploads must be cleaned up from S3 before that's done, since pres cat won't overwrite zip parts that've been uploaded to S3 already).
