@@ -1,3 +1,5 @@
+### **NOTE**: the code snippet below is deprecated in favor of `CatalogRemediator.prune_replication_failures` (or its rake task wrapper, `prune_failed_replication`).  this wiki entry needs to be updated in light of that.
+
 If you discover failures in the endpoint delivery queues at https://preservation-catalog-prod-01.stanford.edu/resque/overview that are recent, you may be able to just retry them because the zip files are likely still on the file system.
 
 If the failures are old though, you may need to delete and re-create zip parts and zipped moab versions in the database and then re-create them on the rails console. You can then simply remove the failed queue jobs for that druid since the work will be done.   
