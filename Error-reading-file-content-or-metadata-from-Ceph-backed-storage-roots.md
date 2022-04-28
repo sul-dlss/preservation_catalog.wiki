@@ -1,1 +1,1 @@
-for info and troubleshooting advice on dealing with a failure to read content from storage that's managed by Ceph and presented to Preservation Catalog as an NFS mount, see https://github.com/sul-dlss/preservation_catalog/wiki/(HB)-Errno::EACCES:-Permission-denied-@-rb_sysopen----pres-0n-sdr2objects---%7C-(Resque-for-DSA)-Preservation::Client.http_response-got-500-from-Preservation---Ceph-Error--
+_alias page with more linkable title:_ [[Ceph-Errors]]

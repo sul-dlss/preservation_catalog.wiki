@@ -4,6 +4,16 @@
 * [[Notes from Preservation Catalog knowledge transfer]]
 * [[2018 Work Cycle Documentation]]
 
+# Troubleshooting
+
+* [zip size (0) is smaller than the moab version size](ZipmakerJob-failures)
+* [PartReplicationAuditJob(druid:xxx, [cloud]) 1 on [cloud]: not all ZippedMoabVersion parts are replicated yet](Investigating-a-druid-with-replication-errors)
+* [Errno::EACCES: Permission denied @ rb_file_s_size](Ceph-Errors)
+* [Aws:S3:MultipartUploadError](Cloud-Delivery-Errors)
+* [Aws:S3:Errors::BadRequest](Cloud-Delivery-Errors)
+* [Aws:S3:Errors::Http500Error](Cloud-Delivery-Errors)
+* [Aws:S3:Errors::InternalError](Cloud-Delivery-Errors)
+
 # Remediation
 
 * [[Audit Failures (Checksum Validation, etc)]]
