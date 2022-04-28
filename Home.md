@@ -11,7 +11,7 @@ See the sidebar to drill down and find the documentation you seek.
 ## Help! I don't know what I'm looking for, but I have to troubleshoot something.
 
 1. Look at Troubleshooting section in sidebar -->
-2. Sorry, you have to keep reading.
+2. Sorry, you have to keep reading (or search the wiki page(s))
 
 ### Asynchronous Job Failures
 
