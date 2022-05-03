@@ -1,6 +1,4 @@
-# Restarting Resque Workers
-
-You can determine the workers running by:
+You can determine the number of running workers running by:
 - looking at the resque dashboard, e.g.
   - https://preservation-catalog-web-prod-01.stanford.edu/resque/workers # shows worker counts
   - https://preservation-catalog-web-prod-01.stanford.edu/resque
