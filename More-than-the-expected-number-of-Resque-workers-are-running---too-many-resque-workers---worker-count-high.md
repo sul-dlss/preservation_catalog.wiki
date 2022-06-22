@@ -25,6 +25,8 @@ Finally, there is a very unusual situation where the resque-pool instances are a
 Resque.workers.map(&:prune_dead_workers)
 ```
 
+This situation can arise when a pool is killed very abruptly, as when a VM is rebooted while work is in progress without first stopping the pool.
+
 For more context, see:
 * https://github.com/resque/resque/blob/7f6b88404dd18698f6f4023e18fdc1ae8318e5e5/lib/resque/worker.rb#L589-L641
 * https://stanfordlib.slack.com/archives/C0RK5EM9N/p1612981912045600
