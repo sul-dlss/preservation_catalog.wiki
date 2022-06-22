@@ -11,7 +11,7 @@ Once the shutdown command has been issued to the current resque-pool master proc
 
 ## investigating, pruning stale workers, detecting bad pool shutdowns and zombie workers
 
-As such, it's frequently the case that a long running job or two from the prior resque-pool instance will still be going for a bit after all the workers of the new pool are up (e.g. a few minutes for a large replicatoin upload, a few hours for a large checksum validation job).  So it is often the case that Nagios will alert about "TOO MANY WORKERS" for a few minutes/hours after a deployment.
+As such, it's frequently the case that a long running job or two from the prior resque-pool instance will still be going for a bit after all the workers of the new pool are up (e.g. a few minutes for a large replication upload, a few hours for a large checksum validation job).  So it is often the case that Nagios will alert about "TOO MANY WORKERS" for a few minutes/hours after a deployment.
 
 If the alert lingers for more than a couple hours, you can investigate by running `ps -ef | grep resque` on each of the worker VMs.  You should see two instances of resque-pool master, with only one or a few workers for the old master process, and the full complement for the new one.  If you see the full complement of workers for the old resque-pool master process, that may indicate that the pool wasn't stopped correctly, and you may have to manually kill the stale workers and pool master from the VM command-line (this only tends to happen once or twice a year on prod as of 2021).  If `top` and/or other resource usage diagnostic tools indicate that workers in an old pool are up but not doing anything (possibly in some zombie state?), you may have to kill those stale workers manually.
 
