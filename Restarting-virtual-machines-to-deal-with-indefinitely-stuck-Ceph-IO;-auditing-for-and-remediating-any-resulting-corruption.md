@@ -16,3 +16,4 @@ _WIP_
 1. _bring back pres robots workers, let them work off any backlog_
 1. _keep an eye on argo wf grid_
 1. _all clear (for now) to `#dlss-aaas`_
+1. _checksum validation audits and replication audits for stuff accessioned within a day before the first reboot through the day after the last reboot, if there were multiple reboots within a few days before auditing was done_
