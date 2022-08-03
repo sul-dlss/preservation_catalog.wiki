@@ -3,15 +3,15 @@
 1. the issue happens at the point where a moab is created and handed off for prescat to pick up
 2. there's no wiki for preservation robots and it seems easier to put the document here for now
 
-**Description of the issue**
+## Description of the issue
 
 The `validate-moab` step stops at an error because one or more files in the most recent version folder in the moab do not match the checksums on the moab manifest. The error will look something like this:
 
->"Problem with Moab validation run on preservation-catalog-prod-03.stanford.edu: [{"druid:gp362tm4122-v0001: version_additions: file_differences"=>{"digital_object_id"=>"druid:gp362tm4122|", "difference_count"=>1, "basis"=>"v1", "other"=>"/pres-03/sdr2objects/gp/362/tm/4122/gp362tm4122/v0001/data/content|/pres-03/sdr2objects/gp/362/tm/4122/gp362tm4122/v0001/data/metadata", "report_datetime"=>"2021-12-09T05:55:51Z", "group_differences"=>{"content"=>{"group_id"=>"content", "difference_count"=>1, "identical"=>4, "modified"=>1, "subsets"=>{"modified"=>{"change"=>"modified", "count"=>1, "files"=>{0=>{"change"=>"modified", "basis_path"=>"36105062472159-gb-jp2.zip", "other_path"=>"same", "signatures"=>{0=>{"size"=>376008908, "md5"=>"136e0ba1ad9aa1a3755a6a93fc389f0e", "sha1"=>"7098f91cec01490451398be324a2430256fb9be1", "sha256"=>"5737e26ab4c87dc347762d58aed5c0e3c8d347e1c6ab71e197e1d555baeacdc3"}, 1=>{"size"=>376008908, "md5"=>"8fe5db9211ea97dcbb05020afb316f06", "sha1"=>nil, "sha256"=>nil}}}}}}}, "metadata"=>{"group_id"=>"metadata", "difference_count"=>0, "identical"=>7}}}}]"
+> "Problem with Moab validation run on preservation-catalog-prod-03.stanford.edu: [{"druid:gp362tm4122-v0001: version_additions: file_differences"=>{"digital_object_id"=>"druid:gp362tm4122|", "difference_count"=>1, "basis"=>"v1", "other"=>"/pres-03/sdr2objects/gp/362/tm/4122/gp362tm4122/v0001/data/content|/pres-03/sdr2objects/gp/362/tm/4122/gp362tm4122/v0001/data/metadata", "report_datetime"=>"2021-12-09T05:55:51Z", "group_differences"=>{"content"=>{"group_id"=>"content", "difference_count"=>1, "identical"=>4, "modified"=>1, "subsets"=>{"modified"=>{"change"=>"modified", "count"=>1, "files"=>{0=>{"change"=>"modified", "basis_path"=>"36105062472159-gb-jp2.zip", "other_path"=>"same", "signatures"=>{0=>{"size"=>376008908, "md5"=>"136e0ba1ad9aa1a3755a6a93fc389f0e", "sha1"=>"7098f91cec01490451398be324a2430256fb9be1", "sha256"=>"5737e26ab4c87dc347762d58aed5c0e3c8d347e1c6ab71e197e1d555baeacdc3"}, 1=>{"size"=>376008908, "md5"=>"8fe5db9211ea97dcbb05020afb316f06", "sha1"=>nil, "sha256"=>nil}}}}}}}, "metadata"=>{"group_id"=>"metadata", "difference_count"=>0, "identical"=>7}}}}]"
 
 The problem here is that one or more of the files has been corrupted while being copied into the new moab version for that druid. When this has happened, it has corresponded to an issue with Ceph that required Ops to reboot one or more preservation-related servers.
 
-**Context: How a moab is made and updated**
+### Context: How a moab is made and updated
 
 Remediating this issue requires cleaning up (deleting) some files from the preservation storage system, so it's worth reviewing how the files got there. The preservationIngestWF does the following to create a moab:
 
@@ -24,7 +24,9 @@ Remediating this issue requires cleaning up (deleting) some files from the prese
 
 - `validate-moab`: validates that the files copied into the new moab version at `/pres-##/sdr2objects/{druidtree}/{druid}/v####` are valid using the checksums in the moab manifests. If the validation passes, the hard links between the `/pres-##/deposit/{druid}` and the moab folder and then the deposit folder is cleaned up.
 
-**Remediation**
+## Remediation
+
+### Remediating a single Moab
 
 What this means is that when `validate-moab` fails, it's because some files were corrupted when the new moab version was created. The corruption could be to one or more of the content files, the metadata files, or the manifest files. Unfortunately, the deposit folder bag is usually also corrupted at this point, possibly because of the way the robots use hard links to copy the files between folders.
 
@@ -45,3 +47,10 @@ To do this, you first need to remove the invalid moab version folder that failed
   * Once you've run the database update, you'll need to get the workflow started.  The easiest way to do this is to pull up the druid in Argo, confirm that the `start-ingest` step of `preservationIngestWF` is `waiting`, and then hit "Set to completed" on that `start-ingest` step.  The `start-ingest` step is a no-op triggered when `accessionWF` hands off to `preservationIngestWF`, and marking it `completed` will kick off the rest of the workflow.  To do this programmatically, see the code in the [`workflow:step` rake task](https://github.com/sul-dlss/workflow-server-rails/blob/main/lib/tasks/workflow.rake) in the workflow-server-rails codebase.
 
 5. To be extra safe, you may want to run a preservation audit on the druid rather than wait for the automated check to run in 90 days. But if it passed the whole preservationIngestWF cleanly the second time, it should be as valid as any other newly-accessioned data.  To do so, pull up a Rails console on a preservation_catalog VM, and run `CompleteMoab.by_druid(druid).validate_checksums!`, where druid is the _unprefixed_ ("bare") druid, unlike on WFS.  This will queue a checksum validation job.  If there is no backlog of checksum validation jobs, it should get worked immediately.  If an error is detected, a Honeybadger alert will be fired, the `preservationAuditWF` status will be updated in WFS and reflected in Argo, and the status will be updated in pres cat's DB.
+
+### Remediating numerous Moabs in bulk _[WIP]_
+
+1. _Steps for running report on objects that failed, using that to build a spreadsheet for tracking remediation, and using the report to get a list of druid versions that need to be cleaned up_
+2. _Script for removing only specified Moab versions from preservation storage_
+3. _Resetting/rewinding `preservationIngestWF` for the druid versions from the report_
+4. _watching for issues/running audits_
