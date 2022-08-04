@@ -22,6 +22,14 @@ bundle exec cap [prod|stage|qa] resque:pool:hot_swap
 
 If there are existing jobs still running when all the new workers come up,the worker count will be higher than expected until the previously running jobs finish.
 
+If you want to gracefully stop the current pool without starting a new set of workers, you can do:
+
+```shell
+bundle exec cap [prod|stage|qa] resque:pool:stop  # performs a somewhat graceful shutting down of current worker pool
+```
+
+For a list of which signals have what effect on individual resque-pool worker processes, see:  https://github.com/resque/resque#signals
+
 ### Configuration for Ubuntu
 
 Note that for the `hot_swap` command to work, the capistrano configs in the app need:
@@ -51,35 +59,17 @@ As the `pres` user:
 
 ```
 cd ~/preservation_catalog/current
-bundle exec resque-pool --daemon --hot-swap --environment production
+bundle exec resque-pool --daemon --hot-swap --environment prod
 ```
 
 ### Option 2B. Using systemctl (when you can't run the resque-pool command directly)
 
-1. ssh to the VM (possibly using `cap xxx ssh` to be the correct user for the app)
-2. use systemctl
-  ```
-  systemctl status resque-pool
-  systemctl stop resque-pool
-  systemctl status resque-pool # did it work?
-  systemctl start resque-pool
-  systemctl status resque-pool # did it work?
-  ```
+_NOTE: as of Aug 2022, this is not working reliably, and in particular isn't playing well with Capistrano's management of resque-pool.  Please run the command given above instead of using systemctl.  see also [this pres issue](https://github.com/sul-dlss/preservation_catalog/issues/1869) about getting systemd to work for managing resque-pool._
 
-Sometimes another `start` is necessary; look at the status and try again if needed.
 
 ### Using kill (when all else fails)
 
-#### Option 2C. Via Capistrano
-
-from your laptop (not on worker VM)
-
-```
-bundle exec cap [prod|stage|qa] resque:pool:stop  # performs a somewhat graceful shutting down of current worker pool
-bundle exec cap [prod|stage|qa] resque:pool:hot_swap # verify it worked
-```
-
-#### Option 2D. Without Capistrano
+#### Option 2C. Without Capistrano
 
 from the VM, as `pres` user:
 
