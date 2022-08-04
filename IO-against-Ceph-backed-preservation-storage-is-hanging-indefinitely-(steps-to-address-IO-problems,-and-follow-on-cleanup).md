@@ -1,5 +1,3 @@
-_WIP_
-
 # Restarting virtual machines to deal with indefinitely stuck Ceph IO; auditing for and remediating any resulting corruption
 
 Starting in late June 2022, we've experienced an issue where most reads and/or writes to Ceph-backed preservation storage will hang indefinitely, neither throwing errors nor completing.  See e.g. https://github.com/sul-dlss/preservation_catalog/issues/1896 and https://github.com/sul-dlss/operations-tasks/issues/3100
@@ -41,13 +39,18 @@ Sometimes an MDS failover or the targeted termination of a worker process will c
 
 ### What to do if it's determined that rebooting pres robots and/or pres cat is necessary
 
-1. _warn #dlss-aaas that things are stuck (if they didn't already raise the issue)_
-1. _graceful shutdown of resque pool master (likely pres robots, maybe also pres cat)_
-1. _termination of stuck worker processes (maybe pres robots, maybe pres cat -- either way, note stuck druids and age of hung jobs)_
-1. _all clear to ops to reboot (likely just pres robots VM, maybe also pres cat VMs, **but not the redis VM**)_
-1. _ops indicates VM reboot(s) complete_
-1. _bring back pres cat workers, let them work off any backlog_
-1. _bring back pres robots workers, let them work off any backlog_
-1. _keep an eye on argo wf grid_
-1. _all clear (for now) to `#dlss-aaas`_
-1. _checksum validation audits and replication audits for stuff accessioned within a day before the first reboot through the day after the last reboot, if there were multiple reboots within a few days before auditing was done_
+1. Warn `#dlss-aaas` that infra and ops are aware that things are stuck, and are working to resolve the issue.  ask that people please refrain from further accessioning until the all-clear is given.
+1. Turn off Google books retrieval.
+1. Do a graceful shutdown of resque-pool master (likely pres robots, maybe also pres cat).  You can do this using `bundle exec cap resque:pool:stop` from the directory of the applicable project on your laptop.
+1. Terminate any stuck worker processes that remain after stopping resque-pool (maybe pres robots, maybe pres cat -- either way, note stuck druids and age of hung jobs, even if only in Slack discussion about the issue, as this may be useful for later follow up, both when auditing for data corruption and when looking at logs to try to home in on the underlying Ceph issue that we've not yet figured out).
+1. Give the all clear to ops to reboot (likely just pres robots VM, maybe also pres cat VMs, **but not the pres cat redis VM**).
+1. Wait for ops to indicate completion of VM reboot(s).
+1. Re-enable the pres cat workers, let them work off any backlog. (`bundle exec cap resque:pool:hot_swap` from the pres cat project directory on your laptop)
+1. Re-enable pres robots workers, let them work off any backlog (or at least a significant portion of the backlog, if it's very large, e.g. if `preservationIngestWF` was stuck for a whole day).
+1. Keep an eye on the Argo workflow grid for errors.
+1. If it appears that things are flowing normally again for the moment (e.g. if they've run without sticking for 30 minutes or so), give the all clear (for now) to `#dlss-aaas` to start accessioning again.
+1. Run checksum validation audits and replication audits for objects accessioned within a day before the first reboot through the day after the last reboot, if there were multiple reboots within a few days before auditing was done.  You can see an example of how to do this en masse from a text file generated from an appropriate Argo facet by looking at [this comment](https://github.com/sul-dlss/preservation_catalog/issues/1896#issuecomment-1176505384) and [this comment](https://github.com/sul-dlss/preservation_catalog/issues/1896#issuecomment-1176993862).  _Note_ that you may have to lightly hand-edit the Argo facet URL to get exactly the date range you want for your results (note also that the Argo search uses UTC as its time zone, but you're probably thinking about this in terms of pacific time, and that's probably what many other systems use for their logs).
+
+## Remediating data corruption introduced by killing stuck Resque worker processes and/or reboots of preservation related VMs
+
+Remediation of single Moabs and bulk remediation of many Moabs simultaneously is covered in this wiki page:  https://github.com/sul-dlss/preservation_catalog/wiki/validate-moab-step-fails-during-the-preservationIngestWF
