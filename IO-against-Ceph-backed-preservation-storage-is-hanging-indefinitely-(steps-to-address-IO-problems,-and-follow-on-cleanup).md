@@ -54,3 +54,5 @@ Sometimes an MDS failover or the targeted termination of a worker process will c
 ## Remediating data corruption introduced by killing stuck Resque worker processes and/or reboots of preservation related VMs
 
 Remediation of single Moabs and bulk remediation of many Moabs simultaneously is covered in this wiki page:  [[validate moab step fails during preservationIngestWF]]
+
+The corrupted Moabs will fail checksum validation in pres cat, and will likely also have an error at one of the `preservationIngestWF` steps.  The workflow grid (esp failures at `transfer-object`, `update-moab`, or `validate-moab` in `preservationIngestWF`; but also errors in `preservationAuditWF`) is a good indicator of which objects need attention and possibly manual remediation.
