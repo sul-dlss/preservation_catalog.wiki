@@ -18,7 +18,7 @@
 # Remediation
 
 * [[Audit Failures (Checksum Validation, etc)]]
-* [[validate moab fails during the preservationIngestWF]]
+* [[validate moab step fails during preservationIngestWF]]
 
 #### Async Job failures
 * [[Investigating failed Resque Jobs]] -- programmatically examining failures in general, cleaning up `zipmaker_failed` queue in particular
