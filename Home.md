@@ -81,3 +81,9 @@ _Note:_ Here we mean detection of a problem with content, where the job doing th
 
 * https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/preservation/preservation_catalog/pres_catalog-ops-concerns.md#to-restart-the-workers-via-capistrano
 * https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/preservation/preservation_catalog/pres_catalog-ops-concerns.md#to-restart-the-worker-pool-on-prod-020304--stage-02--qa-02
+
+### Something is wrong with preservation storage I/O
+
+E.g. reads or writes against the preservation storage roots are hanging indefinitely, even for small Moabs; or there are many file read attempts against preservation content that are failing immediately, e.g. with unexpected permission or file metadata errors.
+
+See [[IO against Ceph backed preservation storage is hanging indefinitely (steps to address IO problems, and follow on cleanup)]]
