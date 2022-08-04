@@ -14,6 +14,7 @@
 * [Restarting Resque Workers](Resque-Workers-Restart)
 * [PartReplicationAuditJob(druid:xxx, [cloud]) 1 on [cloud]: not all ZippedMoabVersion parts are replicated yet](Investigating-a-druid-with-replication-errors)
 * [zip size (0) is smaller than the moab version size](ZipmakerJob-failures)
+* [Preservation storage IO may be having problems](https://github.com/sul-dlss/preservation_catalog/wiki/IO-against-Ceph-backed-preservation-storage-is-hanging-indefinitely-(steps-to-address-IO-problems,-and-follow-on-cleanup))
 
 # Remediation
 
