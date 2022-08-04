@@ -53,4 +53,4 @@ Sometimes an MDS failover or the targeted termination of a worker process will c
 
 ## Remediating data corruption introduced by killing stuck Resque worker processes and/or reboots of preservation related VMs
 
-Remediation of single Moabs and bulk remediation of many Moabs simultaneously is covered in this wiki page:  https://github.com/sul-dlss/preservation_catalog/wiki/validate-moab-step-fails-during-the-preservationIngestWF
+Remediation of single Moabs and bulk remediation of many Moabs simultaneously is covered in this wiki page:  [[validate moab step fails during preservationIngestWF]]
