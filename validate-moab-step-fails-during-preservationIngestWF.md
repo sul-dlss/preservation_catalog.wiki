@@ -86,5 +86,31 @@ do
 
 done < "$druid_list"
 ```
-3. _Resetting/rewinding `preservationIngestWF` for the druid versions from the report_
+3. **Resetting/rewinding `preservationIngestWF` for the druid versions from the report**
+```ruby
+RabbitFactory.start_global
+
+druid_versions.each do |druid_version|
+  druid = druid_version[0]
+  version = druid_version[1]
+  query = WorkflowStep.where(druid: druid, workflow: 'preservationIngestWF', version: version)
+  # puts query.pluck(:druid, :workflow, :process, :status, :version)
+  query.update_all(status: 'waiting')
+  step = WorkflowStep.find_by(
+      druid: druid,
+      workflow: 'preservationIngestWF',
+      process: 'start-ingest',
+      version: version
+    )
+  step.update(status: 'completed')
+  next_step = WorkflowStep.find_by(
+      druid: druid,
+      workflow: 'preservationIngestWF',
+      process: 'transfer-object',
+      version: version
+    )
+  NextStepService.enqueue_next_steps(step: next_step)
+  SendUpdateMessage.publish(step: step)
+end
+```
 4. _watching for issues/running audits_
