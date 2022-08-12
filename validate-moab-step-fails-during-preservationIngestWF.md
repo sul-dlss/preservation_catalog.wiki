@@ -93,13 +93,13 @@ RabbitFactory.start_global
 druid_versions.each do |druid_version|
   druid = druid_version[0]
   version = druid_version[1]
-  query = WorkflowStep.where(druid: druid, workflow: 'preservationIngestWF', version: version)
+  query = WorkflowStep.where(druid: druid, workflow: 'preservationIngestWF', version: version, process: %w[validate-bag update-moab validate-moab update-catalog complete-ingest])
   # puts query.pluck(:druid, :workflow, :process, :status, :version)
   query.update_all(status: 'waiting')
   step = WorkflowStep.find_by(
       druid: druid,
       workflow: 'preservationIngestWF',
-      process: 'start-ingest',
+      process: 'validate-bag',
       version: version
     )
   step.update(status: 'completed')
