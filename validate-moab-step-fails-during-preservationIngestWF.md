@@ -48,13 +48,15 @@ To do this, you first need to remove the invalid moab version folder that failed
 
 5. To be extra safe, you may want to run a preservation audit on the druid rather than wait for the automated check to run in 90 days. But if it passed the whole preservationIngestWF cleanly the second time, it should be as valid as any other newly-accessioned data.  To do so, pull up a Rails console on a preservation_catalog VM, and run `CompleteMoab.by_druid(druid).validate_checksums!`, where druid is the _unprefixed_ ("bare") druid, unlike on WFS.  This will queue a checksum validation job.  If there is no backlog of checksum validation jobs, it should get worked immediately.  If an error is detected, a Honeybadger alert will be fired, the `preservationAuditWF` status will be updated in WFS and reflected in Argo, and the status will be updated in pres cat's DB.
 
-### Remediating numerous Moabs in bulk _[WIP]_
+### Remediating numerous Moabs in bulk _[WIP, still needs some proof-reading]_
+
+⚠️ _You should pair with someone when doing this, as a it's good to have someone watching over your shoulder when deleting content from the preservation system.  You should also consider doing the following in a `screen` session, in case you lose your connection while working._
 
 1. Go to the Argo workflow grid: https://argo.stanford.edu/report/workflow_grid
 1. Scroll down to `preservationIngestWF` and click the link for the `validate-moab` errors facet: https://argo.stanford.edu/catalog?f%5Bwf_wps_ssim%5D%5B%5D=preservationIngestWF%3Avalidate-moab%3Aerror
 1. Click the `Columns` button and select only the `Druid` and `Status` columns.
 1. Click `Download`, giving the `.csv` a descriptive name.
-1. Using your favorite approach to text wrangling: remove the header column of the CSV, turn the `v1 In accessioning ...` style strings in col 2 into `v0001` style Moab directory style strings (using e.g. `sed`, multi-selection and edit in your favorite text editor, etc).  Confirm that the file you saved uses Unix-style line breaks!  (You might get Mac style line breaks if you used Excel on Mac to do your text wrangling)
+1. Using your favorite approach to text wrangling: remove the header column of the CSV, turn the `v1 In accessioning ...` style strings in the second column into `v0001` style Moab directory style strings (using e.g. `sed`, multi-selection and edit in your favorite text editor, etc).  Confirm that the file you saved uses Unix-style line breaks (you might get Mac style line breaks if you used Excel on Mac to do your text wrangling)!  `dos2unix` can fix your line break problem.  _Note: if we switch away from using Bash for the parts of this where we use Bash, we can probably be less particular about some of this CSV generation_
 2. _Script for removing only specified Moab versions from preservation storage_
 3. _Resetting/rewinding `preservationIngestWF` for the druid versions from the report_
 4. _watching for issues/running audits_
