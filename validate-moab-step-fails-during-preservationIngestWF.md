@@ -87,6 +87,7 @@ do
 done < "$druid_list"
 ```
 1. **Resetting/rewinding `preservationIngestWF` for the druid versions from the report**
+_TODO: add the line of code for getting `druid_list` from your report_
 ```ruby
 RabbitFactory.start_global
 
