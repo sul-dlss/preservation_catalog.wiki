@@ -94,7 +94,7 @@ druid_versions.each do |druid_version|
   druid = druid_version[0]
   version = druid_version[1]
   query = WorkflowStep.where(druid: druid, workflow: 'preservationIngestWF', version: version, process: %w[validate-bag update-moab validate-moab update-catalog complete-ingest])
-  # puts query.pluck(:druid, :workflow, :process, :status, :version)
+  # puts query.order(:druid, :workflow, :process).pluck(:druid, :workflow, :process, :status, :version)
   query.update_all(status: 'waiting')
   step = WorkflowStep.find_by(
       druid: druid,
@@ -106,7 +106,7 @@ druid_versions.each do |druid_version|
   next_step = WorkflowStep.find_by(
       druid: druid,
       workflow: 'preservationIngestWF',
-      process: 'transfer-object',
+      process: 'update-moab',
       version: version
     )
   NextStepService.enqueue_next_steps(step: next_step)
