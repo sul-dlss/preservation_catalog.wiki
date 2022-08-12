@@ -57,7 +57,7 @@ To do this, you first need to remove the invalid moab version folder that failed
 1. Click the `Columns` button and select only the `Druid` and `Status` columns.
 1. Click `Download`, giving the `.csv` a descriptive name.
 1. Using your favorite approach to text wrangling: remove the header column of the CSV, turn the `v1 In accessioning ...` style strings in the second column into `v0001` style Moab directory style strings (using e.g. `sed`, multi-selection and edit in your favorite text editor, etc).  Confirm that the file you saved uses Unix-style line breaks (you might get Mac style line breaks if you used Excel on Mac to do your text wrangling)!  `dos2unix` can fix your line break problem.  _Note: if we switch away from using Bash for the parts of this where we use Bash, we can probably be less particular about some of this CSV generation_
-2. **Script for removing only specified Moab versions from preservation storage**
+1. **Script for removing only specified Moab versions from preservation storage**
 ```sh
 #!/bin/bash
 
@@ -86,7 +86,7 @@ do
 
 done < "$druid_list"
 ```
-3. **Resetting/rewinding `preservationIngestWF` for the druid versions from the report**
+1. **Resetting/rewinding `preservationIngestWF` for the druid versions from the report**
 ```ruby
 RabbitFactory.start_global
 
@@ -113,4 +113,4 @@ druid_versions.each do |druid_version|
   SendUpdateMessage.publish(step: step)
 end
 ```
-4. _watching for issues/running audits_
+1. _watching for issues/running audits_
