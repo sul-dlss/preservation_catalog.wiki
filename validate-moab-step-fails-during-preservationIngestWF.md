@@ -50,7 +50,11 @@ To do this, you first need to remove the invalid moab version folder that failed
 
 ### Remediating numerous Moabs in bulk _[WIP]_
 
-1. _Steps for running report on objects that failed, using that to build a spreadsheet for tracking remediation, and using the report to get a list of druid versions that need to be cleaned up_
+1. Go to the Argo workflow grid: https://argo.stanford.edu/report/workflow_grid
+1. Scroll down to `preservationIngestWF` and click the link for the `validate-moab` errors facet: https://argo.stanford.edu/catalog?f%5Bwf_wps_ssim%5D%5B%5D=preservationIngestWF%3Avalidate-moab%3Aerror
+1. Click the `Columns` button and select only the `Druid` and `Status` columns.
+1. Click `Download`, giving the `.csv` a descriptive name.
+1. Using your favorite approach to text wrangling: remove the header column of the CSV, turn the `v1 In accessioning ...` style strings in col 2 into `v0001` style Moab directory style strings (using e.g. `sed`, multi-selection and edit in your favorite text editor, etc).
 2. _Script for removing only specified Moab versions from preservation storage_
 3. _Resetting/rewinding `preservationIngestWF` for the druid versions from the report_
 4. _watching for issues/running audits_
