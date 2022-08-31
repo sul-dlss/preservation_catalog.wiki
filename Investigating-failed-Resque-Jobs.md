@@ -59,6 +59,7 @@ bad_druid_version_zips = zm_druid_version_zips.map do |dvz|
       dvz
     end
   else
+    puts "ok: no cached zip exists at #{dvz.file_path}"
     nil
   end
 end.compact ; nil
