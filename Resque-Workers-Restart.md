@@ -59,7 +59,7 @@ As the `pres` user:
 
 ```
 cd ~/preservation_catalog/current
-bundle exec resque-pool --daemon --hot-swap --environment prod
+RAILS_ENV=production bundle exec resque-pool --daemon --hot-swap
 ```
 
 ### Option 2B. Using systemctl (when you can't run the resque-pool command directly)
