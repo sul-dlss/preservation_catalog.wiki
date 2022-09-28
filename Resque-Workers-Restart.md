@@ -74,9 +74,9 @@ _NOTE: as of Aug 2022, this is not working reliably, and in particular isn't pla
 from the VM, as `pres` user:
 
 1. Find the pid of resque-pool-master `ps -ef | grep resque-pool-master`
-2. ```kill -s QUIT <resque-pool-master-pid>```
+2. ```kill -s QUIT <resque-pool-master-pid>``` -- this will immediately stop worker processes without work in progress, and will allow worker processes that have WIP to finish that work, at which point they'll exit.  See https://github.com/resque/resque#signals
 3. Use `ps -ef | grep resque` to determine if the old workers have stopped.
-4. If the workers didn't stop, you may need to use more aggressive options with the kill command.
+4. If the workers didn't stop, you may need to use more aggressive options with the kill command.  If you believe (from e.g. watching IO using `htop` or other tools) that the worker is stuck, or you need to stop it before it completes its work in progress, first try a plain `kill` on the worker process ID in question.  If that doesn't stop the worker, you may have to `kill -9 <PID>` on the worker process ID in question.
 5. Start resque-pool, as the `pres` user:
 
     ```
