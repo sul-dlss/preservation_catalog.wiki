@@ -57,7 +57,7 @@ def druid_endpoint_replication_debug(druid, part_exist_check_version, endpoint_n
   zmv_on_ep_relation = preserved_object.zipped_moab_versions.where(zip_endpoint: z_ep)
   zmv_on_ep = zmv_on_ep_relation.find_by!(version: part_exist_check_version)
   audit_class = zmv_on_ep.zip_endpoint.audit_class # could be PreservationCatalog::Aws::Audit or PreservationCatalog::Ibm::Audit, depending on endpoint type
-  audit_results = AuditResults.new(druid, part_exist_check_version, zmv_on_ep.zip_endpoint, 'manual_cloud_archive_audit')
+  audit_results = AuditResults.new(druid: druid, actual_version: part_exist_check_version, moab_storage_root: zmv_on_ep.zip_endpoint, check_name: 'manual_cloud_archive_audit')
   zmv_on_ep_audit = audit_class.new(zmv_on_ep, audit_results, true) # last param specifies that parts thought to be unreplicated should get checked
   zmv_on_ep_audit.check_replicated_zipped_moab_version # run the audit
   # gets us more part-by-part detail, by calling same code used by the canned audit...
