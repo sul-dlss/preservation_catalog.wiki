@@ -1,3 +1,5 @@
+note 2022-12-16:  Andrew is working on a "real procedure";  there is also a similar doc on Consul.
+
 # This Is Meant To Be Hard
 
 There isn't an easy way to do this, by design. Deletions are rare.
