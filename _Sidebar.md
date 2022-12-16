@@ -36,15 +36,16 @@
 
 * [[Adding a new cloud provider]]
 * [[Architecture Review]]
+* [[DB Migration Checklist]]
 * [[Deleting a Moab from PresCat]]
 * [DevOps documentation](https://github.com/sul-dlss/DevOpsDocs/tree/master/projects/preservation/preservation_catalog)
 * [[Extracting segmented zipfiles]]
+* [[Moving a Moab]]
 * [[Useful SQL Queries]]
 * [[Validation Results: reporting and tracking]]
 * [[Validations for Moabs]]
 * [[Zip Creation]]
 * [[Zip Storage Cache Cleaning]]
-* [[DB Migration Checklist]]
 
 ### AWS
 
