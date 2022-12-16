@@ -1,3 +1,10 @@
+Basic Information about audits
+- Moab to Catalog (M2C) existence/version check
+- Catalog to Moab (C2M) existence/version check
+- Checksum Validation (CV)
+- Catalog to Archive (C2A) also known as replication audit
+- (TBD) Moab Validation (which is in the moab-versioning gem, but called by PreservationCatalog)
+
 ## M2C aka Moab to Catalog
 
 ### What It Does
