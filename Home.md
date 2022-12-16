@@ -43,7 +43,7 @@ _Note:_ Here we mean detection of a problem with content, where the job doing th
 
 #### Useful troubleshooting links
 
-* [[Validations for Moabs]]
+* [[Audits (high level)]]
 * [[Audit Failures (Checksum Validation, etc)]]
 * [[Investigating a druid with replication errors]] -- e.g. an alert like `PartReplicationAuditJob(druid:bc123df4567, ibm_us_south) 1 on ibm_us_south: not all ZippedMoabVersion parts are replicated yet`
 * [[Fixing an Incomplete Moab Upload]] -- for large (>10 GB) Moab versions split into multiple `ZipPart`s
