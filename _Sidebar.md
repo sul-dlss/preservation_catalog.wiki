@@ -36,7 +36,7 @@
 
 * [[Adding a new cloud provider]]
 * [[Architecture Review]]
-* [[Audits (high level)]]
+* [[Audits (basic info)]]
 * [[Audits (running them as needed)]]
 * [[DB Migration Checklist]]
 * [[Deleting a Moab from PresCat]]
