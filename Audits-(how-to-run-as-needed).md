@@ -2,10 +2,10 @@ Information about how to run audits
 - Moab to Catalog (M2C) existence/version check
 - Catalog to Moab (C2M) existence/version check
 - Checksum Validation (CV)
-- (TBD) Catalog to Archive / replication audit
+- Catalog to Archive (C2A) / replication audit
 - (TBD) Moab Validation (which is in the moab-versioning gem, but called by PreservationCatalog)
 
-## Moab to Catalog (M2C) existence/version check
+# Moab to Catalog (M2C) existence/version check
 
 See [Audits (basic info) wiki](http://github.com/sul-dlss/preservation_catalog/wiki/[Validations-for-Moabs](https://github.com/sul-dlss/preservation_catalog/wiki/Audits-(basic-info)) for basic info about M2C validation.
 
@@ -53,7 +53,7 @@ CatalogUtils.check_existence_for_druid_list('/file/path/to/your/csv/druid_list.c
 
 Note: it should not typically be necessary to serialize a list of druids to CSV.  Just iterate over them and use the "Single Druid" approach.
 
-## Catalog to Moab (C2M) existence/version check
+# Catalog to Moab (C2M) existence/version check
 
 See [Audits (basic info) wiki](http://github.com/sul-dlss/preservation_catalog/wiki/[Validations-for-Moabs](https://github.com/sul-dlss/preservation_catalog/wiki/Audits-(basic-info)) for basic info about C2M validation.
 
@@ -97,7 +97,7 @@ This enqueues the checks from **all** roots similarly.
 MoabStorageRoot.find_each { |msr| msr.c2m_check!(3.days.ago) }
 ```
 
-## Checksum Validation (CV)
+# Checksum Validation (CV)
 
 See [Audits (basic info) wiki](http://github.com/sul-dlss/preservation_catalog/wiki/[Validations-for-Moabs](https://github.com/sul-dlss/preservation_catalog/wiki/Audits-(basic-info)) for basic info about CV validation.
 
@@ -152,3 +152,22 @@ Audit::ChecksumValidatorUtils.validate_status_root(:validity_unknown, 'services-
 ```
 
 [Valid status strings](https://github.com/sul-dlss/preservation_catalog/blob/main/app/models/moab_record.rb#L1-L10)
+
+
+# Catalog to Archive (C2A) replication audit
+
+## For a single druid:
+
+from rails console:
+
+```ruby
+druid = 'vc647pg5260'
+po = PreservedObject.find_by(druid: druid)
+po # <-- use this to see the value for last_archive_audit -- is it recent enough?
+MoabReplicationAuditJob.perform_now(po)
+```
+
+And now you wait for it to run through the individual PartReplicationAuditJob for the parts.  Watch Honeybadger for errors.
+```
+```
+
