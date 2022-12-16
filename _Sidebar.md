@@ -38,14 +38,13 @@
 * [[Architecture Review]]
 * [[Audits (basic info)]]
 * [[Audits (how to run as needed)]]
-* [Audit results](https://github.com/sul-dlss/preservation_catalog/wiki/Validation-Results%3A-reporting-and-tracking) - old but still useful?
+* [Audit results](https://github.com/sul-dlss/preservation_catalog/wiki/Validation-Results%3A-reporting-and-tracking) - old; still useful?
 * [[DB Migration Checklist]]
 * [[Deleting a Moab from PresCat]]
 * [DevOps documentation](https://github.com/sul-dlss/DevOpsDocs/tree/master/projects/preservation/preservation_catalog)
 * [[Extracting segmented zipfiles]]
 * [[Moving a Moab]]
 * [[Useful SQL Queries]]
-* [[Validation Results: reporting and tracking]] - old but still useful?
 * [[Zip Creation]]
 * [[Zip Storage Cache Cleaning]]
 
