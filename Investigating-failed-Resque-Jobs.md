@@ -26,11 +26,6 @@ ct016xw7233
 cs694fg3382
 cs946tq9012
 cs914gs0092
-cs590gk1704
-cs835qt0286
-cv672sk4576
-cv634yw1292
-cv573mk6728
 ```
 
 With a list of Druids in hand its then possible to try remediating the issue using the Rails console by. 
