@@ -36,6 +36,7 @@
 
 * [[Adding a new cloud provider]]
 * [[Architecture Review]]
+* [[Audits (high level)]]
 * [[DB Migration Checklist]]
 * [[Deleting a Moab from PresCat]]
 * [DevOps documentation](https://github.com/sul-dlss/DevOpsDocs/tree/master/projects/preservation/preservation_catalog)
@@ -43,7 +44,6 @@
 * [[Moving a Moab]]
 * [[Useful SQL Queries]]
 * [[Validation Results: reporting and tracking]] - old but still useful?
-* [[Audits (high level)]]
 * [[Zip Creation]]
 * [[Zip Storage Cache Cleaning]]
 
