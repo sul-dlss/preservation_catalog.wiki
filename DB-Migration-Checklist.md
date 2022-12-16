@@ -1,5 +1,8 @@
 # Checklist for doing a Database Migration
 
+Suggestion: "edit" this page and copy the raw text to an issue comment on YOUR migration issue or PR to create a checklist specific to your migration.
+
+
 - [ ] have a clean rollback path with the migration (e.g. the database migration can be rolled back, plus any additional steps needed)
 
 ### First try it on stage or qa, including the rollback
