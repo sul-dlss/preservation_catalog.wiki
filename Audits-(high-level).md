@@ -7,8 +7,8 @@ For each object encountered on a storage_root, performs Moab Validation (`moab-v
 See:
 - app/models/moab_stroage_root.rb (method `m2c_check!`)
 - app/jobs/moab_to_catalog_job.rb
-- lib/audit/preserved_object_handler.rb (method `check_existence` in particular)
-- lib/services/moab_validation_handler.rb (method `set_status_as_seen_on_disk` in particular)
+- lib/audit/preserved_object_handler.rb (method `check_existence` in particular) - this has moved
+- lib/services/moab_validation_handler.rb (method `set_status_as_seen_on_disk` in particular) - this has moved
 
 ### What Triggers It
 
@@ -25,7 +25,7 @@ See:
 - app/models/moab_stroage_root.rg (method `c2m_check!`)
 - app/jobs/catalog_to_moab_job.rb
 - lib/audit/catalog_to_moab.rb
-- lib/services/moab_validation_handler.rb (method `set_status_as_seen_on_disk` in particular)
+- lib/services/moab_validation_handler.rb (method `set_status_as_seen_on_disk` in particular) - this has moved
 
 ### What Triggers It
 
@@ -44,7 +44,7 @@ NOTE: if CV is triggered, and Moab passes CV (does not have `invalid_checksum` s
 See:
 - app/models/moab_stroage_root.rg (method `validate_expired_checksums!`)
 - app/jobs/checksum_validation_job.rb
-- app/services/checksum_validator.rb
+- app/services/checksum_validator.rb - this has moved
 
 ### What Triggers It
 
