@@ -2,13 +2,12 @@ If you are investigating whether an object is missing archive zips for any of it
 * what `ZippedMoabVersions` and `ZipParts` exist for the druid
 * what state they're in according to the catalog
 * whether the cloud endpoints are in fact missing anything that's listed as `unreplicated`
-  * most of the below is copypasta from [`PreservationCatalog::S3Audit`](https://github.com/sul-dlss/preservation_catalog/blob/11a3d9d005021ac065b7a915a406d281223ebd68/app/lib/preservation_catalog/s3_audit.rb#L24-L32), [`PartReplicationAuditJob`](https://github.com/sul-dlss/preservation_catalog/blob/885a6a24fc4ce7571bd37974d499c4715647b5ed/app/jobs/part_replication_audit_job.rb#L14-L27), and related code, but hacked up and re-arranged with the modification that `unreplicated` parts aren't skipped.  we started packaging this up to make it less manual, but didn't have time to finish that during the last pres work cycle, see https://github.com/sul-dlss/preservation_catalog/pull/1543
 
 If all parts are in fact replicated, you can:
 * consider the issue resolved if the database reflects that
 * update the database to fix the state on the parts incorrectly listed as `unreplicated`, and then consider the issue resolved.
 
-If all parts are not replicated, you can re-push the object through replication using the instructions here:  https://github.com/sul-dlss/preservation_catalog/wiki/Fixing-an-Incomplete-Moab-Upload
+If all parts are not replicated, you can re-push the object through replication using the instructions below.
 
 ### Code for investigating the state of things on the archive endpoints
 
@@ -164,34 +163,3 @@ ZipEndpoint.which_have_archive_copy(druid, version)
 ZipEndpoint.which_need_archive_copy(druid, version)
 ```
 
-### Getting a list of druids
-
-The prescat dashboard reports errors, but doesn't currently allow you to identify the relevant Druids for those errors. However you can use HoneyBadger's *export* feature to isolate a given set of errors. The first step is to find the error in HoneyBadger, and the click on *export* which will send a download URL to your email address. The data is in JSONL format (line-oriented-JSON) where each line is a valid JSON object. You can use your favorite scripting language or [jq](https://stedolan.github.io/jq/) to extract the Druids.
-
-```sh
-jq -r .message 54415-da6b15c3-ca6a-401e-b198-654f8497620e.jsonl
-RuntimeError: Moab version does not exist: /pres-01/sdr2objects/ct/037/py/6297/ct037py6297/v0001
-RuntimeError: Moab version does not exist: /pres-01/sdr2objects/ct/016/xw/7233/ct016xw7233/v0001
-RuntimeError: Moab version does not exist: /pres-01/sdr2objects/cs/694/fg/3382/cs694fg3382/v0001
-RuntimeError: Moab version does not exist: /pres-01/sdr2objects/cs/946/tq/9012/cs946tq9012/v0001
-RuntimeError: Moab version does not exist: /pres-01/sdr2objects/cs/914/gs/0092/cs914gs0092/v0001
-```
-
-or if you prefer:
-
-```sh
-jq -r '.message | split("/")[-2]' 54415-da6b15c3-ca6a-401e-b198-654f8497620e.jsonl
-ct037py6297
-ct016xw7233
-cs694fg3382
-cs946tq9012
-cs914gs0092
-```
-
-### _obsolete_: Code for de-duplicating zip parts in the database based on cloud state
-
-_removed:  for the last revision that contained this now outdated info, see_ see https://github.com/sul-dlss/preservation_catalog/wiki/Investigating-a-druid-with-replication-errors/aef670a4a5c60c111447fccb7cd84248fdb6aa89#code-for-de-duplicating-zip-parts-in-the-database-based-on-cloud-state
-
-_NOTE: leaving a link for historical purposes, but the data model has shifted such that 1) the remediation code that was in this one section would no longer work, and 2) the situation it was meant to remedy should no longer occur because new database constraints should make it impossible._
-
-_See https://github.com/sul-dlss/preservation_catalog/issues/1546 for more information. Note that https://github.com/sul-dlss/preservation_catalog/pull/1549/files (adding a uniqueness db constraint) should make this unnecessary in the future._
