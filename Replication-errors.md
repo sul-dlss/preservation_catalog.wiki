@@ -1,165 +1,50 @@
-If you are investigating whether an object is missing archive zips for any of its versions on any of the endpoints to which it should be replicated, you can use the following code to check:
-* what `ZippedMoabVersions` and `ZipParts` exist for the druid
-* what state they're in according to the catalog
-* whether the cloud endpoints are in fact missing anything that's listed as `unreplicated`
+### Overview
+Each moab has multiple versions. A zip of each versions should be replicated to 3 endpoints. The zip for a version may be split into multiple parts depending on size.
 
-If all parts are in fact replicated, you can:
-* consider the issue resolved if the database reflects that
-* update the database to fix the state on the parts incorrectly listed as `unreplicated`, and then consider the issue resolved.
-
-If all parts are not replicated, you can re-push the object through replication using the instructions below.
-
-### Code for investigating the state of things on the archive endpoints
-
-```ruby
-druid = 'bc123df4567'
-
-po = PreservedObject.find_by!(druid: druid)
-​
-po.zipped_moab_versions.order(:version)
-
-# a helpful query you can re-use over multiple druids, just paste the below method definition in your console session
-# see https://github.com/sul-dlss/preservation_catalog/blob/master/db/README.md#view-the-zip-parts-for-a-given-druid
-def zip_part_debug_info(druid)
-  ZipPart.joins(
-    zipped_moab_version: [:preserved_object, :zip_endpoint]
-  ).where(
-    preserved_objects: { druid: druid }
-  ).order(
-    :druid, :zip_version, :endpoint_name, :suffix # you could also provide an array of druids instead of `druid`, in which case this order will make for more readable results
-  ).pluck(
-    :druid, 'current_version AS highest_version', 'zipped_moab_versions.version AS zip_version', :endpoint_name, :status, :suffix, :parts_count, :size, :created_at, :updated_at
-  )
-end
-
-zip_part_debug_info(druid)
-# returns e.g.
-# [["bc123df4567", 1, 1, "aws_s3_west_2", "unreplicated", ".z01", 2, 10737418240],
-#  ["bc123df4567", 1, 1, "aws_s3_west_2", "ok", ".zip", 2, 10667110264],
-#  ["bc123df4567", 1, 1, "aws_s3_east_1", "ok", ".z01", 2, 10737418240],
-#  ["bc123df4567", 1, 1, "aws_s3_east_1", "ok", ".zip", 2, 10667110264],
-#  ["bc123df4567", 1, 1, "ibm_us_south", "ok", ".zip", 2, 10667110264],
-#  ["bc123df4567", 1, 1, "ibm_us_south", "ok", ".z01", 2, 10737418240]]
-
-
-MoabReplicationAuditJob.perform_now(po) # doesn't check unreplicated parts, but will update status for anything thought to have been replicated at one point
-​
-po.reload # can also confirm that last_archive_audit timestamp was updated
-
-
-# if there are parts that are listed as `unreplicated`, and thus parts which need manual checking that the above audit job won't do, read on...
-
-# paste this method definition in your console session...
-def druid_endpoint_replication_debug(druid, part_exist_check_version, endpoint_name)
-  preserved_object = PreservedObject.find_by!(druid: druid)
-  z_ep = ZipEndpoint.where(endpoint_name: endpoint_name)
-  zmv_on_ep_relation = preserved_object.zipped_moab_versions.where(zip_endpoint: z_ep)
-  zmv_on_ep = zmv_on_ep_relation.find_by!(version: part_exist_check_version)
-  audit_class = zmv_on_ep.zip_endpoint.audit_class # could be PreservationCatalog::Aws::Audit or PreservationCatalog::Ibm::Audit, depending on endpoint type
-  audit_results = AuditResults.new(druid: druid, actual_version: part_exist_check_version, moab_storage_root: zmv_on_ep.zip_endpoint, check_name: 'manual_cloud_archive_audit')
-  zmv_on_ep_audit = audit_class.new(zmv_on_ep, audit_results, true) # last param specifies that parts thought to be unreplicated should get checked
-  zmv_on_ep_audit.check_replicated_zipped_moab_version # run the audit
-  # gets us more part-by-part detail, by calling same code used by the canned audit...
-  puts "** bucket info:  #{zmv_on_ep_audit.send(:bucket).inspect}"
-  zip_parts_s3_objects = zmv_on_ep.zip_parts.map { |part| zmv_on_ep_audit.send(:bucket).object(part.s3_key) }
-  zip_parts_s3_objects.each { |zpart| puts "   ** part info:  Key = #{zpart.key} Found = #{zpart.exists?}" }
-  # result array may include e.g. {:zip_part_not_found => "replicated part not found on aws_s3_east_1: bc/123/df/4567/bc123df4567.v0001.zip was not found on sul-sdr-aws-us-east-1-test"}
-  # result array won't include entries for parts without issues (i.e. 'ok' parts that were found with the expected checksum metadata)
-  [zip_parts_s3_objects, audit_results]
-end
-
-# then if you call e.g.
-druid_endpoint_replication_debug('bc123df4567', 1, 'aws_s3_east_1')
-
-# the result might look something like
-#  ** bucket info:  #<Aws::S3::Bucket:0x0000000005c3b158 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
-#     ** part info:  Key = bc/123/df/4567/bc123df4567.v0001.zip Found = true
-#  => [[#<Aws::S3::Object:0x0000000005c25830
-#     @bucket_name="sul-sdr-aws-us-east-1-test",
-#     @client=#<Aws::S3::Client>,
-#     @data=nil,
-#     @key="bc/123/df/4567/bc123df4567.v0001.zip",
-#     @waiter_block_warned=false>],
-#   #<AuditResults:0x0000000005ca2178
-#    @actual_version=1,
-#    @check_name="manual_cloud_archive_audit",
-#    @druid="bc123df4567",
-#    @logger=nil,
-#    @result_array=[],
-#    @storage_area=
-#     #<ZipEndpoint:0x0000000005ca23a8
-#      id: 4,
-#      endpoint_name: "aws_s3_east_1",
-#      delivery_class: S3EastDeliveryJob,
-#      endpoint_node: "us-east-1",
-#      storage_location: "sul-sdr-aws-us-east-1-test",
-#      created_at: Tue, 17 Sep 2019 21:30:17 UTC +00:00,
-#      updated_at: Tue, 17 Sep 2019 21:30:17 UTC +00:00>>]
-
-# you could also loop over all the expected replicated versions for a druid, one per endpoint per version, by doing something like:
-(1..PreservedObject.find_by!(druid: druid).current_version).to_a.each { |version| ZipEndpoint.pluck(:endpoint_name).each { |ep_name| druid_endpoint_replication_debug(druid, version, ep_name) } }
-
-# which would give you output like:
-#  ** bucket info:  #<Aws::S3::Bucket:0x000000000443f590 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
-#     ** part info:  Key = bc/123/df/4567/bc123df4567.v0001.zip Found = true
-#  ** bucket info:  #<Aws::S3::Bucket:0x000000000363f9b8 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
-#     ** part info:  Key = bc/123/df/4567/bc123df4567.v0001.zip Found = true
-#  ** bucket info:  #<Aws::S3::Bucket:0x0000000006135870 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
-#     ** part info:  Key = bc/123/df/4567/bc123df4567.v0001.zip Found = true
-#  ** bucket info:  #<Aws::S3::Bucket:0x00000000061d74e0 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
-#     ** part info:  Key = bc/123/df/4567/bc123df4567.v0002.zip Found = true
-#  ** bucket info:  #<Aws::S3::Bucket:0x000000000608a8a8 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
-#     ** part info:  Key = bc/123/df/4567/bc123df4567.v0002.zip Found = true
-#  ** bucket info:  #<Aws::S3::Bucket:0x0000000005ffa0f0 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
-#     ** part info:  Key = bc/123/df/4567/bc123df4567.v0002.zip Found = true
-
-# for a list of PreservedObject instances (e.g. from something like PreservedObject.where(druid: druid_list)), you could use:
-preserved_objects.each { |po|
-  (1..po.current_version).each { |v|
-    %w[aws_s3_east_1 aws_s3_west_2 ibm_us_south].each { |ep_name|
-      druid_endpoint_replication_debug(po.druid, v, ep_name)
-    }
-  }
-}
-
-# which would give you output like:
-# ** bucket info:  #<Aws::S3::Bucket:0x00000000081f5ce0 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z01 Found = true
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z02 Found = true
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x0000000004da4630 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z01 Found = true
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z02 Found = true
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x0000000006413b50 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z01 Found = true
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.z02 Found = true
-#    ** part info:  Key = qn/983/fb/8749/qn983fb8749.v0001.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x0000000004c8cec8 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
-#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0001.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x0000000008bf4e58 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
-#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0001.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x0000000008ad9ac8 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
-#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0001.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x00000000089cb078 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
-#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0002.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x00000000088b5738 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
-#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0002.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x00000000087a2710 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
-#    ** part info:  Key = vb/604/zp/3555/vb604zp3555.v0002.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x0000000008698158 @name="sul-sdr-aws-us-east-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-east-1", @arn=nil>
-#    ** part info:  Key = yk/611/qj/3118/yk611qj3118.v0001.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x000000000856e778 @name="sul-sdr-aws-us-west-2-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-west-2", @arn=nil>
-#    ** part info:  Key = yk/611/qj/3118/yk611qj3118.v0001.zip Found = true
-# ** bucket info:  #<Aws::S3::Bucket:0x00000000084c7978 @name="sul-sdr-ibm-us-south-1-test", @data=nil, @client=#<Aws::S3::Client>, @waiter_block_warned=false, @resolved_region="us-south", @arn=nil>
-#    ** part info:  Key = yk/611/qj/3118/yk611qj3118.v0001.zip Found = true
+### Diagnosis
+Run `Audit::ReplicationSupport.zip_part_debug_info` using the rake task to get the replication state:
+```
+bin/rake prescat:diagnose_replication[bc123df4567]
+# druid, current version, zipped moab version, endpoint, status, zip part suffix, parts count, size
+ [["bc123df4567", 2, 1, "aws_s3_west_2", "ok", ".zip", 1, 10667110264],
+  ["bc123df4567", 2, 1, "ibm_us_south", "ok", ".zip", 2, 10667110264],
+  ["bc123df4567", 2, 1, "ibm_us_south", "ok", ".z01", 2, 10737418240],
+  ["bc123df4567", 2, 2, "aws_s3_west_2", "unreplicated", ".z01", 2, 10737418240],
+  ["bc123df4567", 2, 2, "aws_s3_west_2", "ok", ".zip", 2, 10667110264],
+  ["bc123df4567", 2, 2, "aws_s3_east_1", "ok", ".z01", 2, 10737418240],
+  ["bc123df4567", 2, 2, "aws_s3_east_1", "ok", ".zip", 2, 10667110264],
+  ["bc123df4567", 2, 2, "ibm_us_south", "unreplicated", ".zip", 2, 10667110264],
+  ["bc123df4567", 2, 2, "ibm_us_south", "unreplicated", ".z01", 2, 10737418240]]
 ```
 
+* If for a given endpoint and version, all are "ok" then the replication is correct.
+* If for a given endpoint and version, all are "unreplicated" then it is unreplicated for that endpoint and version.
+* If for a given version, an endpoint is missing then it is "unreplicated" for that endpoint and version. (For example, "aws_s3_east_1" is missing for version 1 above.)
+* If for a given endpoint and version, some are "ok" and some are "unreplicated" then it is partially replicated for that endpoint and version.
 
-### a couple other useful related scopes (which are used by the replication pipeline)
+### Troubleshooting
 
-```ruby
-ZipEndpoint.which_have_archive_copy(druid, version)
-ZipEndpoint.which_need_archive_copy(druid, version)
+#### Unreplicated
+Run `CatalogRemediator` using the rake task to prune the database and initiate replication:
+```
+bin/rake prescat:prune_failed_replication[bb001zc5754,9]
 ```
 
+then backfill the pruned database records and initiate replication:
+```
+bin/rake prescat:backfill[bb001zc5754]
+```
+
+### Partially replicated
+Partial replication can be completed if the zip file is still cached in temp space. (Cached zip files are deleted after 2 weeks.)
+
+```
+bin/rake prescat:check_temp_zip[bb001zc5754,9]
+/sdr-transfers/gr/700/jh/5095/gr700jh5095.v0001.zip exists: true
+```
+
+If the zip file exists, the partial replication can be completed by following the "unreplicated" procedure above.
+
+If the zip file exists:
+1. Request that Ops delete the partially replicated zip parts from cloud storage.
+2. Once deleted, run the "unreplicated" procedure above.
