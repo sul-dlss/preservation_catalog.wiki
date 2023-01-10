@@ -6,6 +6,8 @@ The worker that makes zips and the workers that do delivery are intentionally de
 
 In general, all work that happens via a queue takes a variable (possibly long) amount of time, and/or is failure prone and benefits from retries, and/or is a chokepoint at which a further step is gated.
 
+The below is out of date (some renames have happened, and some other refactoring):
+
 ![](https://github.com/sul-dlss/preservation_catalog/blob/main/app/jobs/replication_flow_diagram_2019-04-24.png)
 
 The above was generated from this Lucid Chart diagram: https://www.lucidchart.com/documents/edit/d680072f-68e3-4644-91d3-4f20a3fdcd12/0
