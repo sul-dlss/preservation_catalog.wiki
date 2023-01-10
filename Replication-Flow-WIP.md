@@ -23,14 +23,24 @@ We preserve Moab objects by zipping up each version and replicating the zipped f
 
 ## What Starts Replication
 
-- **description**
-    - after_xxx hooks are used to ensure objects new to PreservationCatalog and new versions of objects already in PreservationCatalog are replicated. 
 - **job name | class.method**
     - PreservedObject.update
     - CreateMoab.create
     - CreateMoab.update
+- **description**
+    - after_xxx hooks are used to ensure objects new to PreservationCatalog and new versions of objects already in PreservationCatalog are replicated. 
 - **next job(s) called**
     - PreservedObject.create_zipped_moab_versions!
 - **where to find job failures**
     - Honeybadger
 
+## PreservedObject.create_zipped_moab_versions!
+
+- **job name | class.method**
+    - PreservedObject.create_zipped_moab_versions!
+- **description**
+    - Ensure we have ZippedMoabVersion db table rows for every ZipEndpoint for each Moab version by calling ZipmakerJob for any missing moab version on a zip endpoint. 
+- **next job(s) called**
+    - ZipmakerJob for each missing version for each endpoint
+- **where to find job failures**
+    - Honeybadger
