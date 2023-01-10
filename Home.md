@@ -1,6 +1,6 @@
 # Preservation Catalog
 
-## Troublshooting
+## Troubleshooting
 
 ### Moab auditing symptoms
 
