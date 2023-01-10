@@ -18,7 +18,7 @@
 * [Errno::EACCES: Permission denied @ rb_file_s_size](Ceph-Errors)
 * [Problem with Moab validation run …”](Validate-moab-step-fails-during-preservationIngestWF) from failed validate-moab workflow step
 
-## Other resources
+## Other Resources
 
 * [README](https://github.com/sul-dlss/preservation_catalog/blob/main/README.md)
 * [DevOpsDocs](https://github.com/sul-dlss/DevOpsDocs/tree/master/projects/preservation)
