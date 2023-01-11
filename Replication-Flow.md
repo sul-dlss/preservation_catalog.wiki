@@ -29,7 +29,7 @@ graph TD;
     - PreservedObject.after_update hook
     - MoabRecord.after_create hook
     - MoabRecord.after_update hook
-- **Description**: after_xxx hooks are used to ensure objects new to PreservationCatalog and new versions of objects already in PreservationCatalog are replicated.  API calls create and update PreservedObject (and therefore, MoabRecord as well).
+- **Description**: after_xxx hooks are used to ensure objects new to PreservationCatalog and new versions of objects already in PreservationCatalog are replicated.
 - **Next job(s) called**: PreservedObject.create_zipped_moab_versions!
 - **Where to find job failures**: Honeybadger
 
