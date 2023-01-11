@@ -52,7 +52,7 @@ graph TD;
 ## 4. Replication::DeliveryDispatcherJob
 
 - **Description**: for each ZippedMoabVersion, dispatches unreplicated parts to the indicated zip endpoint 
-- **Next job(s) called**: S3 endpoint jobs, specifically
+- **Next job(s) called**: S3 endpoint delivery jobs for each zip part, specifically
     - S3WestDeliveryJob
     - S3EastDeliveryJob
     - IbmSouthDeliveryJob
@@ -61,7 +61,7 @@ graph TD;
 ## 5. Replication::S3WestDeliveryJob, ...::S3EastDeliveryJob, ...::IbmSouthDeliveryJob
 
 - **Where in the code?**: these jobs are subclasses of AbstractDeliveryJob which has the `perform` method.
-- **Description**: Posts individual zip (part) to S3 endpoint if not there already. 
+- **Description**: Posts individual zip part to S3 endpoint if not there already. 
 - **Next job(s) called**: Replication::ResultsRecorderJob
 - **Where to find job failures**: Sidekiq queues
 
