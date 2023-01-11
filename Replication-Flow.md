@@ -67,5 +67,5 @@ graph TD;
 
 ## 6. Replication::ResultsRecorderJob
 
-- **Description**: If this completes the replication of a ZippedMoabVersion to an S3 endpoint, send message to event service. If full ZippedMoabVersion is replicated to all zip_endpoints, "publish" with redis.
+- **Description**: When this completes the replication of all ZipParts for a ZippedMoabVersion for each S3 endpoint, send message to event service. E.g. if we have 3 endpoints, 3 events will be created.
 - **Where to find job failures**: Sidekiq queues
