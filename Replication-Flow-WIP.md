@@ -19,28 +19,51 @@ graph TD;
 
 ## Overview
 
-We preserve Moab objects by zipping up each version and replicating the zipped file to geographically and company diverse endpoints.  Because the Moab format stores each object update as a new version, we are able to preserve new objects as version 1, and subsequent updates according to the Moab version created.   
+We preserve Moab objects on storage by zipping up each version and replicating the zipped file to geographically and company diverse endpoints.  Because the Moab format stores each object update as a new version, we are able to preserve new objects as version 1, and subsequent updates according to the new Moab version created.   
 
 ## What Starts Replication
 
-- **job name | class.method**
-    - PreservedObject.update
-    - CreateMoab.create
-    - CreateMoab.update
-- **description**
-    - after_xxx hooks are used to ensure objects new to PreservationCatalog and new versions of objects already in PreservationCatalog are replicated. 
-- **next job(s) called**
-    - PreservedObject.create_zipped_moab_versions!
-- **where to find job failures**
-    - Honeybadger
+- **Where in the code?**:
+    - PreservedObject.after_update hook
+    - MoabRecord.after_create hook
+    - MoabRecord.after_update hook
+- **Description**: after_xxx hooks are used to ensure objects new to PreservationCatalog and new versions of objects already in PreservationCatalog are replicated.  API calls create and update PreservedObject (and therefore, MoabRecord as well).
+- **Next job(s) called**: PreservedObject.create_zipped_moab_versions!
+- **Where to find job failures**: Honeybadger
 
 ## PreservedObject.create_zipped_moab_versions!
 
-- **job name | class.method**
-    - PreservedObject.create_zipped_moab_versions!
-- **description**
-    - Ensure we have ZippedMoabVersion db table rows for every ZipEndpoint for each Moab version by calling ZipmakerJob for any missing moab version on a zip endpoint. 
-- **next job(s) called**
-    - ZipmakerJob for each missing version for each endpoint
-- **where to find job failures**
-    - Honeybadger
+- **Where in the code?**: PreservedObject is an ActiveRecord model
+- **Description**: Ensure we have ZippedMoabVersion db table rows for every ZipEndpoint for each Moab version by calling ZipmakerJob for any missing moab version on a zip endpoint. 
+- **Next job(s) called**: Replication::ZipmakerJob for each missing version *for each endpoint*
+- **Where to find job failures**: Honeybadger
+
+## Replication::ZipmakerJob
+
+- **Description**: 
+    - Creates Replication::DruidVersionZip objects for the given replication endpoint.
+        - calls DruidVersionZipParts.new if zip is over threshhold of 10g. 
+    - If needed, writes zip file(s) to zip cache and calculate checksum(s); otherwise, touches the existing cached zip file(s) 
+- **Next job(s) called**: Replication::DeliveryDispatcherJob for each zip file.
+- **Where to find job failures**: Sidekiq queues
+
+## Replication::DeliveryDispatcherJob
+
+- **Description**: for each ZippedMoabVersion, dispatches unreplicated parts to the indicated zip endpoint 
+- **Next job(s) called**: S3 endpoint jobs, specifically
+    - S3WestDeliveryJob
+    - S3EastDeliveryJob
+    - IbmSouthDeliveryJob
+- **Where to find job failures**: Sidekiq queues
+
+## Replication::S3WestDeliveryJob, Replication::S3EastDeliveryJob, Replication::IbmSouthDeliveryJob
+
+- **Where in the code?**: these jobs are subclasses of AbstractDeliveryJob which has the `perform` method.
+- **Description**: Posts individual zip (part) to S3 endpoint if not there already. 
+- **Next job(s) called**: Replication::ResultsRecorderJob
+- **Where to find job failures**: Sidekiq queues
+
+## Replication::ResultsRecorderJob
+
+- **Description**: If this completes the replication of a ZippedMoabVersion to an S3 endpoint, send message to event service. If full ZippedMoabVersion is replicated to all zip_endpoints, "publish" with redis.
+- **Where to find job failures**: Sidekiq queues
