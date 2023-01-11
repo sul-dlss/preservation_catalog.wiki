@@ -2,9 +2,9 @@ Replication Flow Diagram:
 
 ```mermaid
 graph TD;
-    PreservedObject.update --> PreservedObject.create_zipped_moab_versions!;
-    CreateMoab.create --> PreservedObject.create_zipped_moab_versions!;
-    CreateMoab.update --> PreservedObject.create_zipped_moab_versions!;
+    PreservedObject.after_update --> PreservedObject.create_zipped_moab_versions!;
+    CreateMoab.after_create --> PreservedObject.create_zipped_moab_versions!;
+    CreateMoab.after_update --> PreservedObject.create_zipped_moab_versions!;
     PreservedObject.create_zipped_moab_versions! --> ZipmakerJob;
     ZipmakerJob --> DruidVersionZip.find_or_create_zip!;
     DruidVersionZip.find_or_create_zip! --> DruidVersionZipParts.new;
