@@ -23,7 +23,7 @@ graph TD;
 
 # Details of Replication Steps
 
-## What Starts Replication
+## 1. What Starts Replication
 
 - **Where in the code?**:
     - PreservedObject.after_update hook
@@ -33,14 +33,14 @@ graph TD;
 - **Next job(s) called**: PreservedObject.create_zipped_moab_versions!
 - **Where to find job failures**: Honeybadger
 
-## PreservedObject.create_zipped_moab_versions!
+## 2. PreservedObject.create_zipped_moab_versions!
 
 - **Where in the code?**: PreservedObject is an ActiveRecord model
 - **Description**: Ensure we have ZippedMoabVersion db table rows for every ZipEndpoint for each Moab version by calling ZipmakerJob for any missing moab version on a zip endpoint. 
 - **Next job(s) called**: Replication::ZipmakerJob for each missing version *for each endpoint*
 - **Where to find job failures**: Honeybadger
 
-## Replication::ZipmakerJob
+## 3. Replication::ZipmakerJob
 
 - **Description**: 
     - Creates Replication::DruidVersionZip objects for the given replication endpoint.
@@ -49,7 +49,7 @@ graph TD;
 - **Next job(s) called**: Replication::DeliveryDispatcherJob for each zip file.
 - **Where to find job failures**: Sidekiq queues
 
-## Replication::DeliveryDispatcherJob
+## 4. Replication::DeliveryDispatcherJob
 
 - **Description**: for each ZippedMoabVersion, dispatches unreplicated parts to the indicated zip endpoint 
 - **Next job(s) called**: S3 endpoint jobs, specifically
@@ -58,14 +58,14 @@ graph TD;
     - IbmSouthDeliveryJob
 - **Where to find job failures**: Sidekiq queues
 
-## Replication::S3WestDeliveryJob, Replication::S3EastDeliveryJob, Replication::IbmSouthDeliveryJob
+## 5. Replication::S3WestDeliveryJob, Replication::S3EastDeliveryJob, Replication::IbmSouthDeliveryJob
 
 - **Where in the code?**: these jobs are subclasses of AbstractDeliveryJob which has the `perform` method.
 - **Description**: Posts individual zip (part) to S3 endpoint if not there already. 
 - **Next job(s) called**: Replication::ResultsRecorderJob
 - **Where to find job failures**: Sidekiq queues
 
-## Replication::ResultsRecorderJob
+## 6. Replication::ResultsRecorderJob
 
 - **Description**: If this completes the replication of a ZippedMoabVersion to an S3 endpoint, send message to event service. If full ZippedMoabVersion is replicated to all zip_endpoints, "publish" with redis.
 - **Where to find job failures**: Sidekiq queues
