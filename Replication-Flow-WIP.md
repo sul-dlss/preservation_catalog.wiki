@@ -9,8 +9,8 @@ Because the Moab format stores each object update as a new version, we are able 
 ```mermaid
 graph TD;
     PreservedObject.after_update --> PreservedObject.create_zipped_moab_versions!;
-    CreateMoab.after_create --> PreservedObject.create_zipped_moab_versions!;
-    CreateMoab.after_update --> PreservedObject.create_zipped_moab_versions!;
+    MoabRecord.after_create --> PreservedObject.create_zipped_moab_versions!;
+    MoabRecord.after_update --> PreservedObject.create_zipped_moab_versions!;
     PreservedObject.create_zipped_moab_versions! --> ZipmakerJob;
     ZipmakerJob --> DeliveryDispatcherJob;
     DeliveryDispatcherJob --> S3EastDeliveryJob;
