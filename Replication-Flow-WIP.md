@@ -1,4 +1,10 @@
-Replication Flow Diagram:
+## Overview
+
+We preserve Moab objects on storage by zipping each version's files (without compressing so there's no data loss) and replicating the zipped file to geographically and organizationally diverse endpoints.  Very large zip files are broken into parts by the zip software, so individual writes to endpoints are less vulnerable to replication problems.
+
+Because the Moab format stores each object update as a new version, we are able to preserve new objects as version 1, and subsequent updates according to the new Moab version created.   
+
+## Replication Flow Diagram:
 
 ```mermaid
 graph TD;
@@ -15,9 +21,7 @@ graph TD;
     IbmSouthDeliveryJob --> ResultsReporterJob;
 ```
 
-## Overview
-
-We preserve Moab objects on storage by zipping up each version and replicating the zipped file to geographically and company diverse endpoints.  Because the Moab format stores each object update as a new version, we are able to preserve new objects as version 1, and subsequent updates according to the new Moab version created.   
+# Details of Replication Steps
 
 ## What Starts Replication
 
