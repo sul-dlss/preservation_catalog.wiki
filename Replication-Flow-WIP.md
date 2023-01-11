@@ -58,7 +58,7 @@ graph TD;
     - IbmSouthDeliveryJob
 - **Where to find job failures**: Sidekiq queues
 
-## 5. Replication::S3WestDeliveryJob, Replication::S3EastDeliveryJob, Replication::IbmSouthDeliveryJob
+## 5. Replication::S3WestDeliveryJob, ...::S3EastDeliveryJob, ...::IbmSouthDeliveryJob
 
 - **Where in the code?**: these jobs are subclasses of AbstractDeliveryJob which has the `perform` method.
 - **Description**: Posts individual zip (part) to S3 endpoint if not there already. 
