@@ -25,7 +25,7 @@ bin/rake prescat:diagnose_replication[bc123df4567]
 ### Troubleshooting
 
 #### Unreplicated
-Run `CatalogRemediator` using the rake task to prune the database and initiate replication:
+Run `Replication::FailureRemediator` using the rake task to prune the database and initiate replication:
 ```
 bin/rake prescat:prune_failed_replication[bb001zc5754,9]
 ```
