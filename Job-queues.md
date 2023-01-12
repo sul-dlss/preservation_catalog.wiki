@@ -5,8 +5,8 @@ A lengthy backlog for other other queues is to be expected. This is because a la
 
 ## Sidekiq configuration
 PresCat uses an approach to Sidekiq configuration that provides fine control over workers, threads, and queues:
-* The number of workers for a server is specified in that server's puppet configuration.
-* Each worker has its own Sidekiq configuration file, named with the number of the worker. For example, if there are 2 workers, then there will be a `sidekiq1.yml` and a `sidekiq2.yml`.
+* The number of worker processes for a server is specified in that server's puppet configuration.
+* Each worker process has its own Sidekiq configuration file, named with the number of the worker. For example, if there are 2 worker processes, then there will be a `sidekiq1.yml` and a `sidekiq2.yml`.
 * Sidekiq configuration files are stored in shared_configs.
 * Each Sidekiq configuration file specifies the number of threads and the queues that are serviced. For example:
 ```
@@ -15,5 +15,7 @@ PresCat uses an approach to Sidekiq configuration that provides fine control ove
 :queues:
   - validate_moab
 ```
+* Each Sidekiq worker process has multiple worker threads (`concurrency`) for working the designated `queues`.
+  * A worker thread is what actually picks up a job from a queue to perform the work.  (As opposed to e.g. Resque, where a worker management process coordinates many separate worker processes, with each Resque worker process picking up jobs from a designated group of queues)
 
 _It should be expected to adjust Sidekiq configuration over time based on usage._
