@@ -22,6 +22,9 @@ PresCat uses an approach to Sidekiq configuration that provides fine control ove
   - validate_moab
 ```
 * Each Sidekiq worker process has multiple worker threads (`concurrency`) for working the designated `queues`.
-  * A worker thread is what actually picks up a job from a queue to perform the work.  (As opposed to e.g. Resque, where a worker management process coordinates many separate worker processes, with each Resque worker process picking up jobs from a designated group of queues)
+  * A worker thread is what actually picks up a job from a queue to perform the work.  
 
 _It should be expected to adjust Sidekiq configuration over time based on usage._
+
+
+Aside: for Resque, a worker management process coordinates many separate worker processes, with each Resque worker process picking up jobs from a designated group of queues.
