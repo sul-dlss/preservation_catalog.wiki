@@ -41,10 +41,10 @@ CSV.open('debug_info.csv', 'wb') {|csv| debug_infos.each {|debug_info| csv << de
 1. If any of the zip parts are unreplicated but found at the zip endpoint, then request that Ops delete the zips. (Only Ops has permissions to delete. Request deletes by filing an Ops ticket, providing the relevant lines from `zip_part_debug_info`.)
 2. Run `Replication::FailureRemediator` using the rake task to prune the database:
 ```
-bin/rake prescat:prune_failed_replication[bb001zc5754,9]
+RAILS_ENV=production bin/rake prescat:prune_failed_replication[bb001zc5754,9]
 ```
 3. Backfill the pruned database records and initiate replication:
 ```
-bin/rake prescat:backfill[bb001zc5754]
+RAILS_ENV=production bin/rake prescat:backfill[bb001zc5754]
 ```
 Replication jobs may take some amount of time to complete.
