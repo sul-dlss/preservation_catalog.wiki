@@ -6,6 +6,7 @@
 * [[Moab Audit Failures]]
 * [[Ceph Errors]]
 * [[Job queues]]
+* [[Deposit bag was missing]]
 
 # About PresCat
 
