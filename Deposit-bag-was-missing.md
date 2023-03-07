@@ -1,4 +1,4 @@
-For example:
+This will be raised in Honeybadger. For example:
 ```
 Deposit bag was missing. This is unusual; it's likely that the workflow step ran once before, and failed on the network call to preservation_catalog. Please confirm that druid:yy759hp4897 passes checksum validation in preservation_catalog, and that its preserved version matches the Cocina in dor-services-app.
 ```
