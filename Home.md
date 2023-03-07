@@ -5,6 +5,7 @@
 #### Moab auditing symptoms
 
 * [Invalid checksum](Moab-Audit-Failures)
+* [Deposit bag was missing HB alert](Deposit-bag-was-missing)
 
 #### Replication symptoms
 * [Aws:S3:Errors::BadRequest](Replication-errors)
