@@ -48,6 +48,12 @@ CSV.open('debug_info.csv', 'wb') {|csv| debug_infos.each {|debug_info| csv << de
 ```
 RAILS_ENV=production bin/rake prescat:prune_failed_replication[bb001zc5754,9]
 ```
+
+By default, this task does not prune any recent ZippedMoabVersions to avoid deleting records which may have jobs currently in process. To override this:
+```
+RAILS_ENV=production bin/rake prescat:prune_failed_replication[bb001zc5754,9,true]
+```
+
 3. Backfill the pruned database records and initiate replication:
 ```
 RAILS_ENV=production bin/rake prescat:backfill[bb001zc5754]
