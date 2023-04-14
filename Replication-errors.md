@@ -30,9 +30,8 @@ dn073hg2651,1,1,aws_s3_east_1,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12
 dn073hg2651,1,1,ibm_us_south,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,found at endpoint
 ```
 
-* **Sometimes the problem may resolve on its own. 
+* **Sometimes the problem may resolve on its own. To verify this:** 
 
-**To verify this:**, 
 Re-run `diagnose_replication`:
 ```
 RAILS_ENV=production bin/rake prescat:diagnose_replication[dn073hg2651]
