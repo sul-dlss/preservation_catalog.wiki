@@ -39,7 +39,7 @@ RAILS_ENV=production bin/rake prescat:diagnose_replication[dn073hg2651]
 
 OR
 
-Run a Moab Replication Audit** (which will report issues to Honeybadger):
+Run a Moab Replication Audit (which will report issues to Honeybadger):
 ```
 RAILS_ENV=production bin/rake prescat:audit:replication_single[fd812vz8360]
 ```
