@@ -53,6 +53,25 @@ debug_infos = Audit::ReplicationSupport.zip_part_debug_info(druids)
 CSV.open('debug_info.csv', 'wb') {|csv| debug_infos.each {|debug_info| csv << debug_info }}
 ```
 
+The column names are not provided; the list below is from [app/services/audit/replication_support.rb](https://github.com/sul-dlss/preservation_catalog/blob/main/app/services/audit/replication_support.rb#L63-L77)
+
+- druid
+- current_version
+- zipped_moab_version.version
+- endpoint_name
+- zip_part.status
+- zip_part.suffix (anything other than `.zip` implies it is a multi-part zip and the parts include .zip)
+- zip_part.parts_count (number of parts to the zip)
+- zip_part.size
+- zip_part.md5
+- zip_part.id
+- zip_part.created_at
+- zip_part.updated_at
+- zip_part.s3_key
+- 'found at endpoint' OR 'not found at endpoint'
+- s3_part.metadata['checksum_md5']
+
+
 ## Troubleshooting
 1. If any of the zip parts are unreplicated but found at the zip endpoint, then request that Ops delete the zips. (Only Ops has permissions to delete. Request deletes by filing an Ops ticket, providing the relevant lines from `zip_part_debug_info`.)
 2. Run `Replication::FailureRemediator` using the rake task to prune the database:
