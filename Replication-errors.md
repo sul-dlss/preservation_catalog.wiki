@@ -91,7 +91,7 @@ bn435ff2092,2,2,ibm_us_south,unreplicated,.zip,1,45248,00500cdeb23c3412cbd300296
 
 Note that in this case, zipped moab version 1 has status "ok" for all endpoints for the first version.  Zipped moab version 2 has status "unreplicated" for all endpoints and the zip endpoint status is "not found at endpoint" for all endpoints as well.
 
-#### **Case 1 Remediation: Step 1 - Prune the database records **
+#### **Case 1 Remediation: Step 1 - Prune the database records**
 
 Prune the database records for the zip_parts that are not at the endpoints.  There are three arguments to the rake task:  the druid, the zip part version, and whether to assume that an existing record means we shouldn't mess with it (because it might be a replication in progress or in the retry queue on sidekiq)
 
@@ -124,7 +124,16 @@ Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` t
 
 In this case, we only want to remediate replication for the missing endpoint(s) for the version; we can leave the zip_parts with "ok" status and "found at endpoint" alone.
 
-#### **Case 2 Remediation: Step 1 - Prune the database records **
+The output from `rake prescat:diagnose_replication` might look like this:
+
+```
+druid,preserved object version,zipped moab version,endpoint,zip part status,zip part suffix,zipped moab parts count,zip part size,zip part created at,zip part updated at,zip part s3 key,zip part endpoint status
+dn073hg2651,1,1,aws_s3_east_1,unreplicated,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,not found at endpoint
+dn073hg2651,1,1,aws_s3_west_2,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,found at endpoint
+dn073hg2651,1,1,ibm_us_south,unreplicated,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,found at endpoint
+```
+
+#### **Case 2 Remediation: Step 1 - Prune the database records**
 
 Prune the database records for the zip_parts that are not at the endpoints.  There are three arguments to the rake task:  the druid, the zip part version, and whether to assume that an existing record means we shouldn't mess with it (because it might be a replication in progress or in the retry queue on sidekiq)
 
@@ -138,6 +147,8 @@ pruned zipped moab version 2 on aws_s3_east_1
 Note that pruning provides a message for each record pruned.
 
 Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the pruning worked.
+
+
 
 
 
