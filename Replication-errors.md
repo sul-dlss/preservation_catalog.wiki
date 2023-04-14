@@ -2,7 +2,7 @@
 Each moab has multiple versions. A zip of each versions should be replicated to 3 endpoints. The zip for a version may be split into multiple parts depending on size, meaning a single version could have multiple zip files.
 
 ## Diagnosis for a Single Druid
-**Run `Audit::ReplicationSupport.zip_part_debug_info` using the rake task to get the replication state:**
+**Run `RAILS_ENV=production bin/rake prescat:diagnose_replication[(druid)]` using the rake task to get the replication state:**
 ```
 RAILS_ENV=production bin/rake prescat:diagnose_replication[dn073hg2651]
 ```
