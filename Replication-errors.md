@@ -116,7 +116,6 @@ $ RAILS_ENV=production bin/rake prescat:audit:replication_single[bn320qt6030]
 
 This will report errors to Honeybadger.
 
-
 Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the replication worked.
 
 
@@ -124,32 +123,42 @@ Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` t
 
 In this case, we only want to remediate replication for the missing endpoint(s) for the version; we can leave the zip_parts with "ok" status and "found at endpoint" alone.
 
-The output from `rake prescat:diagnose_replication` might look like this:
+The output from `RAILS_ENV=production bin/rake rake prescat:diagnose_replication[dn073hg2651]` might look like this:
 
 ```
 druid,preserved object version,zipped moab version,endpoint,zip part status,zip part suffix,zipped moab parts count,zip part size,zip part created at,zip part updated at,zip part s3 key,zip part endpoint status
 dn073hg2651,1,1,aws_s3_east_1,unreplicated,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,not found at endpoint
 dn073hg2651,1,1,aws_s3_west_2,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,found at endpoint
-dn073hg2651,1,1,ibm_us_south,unreplicated,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,found at endpoint
+dn073hg2651,1,1,ibm_us_south,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,found at endpoint
 ```
 
-#### **Case 2 Remediation: Step 1 - Prune the database records**
+Note that 1 of the endpoints has a zip_part status of "unreplicated" and a statuse of "not found at endpoint" while the other two have status of "ok" (and found at endpoint).
 
-Prune the database records for the zip_parts that are not at the endpoints.  There are three arguments to the rake task:  the druid, the zip part version, and whether to assume that an existing record means we shouldn't mess with it (because it might be a replication in progress or in the retry queue on sidekiq)
+#### **Case 2 Remediation: Step 1 - Prune the database record(s)**
 
+Prune the database records for the zip_parts that are not at the endpoints.  
+
+[TBD: I HAVE NOT TESTED THE RAKE TASK FOR THIS CASE - DOES IT LEAVE THE ONES WITH "ok" STATUS ALONE?] There are three arguments to the rake task:  the druid, the zip part version, and whether to assume that an existing record means we shouldn't mess with it (because it might be a replication in progress or in the retry queue on sidekiq). 
 ```
-$ RAILS_ENV=production bin/rake prescat:prune_failed_replication[bn435ff2092,2,false]
-pruned zipped moab version 2 on aws_s3_west_2
-pruned zipped moab version 2 on ibm_us_south
-pruned zipped moab version 2 on aws_s3_east_1
+$ RAILS_ENV=production bin/rake prescat:prune_failed_replication[dn073hg2651,1,true]
+pruned zipped moab version 1 on aws_s3_east_1
 ```
 
 Note that pruning provides a message for each record pruned.
 
 Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the pruning worked.
 
+#### **Case 2 Remediation: Step 2 - Rerun replication audit**
 
+Re-run the replication audit for the druid.  We have backfill on by default, so once the database records are removed, the audit will do the replication.
 
+```
+$ RAILS_ENV=production bin/rake prescat:audit:replication_single[dn073hg2651]
+```
+
+This will report errors to Honeybadger.
+
+Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the replication worked.
 
 
 ### Case 3: a zip_part status is "unreplicated" but it is "found at endpoint" and the checksums match
