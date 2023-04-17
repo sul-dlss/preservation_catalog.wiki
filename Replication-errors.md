@@ -68,10 +68,11 @@ druid,preserved object version,zipped moab version,endpoint,zip part status,zip 
 
 # Troubleshooting
 
+Note that with Sidekiq, retries of replication failures are automatic.  If a ZipPart is "not found at endpoint" per the diagnose_replication rake tasks, and if the unreplicated ZipParts are "recent" (is this 1 week? how long do sidekiq retries keep trying?), then it's likely the problem will resolve itself.  The ZipPart datestamps will indicate how recently the record has been updated. 
+
 ## Case 1: _ALL_ of the zips for a version are "not found at endpoint" and the zip part status is "unreplicated"
 
 The output from `rake prescat:diagnose_replication` might look like this:
-
 ```
 $ RAILS_ENV=production bin/rake prescat:diagnose_replication[bn435ff2092]
 druid,preserved object version,zipped moab version,endpoint,zip part status,zip part suffix,zipped moab parts count,zip part size,zip part md5,zip part id,zip part created at,zip part updated at,zip part s3 key,zip part endpoint status,zip part endpoint md5
@@ -136,6 +137,8 @@ dn073hg2651,1,1,ibm_us_south,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 
 
 Note that 1 of the endpoints has a ZipPart status of "unreplicated" and a status of "not found at endpoint" while the other two have status of "ok" (and found at endpoint).
 
+[TBD: THIS MAY BE THE SAME AS CASE 1 IF THE DATABASE PRUNING AND THE BACKFILL TASKS LEAVE THE 'ok' ZIP_PARTS ALONE]
+
 ### Case 2 Remediation: Step 1 - Prune the database record(s)
 
 Prune the database records for the zip_parts that are not at the endpoints.  
@@ -161,7 +164,7 @@ $ RAILS_ENV=production bin/rake prescat:audit:replication_single[dn073hg2651]
 
 This will report errors to Honeybadger.
 
-[TBD: I HAVE NOT TESTED THE RAKE TASK FOR THIS CASE - WILL IT LEAVE THE ONES WITH "ok" STATUS ALONE?] 
+[TBD: I HAVE NOT TESTED THE RAKE TASK BELOW FOR THIS CASE - WILL IT LEAVE THE ONES WITH "ok" STATUS ALONE?] 
 
 NOTE:  If there are a lot of versions in your object, or if the files are large (there is a size column in diagose_replication), you might want to just run the backfill needed with this rake task:
 ```
