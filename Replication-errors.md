@@ -4,11 +4,9 @@ Each moab has multiple versions. A zip of each versions should be replicated to 
 ## Finding which druids are impacted:
 
 **Run this from the rails console:**
-
 ```
 druids = ZipPart.unreplicated.joins(zipped_moab_version: :preserved_object).pluck(:druid).uniq
 ```
-
 
 ## Diagnosis for a Single Druid
 **Run `RAILS_ENV=production bin/rake prescat:diagnose_replication[(druid)]` using the rake task to get the replication state:**
