@@ -163,6 +163,95 @@ Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` t
 
 ### Case 3: a zip_part status is "unreplicated" but it is "found at endpoint" and the checksums match
 
+If a ZipPart status is "unreplicated" but it IS "found at endpoint" and the checksum at the endpoint matches the checksum stored in ZipPart, then we can just change the ZipPart status to "ok." 
+
+```
+# in Rails console
+> druids = ZipPart.unreplicated.joins(zipped_moab_version: :preserved_object).pluck(:druid).uniq
+ => ["bh230tw3168", "bk773sj6920", "bk815hr0743"] 
+
+# in shell, at rails root, look up the diagnosis for the druid:
+$ RAILS_ENV=production bin/rake prescat:diagnose_replication[bh230tw3168]
+druid,preserved object version,zipped moab version,endpoint,zip part status,zip part suffix,zipped moab parts count,zip part size,zip part md5,zip part id,zip part created at,zip part updated at,zip part s3 key,zip part endpoint status,zip part endpoint md5
+bh230tw3168,2,1,aws_s3_east_1,ok,.zip,1,38285937,c2caf028a9da60b0b30a4a8a27cb4b04,261796826,2022-10-31 09:32:40 UTC,2023-04-13 22:30:28 UTC,bh/230/tw/3168/bh230tw3168.v0001.zip,found at endpoint,c2caf028a9da60b0b30a4a8a27cb4b04
+bh230tw3168,2,1,aws_s3_west_2,ok,.zip,1,38285937,c2caf028a9da60b0b30a4a8a27cb4b04,261796824,2022-10-31 09:32:39 UTC,2023-04-13 22:30:25 UTC,bh/230/tw/3168/bh230tw3168.v0001.zip,found at endpoint,c2caf028a9da60b0b30a4a8a27cb4b04
+bh230tw3168,2,1,ibm_us_south,ok,.zip,1,38285937,c2caf028a9da60b0b30a4a8a27cb4b04,261796825,2022-10-31 09:32:39 UTC,2023-04-13 22:30:31 UTC,bh/230/tw/3168/bh230tw3168.v0001.zip,found at endpoint,c2caf028a9da60b0b30a4a8a27cb4b04
+bh230tw3168,2,2,aws_s3_east_1,unreplicated,.zip,1,45844,ef96d8272c1e18a36723e68fb9b34243,262805720,2023-04-13 01:25:54 UTC,2023-04-13 01:25:54 UTC,bh/230/tw/3168/bh230tw3168.v0002.zip,found at endpoint,ef96d8272c1e18a36723e68fb9b34243
+bh230tw3168,2,2,aws_s3_west_2,ok,.zip,1,45844,ef96d8272c1e18a36723e68fb9b34243,262805718,2023-04-13 01:25:54 UTC,2023-04-13 22:30:26 UTC,bh/230/tw/3168/bh230tw3168.v0002.zip,found at endpoint,ef96d8272c1e18a36723e68fb9b34243
+bh230tw3168,2,2,ibm_us_south,ok,.zip,1,45844,ef96d8272c1e18a36723e68fb9b34243,262805719,2023-04-13 01:25:54 UTC,2023-04-13 22:30:33 UTC,bh/230/tw/3168/bh230tw3168.v0002.zip,found at endpoint,ef96d8272c1e18a36723e68fb9b34243
+
+# back in rails console, compare the checksums above (have a computer do it, not your eyeballs):
+> s1 = 'ef96d8272c1e18a36723e68fb9b34243' # <- cut and pasted from ZipPart checksum column
+> s2 = 'ef96d8272c1e18a36723e68fb9b34243' # <- cut and pasted from endpoint checksum column
+>  s1 == s2
+ => true 
+# Yay - we are in this case.
+
+# Now:  find the desired ZipPart:
+# this is a clunky way, but it works for a small number of druids:
+> zz = ZipPart.unreplicated.to_a # find ALL unreplicated ZipParts
+zz
+ => 
+[#<ZipPart:0x000055ea936f9a18
+  id: 262805720,
+  size: 45844,
+  zipped_moab_version_id: 33360781,
+  created_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
+  updated_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
+  md5: "ef96d8272c1e18a36723e68fb9b34243",
+  create_info: "{:zip_cmd=>\"zip -r0X -s 10g /sdr-transfers/bh/230/tw/3168/bh230tw3168.v0002.zip bh230tw3168/v0002\", :zip_version=>\"Zip 3.0 (July 5th 2008)\"}",
+  parts_count: 1,
+  suffix: ".zip",
+  status: "unreplicated",
+  last_existence_check: nil,
+  last_checksum_validation: nil>,
+... (more unreplicated zip parts)
+> z = ZipPart.find(262805720)  # the ZipPart of interest
+> z
+ => 
+#<ZipPart:0x000055ea91b55de8
+ id: 262805720,
+ size: 45844,
+ zipped_moab_version_id: 33360781,
+ created_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
+ updated_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
+ md5: "ef96d8272c1e18a36723e68fb9b34243",
+ create_info: "{:zip_cmd=>\"zip -r0X -s 10g /sdr-transfers/bh/230/tw/3168/bh230tw3168.v0002.zip bh230tw3168/v0002\", :zip_version=>\"Zip 3.0 (July 5th 2008)\"}",
+ parts_count: 1,
+ suffix: ".zip",
+ status: "unreplicated",
+ last_existence_check: nil,
+ last_checksum_validation: nil> 
+
+# update the status to ok
+
+> z.status = "ok"
+ => "ok" 
+> z.save
+ => true 
+# double check the object has been updated
+> z
+ => 
+#<ZipPart:0x000055ea91b55de8
+ id: 262805720,
+ size: 45844,
+ zipped_moab_version_id: 33360781,
+ created_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
+ updated_at: Mon, 17 Apr 2023 18:19:38.085802759 UTC +00:00,
+ md5: "ef96d8272c1e18a36723e68fb9b34243",
+ create_info: "{:zip_cmd=>\"zip -r0X -s 10g /sdr-transfers/bh/230/tw/3168/bh230tw3168.v0002.zip bh230tw3168/v0002\", :zip_version=>\"Zip 3.0 (July 5th 2008)\"}",
+ parts_count: 1,
+ suffix: ".zip",
+ status: "ok",
+ last_existence_check: nil,
+ last_checksum_validation: nil> 
+
+# double check with rake task:
+
+
+```
+
+
 ### Case 4: a zip_part status is "unreplicated" but it is "found at endpoint" and the checksums don't match
 
 
