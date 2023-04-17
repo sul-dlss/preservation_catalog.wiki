@@ -1,16 +1,16 @@
 ## Overview
 Each moab has multiple versions. A zip of each versions should be replicated to 3 endpoints. The zip for a version may be split into multiple parts depending on size, meaning a single version could have multiple zip files.
 
-This page as a Diagnosis Section followed by a TroubleShooting section with recipes for fixing problems.
+This page has a Diagnosis Section followed by a TroubleShooting section with recipes for fixing problems.
 
-## Finding Which Druids Are Impacted
+## Diagnosis: Finding Which Druids Are Impacted
 
 **Run this from the rails console:**
 ```
 druids = ZipPart.unreplicated.joins(zipped_moab_version: :preserved_object).pluck(:druid).uniq
 ```
 
-## Diagnosis for a Single Druid
+## Diagnosis: Data for a Single Druid
 **Run `RAILS_ENV=production bin/rake prescat:diagnose_replication[(druid)]` using the rake task to get the replication state:**
 ```
 RAILS_ENV=production bin/rake prescat:diagnose_replication[dn073hg2651]
@@ -53,7 +53,7 @@ Run a Moab Replication Audit (which will report problems to Honeybadger):
 RAILS_ENV=production bin/rake prescat:audit:replication_single[fd812vz8360]
 ```
 
-## Diagnosis for a list of Druids
+## Diagnosis: Data for a List of Druids
 Diagnosis can also be performed in bulk from the Rails console using a list of druids. The following gets debug info for unreplicated zip parts:
 ```
 druids = ZipPart.unreplicated.joins(zipped_moab_version: :preserved_object).pluck(:druid).uniq
