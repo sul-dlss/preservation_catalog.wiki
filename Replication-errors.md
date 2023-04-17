@@ -161,6 +161,8 @@ $ RAILS_ENV=production bin/rake prescat:audit:replication_single[dn073hg2651]
 
 This will report errors to Honeybadger.
 
+[TBD: I HAVE NOT TESTED THE RAKE TASK FOR THIS CASE - WILL IT LEAVE THE ONES WITH "ok" STATUS ALONE?] 
+
 NOTE:  If there are a lot of versions in your object, or if the files are large (there is a size column in diagose_replication), you might want to just run the backfill needed with this rake task:
 ```
 RAILS_ENV=production bin/rake prescat:backfill[bb001zc5754]
