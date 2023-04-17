@@ -1,6 +1,8 @@
 ## Overview
 Each moab has multiple versions. A zip of each versions should be replicated to 3 endpoints. The zip for a version may be split into multiple parts depending on size, meaning a single version could have multiple zip files.
 
+This page as a Diagnosis Section followed by a TroubleShooting section with recipes for fixing problems.
+
 ## Finding Which Druids Are Impacted
 
 **Run this from the rails console:**
