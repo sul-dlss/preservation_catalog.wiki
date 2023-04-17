@@ -66,9 +66,9 @@ The column names are not provided, they are in [app/services/audit/replication_s
 druid,preserved object version,zipped moab version,endpoint,zip part status,zip part suffix,zipped moab parts count,zip part size,zip part md5,zip part id,zip part created at,zip part updated at,zip part s3 key,zip part endpoint status,zip part endpoint md5
 ```
 
-## Troubleshooting
+# Troubleshooting
 
-### Case 1: _ALL_ of the zips for a version are "not found at endpoint" and the zip part status is "unreplicated"
+## Case 1: _ALL_ of the zips for a version are "not found at endpoint" and the zip part status is "unreplicated"
 
 The output from `rake prescat:diagnose_replication` might look like this:
 
@@ -85,7 +85,7 @@ bn435ff2092,2,2,ibm_us_south,unreplicated,.zip,1,45248,00500cdeb23c3412cbd300296
 
 Note that in this case, zipped moab version 1 has status "ok" for all endpoints for the first version.  Zipped moab version 2 has status "unreplicated" for all endpoints and the zip endpoint status is "not found at endpoint" for all endpoints as well.
 
-#### **Case 1 Remediation: Step 1 - Prune the database records**
+### **Case 1 Remediation: Step 1 - Prune the database records**
 
 Prune the database records for the zip_parts that are not at the endpoints.  There are three arguments to the rake task:  the druid, the zip part version, and whether to assume that an existing record means we shouldn't mess with it (because it might be a replication in progress or in the retry queue on sidekiq)
 
@@ -100,7 +100,7 @@ Note that pruning provides a message for each record pruned.
 
 Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the pruning worked.
 
-#### **Case 1 Remediation: Step 2 - Rerun replication audit**
+### **Case 1 Remediation: Step 2 - Rerun replication audit**
 
 Re-run the replication audit for the druid.  We have backfill on by default, so once the database records are removed, the audit will do the replication.
 
@@ -113,7 +113,7 @@ This will report errors to Honeybadger.
 Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the replication worked.
 
 
-### Case 2: _SOME_ of the zips for a version are "not found at endpoint" and the zip part status is "unreplicated"
+## Case 2: _SOME_ of the zips for a version are "not found at endpoint" and the zip part status is "unreplicated"
 
 In this case, we only want to remediate replication for the missing endpoint(s) for the version; we can leave the zip_parts with "ok" status and "found at endpoint" alone.
 
@@ -128,7 +128,7 @@ dn073hg2651,1,1,ibm_us_south,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 
 
 Note that 1 of the endpoints has a zip_part status of "unreplicated" and a statuse of "not found at endpoint" while the other two have status of "ok" (and found at endpoint).
 
-#### **Case 2 Remediation: Step 1 - Prune the database record(s)**
+### **Case 2 Remediation: Step 1 - Prune the database record(s)**
 
 Prune the database records for the zip_parts that are not at the endpoints.  
 
@@ -142,7 +142,7 @@ Note that pruning provides a message for each record pruned.
 
 Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the pruning worked.
 
-#### **Case 2 Remediation: Step 2 - Rerun replication audit**
+### **Case 2 Remediation: Step 2 - Rerun replication audit**
 
 Re-run the replication audit for the druid.  We have backfill on by default, so once the database records are removed, the audit will do the replication.
 
@@ -155,15 +155,11 @@ This will report errors to Honeybadger.
 Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the replication worked.
 
 
-### Case 3: a zip_part status is "unreplicated" but it is "found at endpoint" and the checksums match
+## Case 3: a zip_part status is "unreplicated" but it is "found at endpoint" and the checksums match
 
 If a ZipPart status is "unreplicated" but it IS "found at endpoint" and the checksum at the endpoint matches the checksum stored in ZipPart, then we can just change the ZipPart status to "ok." 
 
 ```
-# in Rails console
-> druids = ZipPart.unreplicated.joins(zipped_moab_version: :preserved_object).pluck(:druid).uniq
- => ["bh230tw3168", "bk773sj6920", "bk815hr0743"] 
-
 # in shell, at rails root, look up the diagnosis for the druid:
 $ RAILS_ENV=production bin/rake prescat:diagnose_replication[bh230tw3168]
 druid,preserved object version,zipped moab version,endpoint,zip part status,zip part suffix,zipped moab parts count,zip part size,zip part md5,zip part id,zip part created at,zip part updated at,zip part s3 key,zip part endpoint status,zip part endpoint md5
@@ -173,35 +169,29 @@ bh230tw3168,2,1,ibm_us_south,ok,.zip,1,38285937,c2caf028a9da60b0b30a4a8a27cb4b04
 bh230tw3168,2,2,aws_s3_east_1,unreplicated,.zip,1,45844,ef96d8272c1e18a36723e68fb9b34243,262805720,2023-04-13 01:25:54 UTC,2023-04-13 01:25:54 UTC,bh/230/tw/3168/bh230tw3168.v0002.zip,found at endpoint,ef96d8272c1e18a36723e68fb9b34243
 bh230tw3168,2,2,aws_s3_west_2,ok,.zip,1,45844,ef96d8272c1e18a36723e68fb9b34243,262805718,2023-04-13 01:25:54 UTC,2023-04-13 22:30:26 UTC,bh/230/tw/3168/bh230tw3168.v0002.zip,found at endpoint,ef96d8272c1e18a36723e68fb9b34243
 bh230tw3168,2,2,ibm_us_south,ok,.zip,1,45844,ef96d8272c1e18a36723e68fb9b34243,262805719,2023-04-13 01:25:54 UTC,2023-04-13 22:30:33 UTC,bh/230/tw/3168/bh230tw3168.v0002.zip,found at endpoint,ef96d8272c1e18a36723e68fb9b34243
+```
 
-# back in rails console, compare the checksums above (have a computer do it, not your eyeballs):
+### Case 3 Remediation: Step 1 - Compare the ZipPart and endpoint checksums
+
+Use a computer to comparse the checksums, not your eyeballs.  You can do it in the rails console:
+
+```
 > s1 = 'ef96d8272c1e18a36723e68fb9b34243' # <- cut and pasted from ZipPart checksum column
 > s2 = 'ef96d8272c1e18a36723e68fb9b34243' # <- cut and pasted from endpoint checksum column
->  s1 == s2
+> s1 == s2
  => true 
-# Yay - we are in this case.
+```
 
-# Now:  find the desired ZipPart:
-# this is a clunky way, but it works for a small number of druids:
-> zz = ZipPart.unreplicated.to_a # find ALL unreplicated ZipParts
-zz
- => 
-[#<ZipPart:0x000055ea936f9a18
-  id: 262805720,
-  size: 45844,
-  zipped_moab_version_id: 33360781,
-  created_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
-  updated_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
-  md5: "ef96d8272c1e18a36723e68fb9b34243",
-  create_info: "{:zip_cmd=>\"zip -r0X -s 10g /sdr-transfers/bh/230/tw/3168/bh230tw3168.v0002.zip bh230tw3168/v0002\", :zip_version=>\"Zip 3.0 (July 5th 2008)\"}",
-  parts_count: 1,
-  suffix: ".zip",
-  status: "unreplicated",
-  last_existence_check: nil,
-  last_checksum_validation: nil>,
-... (more unreplicated zip parts)
-> z = ZipPart.find(262805720)  # the ZipPart of interest
-> z
+If the checksums do not match, it is not a Case 3 problem - go to Case 4.
+
+### Case 3 Remediation: Step 2 - Update the ZipPart Status
+
+The ZipPart id is in the diagnose_replication output for the druid. Let's say it is 262805720.
+
+From the rails console:
+
+```
+> z = ZipPart.find(262805720)
  => 
 #<ZipPart:0x000055ea91b55de8
  id: 262805720,
@@ -216,52 +206,72 @@ zz
  status: "unreplicated",
  last_existence_check: nil,
  last_checksum_validation: nil> 
-
-# update the status to ok
-
-> z.status = "ok"
+> z.status = "ok"              # <-- updating the status to 'ok'
  => "ok" 
-> z.save
+> z.save                       # <-- saving the updated status
  => true 
-# double check the object has been updated
-> z
+> z = ZipPart.find(262805720)  # <-- double checking the object has been updated
  => 
 #<ZipPart:0x000055ea91b55de8
  id: 262805720,
  size: 45844,
  zipped_moab_version_id: 33360781,
  created_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
- updated_at: Mon, 17 Apr 2023 18:19:38.085802759 UTC +00:00,
+ updated_at: Thu, 13 Apr 2023 01:25:54.267985000 UTC +00:00,
  md5: "ef96d8272c1e18a36723e68fb9b34243",
  create_info: "{:zip_cmd=>\"zip -r0X -s 10g /sdr-transfers/bh/230/tw/3168/bh230tw3168.v0002.zip bh230tw3168/v0002\", :zip_version=>\"Zip 3.0 (July 5th 2008)\"}",
  parts_count: 1,
  suffix: ".zip",
  status: "ok",
  last_existence_check: nil,
- last_checksum_validation: nil> 
-
-# double check with rake task:
-
-
+ last_checksum_validation: nil>
 ```
 
+You can also double check with the diagnose_replication rake task.
 
-### Case 4: a zip_part status is "unreplicated" but it is "found at endpoint" and the checksums don't match
 
+## Case 4: a ZipPart status is "unreplicated" but it is "found at endpoint" and the checksums don't match
 
-1. If any of the zip parts are unreplicated but found at the zip endpoint, then request that Ops delete the zips. (Only Ops has permissions to delete. Request deletes by filing an Ops ticket, providing the relevant lines from `zip_part_debug_info`.)
-2. Run `Replication::FailureRemediator` using the rake task to prune the database:
+### Case 4 Remediation: Step 1 - Request Ops to Delete the Bad Zips
+
+If any of the zip parts are unreplicated but found at the zip endpoint, then request that Ops delete the zips. 
+
+Only Ops has permissions to delete. Request deletes by filing an Ops ticket, providing the relevant lines from `zip_part_debug_info`.  The instructions for getting debug_info are in the Diagnosis section above under the heading 'Diagnosis for a list of Druids'.
+
+### Case 4 Remediation: Step 2 - Prune the bad data from the database
+
+Prune the database records for the zip_parts that are not at the endpoints.  
+
+There is a rake task for this, but it will delete ZipPart and ZippedMoabVersion for ALL the endpoint.  If you don't wish to do this, you will need to chase the code to determine how to remove the database records only for the endpoint(s) needed.
+
+There are three arguments to the rake task: the druid, the zip part version, and whether to assume that an existing record means we shouldn't mess with it (because it might be a replication in progress or in the retry queue on sidekiq). By default, this task does not prune any recent ZippedMoabVersions to avoid deleting records which may have jobs currently in process. To override this, include "false" as the last argument:
 ```
-RAILS_ENV=production bin/rake prescat:prune_failed_replication[bb001zc5754,9]
+$ RAILS_ENV=production bin/rake prescat:prune_failed_replication[bn435ff2092,2,false]
+pruned zipped moab version 2 on aws_s3_west_2
+pruned zipped moab version 2 on ibm_us_south
+pruned zipped moab version 2 on aws_s3_east_1
 ```
 
-By default, this task does not prune any recent ZippedMoabVersions to avoid deleting records which may have jobs currently in process. To override this:
+Note that pruning provides a message for each record pruned.
+
+Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the pruning worked.
+
+### Case 4 Remediation: Step 3 - Backfill the pruned database records and initiate replication
+
+Re-run the replication audit for the druid with rake.  We have backfill on by default, so once the database records are removed, the audit will do the replication.
+
 ```
-RAILS_ENV=production bin/rake prescat:prune_failed_replication[bb001zc5754,9,true]
+$ RAILS_ENV=production bin/rake prescat:audit:replication_single[dn073hg2651]
 ```
 
-3. Backfill the pruned database records and initiate replication:
+This will report errors to Honeybadger.
+
+NOTE:  If there are a lot of versions in your object, or if the files are large, you might want to just run the backfill needed with this rake task:
 ```
 RAILS_ENV=production bin/rake prescat:backfill[bb001zc5754]
 ```
+
 Replication jobs may take some amount of time to complete.
+
+
+Re-run `RAILS_ENV=production bin/rake prescat:diagnose_replication[yer-druid]` to confirm that the replication worked.
