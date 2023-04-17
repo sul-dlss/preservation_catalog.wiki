@@ -3,7 +3,7 @@ Each moab has multiple versions. A zip of each versions should be replicated to 
 
 ## Finding which druids are impacted:
 
-** Run this from the rails console:
+**Run this from the rails console:**
 
 ```
 druids = ZipPart.unreplicated.joins(zipped_moab_version: :preserved_object).pluck(:druid).uniq
