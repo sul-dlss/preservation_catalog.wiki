@@ -55,7 +55,7 @@ RAILS_ENV=production bin/rake prescat:audit:replication_single[fd812vz8360]
 
 ## Diagnosis: Data for a List of Druids
 Diagnosis can also be performed in bulk from the Rails console using a list of druids. The following gets debug info for unreplicated zip parts:
-```
+```ruby
 druids = ZipPart.unreplicated.joins(zipped_moab_version: :preserved_object).pluck(:druid).uniq
 debug_infos = Audit::ReplicationSupport.zip_part_debug_info(druids)
 # Wait for it ...
@@ -137,7 +137,7 @@ dn073hg2651,1,1,aws_s3_west_2,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12
 dn073hg2651,1,1,ibm_us_south,ok,.zip,1,26567,2023-01-12 21:10:44 UTC,2023-01-12 21:10:44 UTC,dn/073/hg/2651/dn073hg2651.v0001.zip,found at endpoint
 ```
 
-Note that 1 of the endpoints has a ZipPart status of "unreplicated" and a status of "not found at endpoint" while the other two have status of "ok" (and found at endpoint).
+Note that 1 of the endpoints (for version 1, the only version here) has a ZipPart status of "unreplicated" and a status of "not found at endpoint" while the other two have status of "ok" (and found at endpoint).
 
 [TBD: THIS MAY BE THE SAME AS CASE 1 IF THE DATABASE PRUNING AND THE BACKFILL TASKS LEAVE THE 'ok' ZIP_PARTS ALONE]
 
@@ -198,14 +198,14 @@ bh230tw3168,2,2,ibm_us_south,ok,.zip,1,45844,ef96d8272c1e18a36723e68fb9b34243,26
 
 Use a computer to comparse the checksums, not your eyeballs.  You can do it in the rails console:
 
-```
+```ruby
 > s1 = 'ef96d8272c1e18a36723e68fb9b34243' # <- cut and pasted from ZipPart checksum column
 > s2 = 'ef96d8272c1e18a36723e68fb9b34243' # <- cut and pasted from endpoint checksum column
 > s1 == s2
  => true 
 ```
 
-If the checksums do not match, it is not a Case 3 problem - go to Case 4.
+If the checksums do NOT match, it is not a Case 3 problem - go to Case 4.
 
 ### Case 3 Remediation: Step 2 - Update the ZipPart Status
 
@@ -213,7 +213,7 @@ The ZipPart id is in the diagnose_replication output for the druid. Let's say it
 
 From the rails console:
 
-```
+```ruby
 > z = ZipPart.find(262805720)
  => 
 #<ZipPart:0x000055ea91b55de8
