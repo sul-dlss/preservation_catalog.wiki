@@ -6,7 +6,7 @@ This page has a Diagnosis Section followed by a TroubleShooting section with rec
 ## Diagnosis: Finding Which Druids Are Impacted
 
 **Run this from the rails console:**
-```
+```ruby
 druids = ZipPart.unreplicated.joins(zipped_moab_version: :preserved_object).pluck(:druid).uniq
 ```
 
