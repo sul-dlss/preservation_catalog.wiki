@@ -265,9 +265,9 @@ Only Ops has permissions to delete. Request deletes by filing an Ops ticket, pro
 
 Prune the database records for the zip_parts that are not at the endpoints.  
 
-There is a rake task for this, but it will delete ZipPart and ZippedMoabVersion for ALL the endpoint.  If you don't wish to do this, you will need to chase the code to determine how to remove the database records only for the endpoint(s) needed.
+There is a rake task for this, but it will delete ZipPart and ZippedMoabVersion for ALL the endpoints.  If you don't wish to do this, you will need to read the code to determine how to remove the database records only for the endpoint(s) needed.
 
-There are three arguments to the rake task: the druid, the zip part version, and whether to assume that an existing record means we shouldn't mess with it (because it might be a replication in progress or in the retry queue on sidekiq). By default, this task does not prune any recent ZippedMoabVersions to avoid deleting records which may have jobs currently in process. To override this, include "false" as the last argument:
+There are three arguments to the `prune_failed_replication` rake task: the druid, the zip part version, and whether to assume that an existing record means we shouldn't mess with it (because it might be a replication in progress or in the retry queue on sidekiq). By default, this task does not prune any recent ZippedMoabVersions to avoid deleting records which may have jobs currently in process. To override this, include "false" as the last argument:
 ```
 $ RAILS_ENV=production bin/rake prescat:prune_failed_replication[bn435ff2092,2,false]
 pruned zipped moab version 2 on aws_s3_west_2
