@@ -18,6 +18,14 @@ per https://api.rubyonrails.org/classes/ActiveRecord/UnknownAttributeReference.h
 
 > When working around this exception, caution should be taken to avoid SQL injection vulnerabilities when passing user-provided values to query methods. _Known-safe values_ can be passed to query methods by wrapping them in `Arel.sql`.  Again, _such a workaround should **not** be used when passing user-provided values_, such as request parameters or model attributes to query methods.
 
+#### which disk is a specific druid stored on?
+
+```ruby
+# example AR query
+druid = 'yk449xx2836'
+CompleteMoab.joins(:preserved_object).find_by('preserved_objects.druid = ?',druid).moab_storage_root
+```
+
 #### which objects aren't in a good state?
 
 ```ruby
