@@ -1,3 +1,7 @@
+Full alert message:
+
+> WARNING: S3 location already has content. Perhaps a failed replication was pruned from the database, but was not removed from the cloud. If so, prune this content from the database again (there's a rake task), ask ops to delete the bad replicated content, and try again.
+
 This has happened in the past in the following situations:
 1. QA or stage was reset, some important druids were re-used (e.g. Hydrus Ur-APO), and such seed content was re-accessioned before the cloud archives for the reset environment got purged.  Hopefully this is the more common cause of this error going forward.
 2. In situations where replication jobs have been inadvertently re-tried (bc Sidekiq, or before the switch, Resque, weirdness; or in the distant past before tightening of a particular database constraint, because duplicate replications were attempted for a druid version because duplicate rows for a given endpoint could be created; `¯\_(ツ)_/¯`)).
