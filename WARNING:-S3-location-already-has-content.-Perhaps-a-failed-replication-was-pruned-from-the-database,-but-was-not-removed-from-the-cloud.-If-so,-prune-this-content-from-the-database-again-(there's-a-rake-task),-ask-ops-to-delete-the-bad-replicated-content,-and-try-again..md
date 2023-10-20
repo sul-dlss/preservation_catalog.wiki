@@ -37,3 +37,5 @@ druid_version_list.map do |dv|
   Audit::ReplicationSupport.zip_part_debug_info(dv[:druid])
 end
 ```
+
+If you also need to delete actual cloud content, see the README's reset instructions for a method (and some helper methods it needs) that you can define in Rails console to purge cloud content for a QA or stage druid.  If you need to purge cloud content in prod, you'll need to get ops to do it, as prod has more restricted access for the pres cat credentials (allows pres cat to write under a given key initially, but not to update or delete).
