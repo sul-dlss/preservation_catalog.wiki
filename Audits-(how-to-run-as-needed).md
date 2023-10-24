@@ -145,6 +145,8 @@ If you're investigating a druid with a non-`ok` status, first, check in with the
 
 If it passes, and the version matches the cocina in dor-services-app, things are probably good, but that's where repository manager opinion is helpful.  Running checksum validation should also clear the error status if things are indeed ok, since that's the most thorough check we have for Moabs, and it tries to update recorded status to match reality.
 
+If this detects errors, confer with the repository manager on next steps for investigation/remediation.
+
 #### Druid List
 - Give the file path of the csv as the parameter. The first column of the csv should contain druids, without the prefix, and contain no headers.
 
@@ -178,3 +180,5 @@ MoabReplicationAuditJob.perform_now(po)
 ```
 
 And now you wait for it to run through the individual `PartReplicationAuditJob`s for the individual zip parts.  Watch Honeybadger for errors.
+
+If errors are detected, see https://github.com/sul-dlss/preservation_catalog/wiki/Replication-errors#troubleshooting
