@@ -5,6 +5,11 @@ Information about how to run audits
 - Catalog to Archive (C2A) / replication audit
 - Moab Validation (which is in the moab-versioning gem, but called by PreservationCatalog)
 
+# How do I know which one I want to run?
+
+When in doubt, a decent rule is:
+* if you're investigating an issue with the on prem copy of a Moab, you probably want to run checksum validation for the druid.  See [checksum validation for a single druid](#single-druid-1).
+
 # Moab to Catalog (M2C) existence/version check
 
 See [Audits (basic info) wiki](http://github.com/sul-dlss/preservation_catalog/wiki/[Validations-for-Moabs](https://github.com/sul-dlss/preservation_catalog/wiki/Audits-(basic-info)) for basic info about M2C validation.
@@ -135,6 +140,10 @@ Synchronously, from Rails console (will take a long time for very large objects)
 Audit::ChecksumValidatorUtils.validate_druid(druid)
 ```
 
+If you're investigating a druid with a non-`ok` status, first, check in with the repository manager about the situation and get their sign-off to proceed with validation.  Then, in the Rails console, invoke the method mentioned above.
+
+If it passes, and the version matches the cocina in dor-services-app, things are probably good, but that's where repository manager opinion is helpful.  Running checksum validation should also clear the error status if things are indeed ok, since that's the most thorough check we have for Moabs, and it tries to update recorded status to match reality.
+
 #### Druid List
 - Give the file path of the csv as the parameter. The first column of the csv should contain druids, without the prefix, and contain no headers.
 
@@ -170,14 +179,3 @@ MoabReplicationAuditJob.perform_now(po)
 And now you wait for it to run through the individual PartReplicationAuditJob for the parts.  Watch Honeybadger for errors.
 ```
 ```
-
-# Moab Validation
-
-## Rails Console
-
-First, check in with the repository manager about the situation and get their sign-off to proceed with validation.
-
-Then, in the Rails console: `Audit::ChecksumValidatorUtils.validate_druid(druid)`
-
-Quoting John Martin:
-> ... if it passes, and the version matches cocina in DSA, i'd call it good. and running checksum validation should also clear the error status, if things are indeed ok, since that's the most thorough check we have for moabs.
