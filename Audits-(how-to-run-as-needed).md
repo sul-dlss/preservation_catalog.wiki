@@ -177,6 +177,4 @@ po # <-- use this to see the value for last_archive_audit -- is it recent enough
 MoabReplicationAuditJob.perform_now(po)
 ```
 
-And now you wait for it to run through the individual PartReplicationAuditJob for the parts.  Watch Honeybadger for errors.
-```
-```
+And now you wait for it to run through the individual `PartReplicationAuditJob`s for the individual zip parts.  Watch Honeybadger for errors.
