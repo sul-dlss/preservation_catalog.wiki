@@ -3,7 +3,7 @@ Information about how to run audits
 - Catalog to Moab (C2M) existence/version check
 - Checksum Validation (CV)
 - Catalog to Archive (C2A) / replication audit
-- (TBD) Moab Validation (which is in the moab-versioning gem, but called by PreservationCatalog)
+- Moab Validation (which is in the moab-versioning gem, but called by PreservationCatalog)
 
 # Moab to Catalog (M2C) existence/version check
 
@@ -171,3 +171,13 @@ And now you wait for it to run through the individual PartReplicationAuditJob fo
 ```
 ```
 
+# Moab Validation
+
+## Rails Console
+
+First, check in with the repository manager about the situation and get their sign-off to proceed with validation.
+
+Then, in the Rails console: `Audit::ChecksumValidatorUtils.validate_druid(druid)`
+
+Quoting John Martin:
+> ... if it passes, and the version matches cocina in DSA, i'd call it good. and running checksum validation should also clear the error status, if things are indeed ok, since that's the most thorough check we have for moabs.
