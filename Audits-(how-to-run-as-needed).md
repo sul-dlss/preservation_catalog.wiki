@@ -7,8 +7,9 @@ Information about how to run audits
 
 # How do I know which one I want to run?
 
-When in doubt, a decent rule is:
-* if you're investigating an issue with the on prem copy of a Moab, you probably want to run checksum validation for the druid.  See [checksum validation for a single druid](#single-druid-1).
+When in doubt, a fairly safe rule to use is:
+* If you're investigating an issue with the on prem copy of a Moab, you probably want to run checksum validation for the druid.  See [checksum validation for a single druid](#single-druid-1).
+* If you're investigating an issue with a cloud copy, you probably want to run [Catalog to Archive](#catalog-to-archive-c2a-replication-audit) (replication audit) for the druid.
 
 # Moab to Catalog (M2C) existence/version check
 
