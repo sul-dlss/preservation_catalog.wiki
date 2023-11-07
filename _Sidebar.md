@@ -31,7 +31,6 @@
 
 * [[ActiveRecord and Replication intro]]
 * [[2018 Work Cycle Documentation]]
-* [[Cleaning up delivery failures]]
 * [[Fixing a stuck Moab]]
 * [[Adding a new cloud provider]]
 * [[Audits (how to run as needed)]]
