@@ -9,13 +9,15 @@
 
 ## Fix
 
-### Easier fix (may not be possible)
+### Easier fix: automatic retries
 
-First: if you see an alert about a delivery failure, you should first retry the failed delivery from the Resque web console, assuming the failure is less than 7 days old (threshold defined by `Settings.zip_cache_expiry_time`).  After `zip_cache_expiry_time`, the archive zip will have been automatically cleaned from the zip generation temp space (and retrying the delivery job won't re-create it, because zip creation is an earlier step in the replication pipeline).
+Usually Sidekiq automatic retries handle this, because the problem is typically a transient network issue.
 
-If the replication is complete after successfully retrying the failed delivery attempt, you are done.  You can use the info here to help determine whether something was fully/successfully replicated: [[Investigating a druid with replication errors]]
+First: if you see an alert about a delivery failure, you should see whether it was successfully retried by Sidekiq (e.g. not in the Retries queue or the Dead queue, maybe in progress in Busy).
 
-If retrying failed delivery jobs is not an option for resolving the issue (either because the zip files have aged out of temp space, or because the issue stems at least in part from something other than failed delivery attempts), read on...
+If the replication was completed after successfully retry of the failed delivery attempt, you are done.  You can use the info here to help determine whether something was fully/successfully replicated if you want to make sure: [[Replication errors]]
+
+After `Settings.zip_cache_expiry_time` without being accessed, the archive zip will have been automatically cleaned from the zip generation temp space (and retrying the delivery job won't re-create it, because zip creation is an earlier step in the replication pipeline).  If retrying failed delivery jobs didn't resolve the issue (e.g. because the zip files aged out of temp space between retries, or because the issue stems at least in part from something other than failed delivery attempts), read on...
 
 ### More involved manual fix
 
