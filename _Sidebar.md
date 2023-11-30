@@ -25,7 +25,7 @@
 
 * [[Moving a Moab]]
 * [[Deleting a Moab from PresCat]]
-* [[S3 Deletions, Updates]]
+* [[S3 Deletions]]
 
 # Legacy (not maintained)
 
