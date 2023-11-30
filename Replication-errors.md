@@ -255,11 +255,9 @@ You can also double check with the diagnose_replication rake task.
 
 ## Case 4: a ZipPart status is "unreplicated" but it is "found at endpoint" and the checksums don't match
 
-### Case 4 Remediation: Step 1 - Request Ops to Delete the Bad Zips
+### Case 4 Remediation: Step 1 - Delete the Bad Zips
 
-If any of the zip parts are unreplicated but found at the zip endpoint, then request that Ops delete the zips. 
-
-Only Ops has permissions to delete. Request deletes by filing an Ops ticket, providing the relevant lines from `zip_part_debug_info`.  The instructions for getting debug_info are in the Diagnosis section above under the heading 'Diagnosis for a list of Druids'.
+If any of the zip parts are unreplicated but found at the zip endpoint, then delete the zips. See [[S3 Deletions]].
 
 ### Case 4 Remediation: Step 2 - Prune the bad data from the database
 
