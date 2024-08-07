@@ -1,3 +1,9 @@
+# DEPRECATED
+
+We no longer use Resque to run background jobs. We use Sidekiq. _Caveat lector_.
+
+# Old content
+
 aka the `feature-worker-count: FAILED TOO MANY WORKERS` okcomputer check and nagios alert.
 
 ## a little background on resque-pool's worker management and restart behavior
