@@ -1,3 +1,5 @@
+_**NOTE: this page is a bit stale in the wake of preservation_catalog's switch from resque-pool to Sidekiq in 2023.  The logic of dump_and_return_failure_queue_entries relied on some Resque methods, but could likely be ported to Sidekiq without too much trouble.  The logic for that method should be retrievable from this page's edit history.**_
+
 The below code can help to safely automate cleanup of failed `ZipmakerJob`s.  Since `ZipmakerJob` (via `DruidVersionZip`) now attempts to delete any bad zip files it creates, this should rarely be necessary.  But for cases where the cleanup failed, and the zip file hasn't aged out of temp space, some manual cleanup may be needed._
 
 We can build on the above generalized code for wrangling failure queue info with some code for dealing with entries in `zipmaker_failed`.
