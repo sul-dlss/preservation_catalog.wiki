@@ -13,7 +13,14 @@ ds = Sidekiq::DeadSet.new
 
 # NOTE: this assumes that the first two job arguments are druid, followed by version.  This is true for the various replication jobs
 # as of June 2025, but check the signatures for the job classes you see in the dead or retry queue, and/or sanity check the result
-distilled_ds = ds.map { |item| { job_class: item['args'][0]['job_class'], error_class: item['error_class'], error_message: item['error_message'], enqueued_at: item['args'][0]['enqueued_at'], druid_version: item['args'][0]['arguments'][0, 2] } }
+distilled_ds = ds.map do |item|
+  { job_class: item['args'][0]['job_class'],
+    error_class: item['error_class'],
+    error_message: item['error_message'],
+    enqueued_at: item['args'][0]['enqueued_at'],
+    druid_version: item['args'][0]['arguments'][0, 2]
+  }
+end
 
 # should get results along the lines of:
 [{job_class: "Replication::DeliveryDispatcherJob",
