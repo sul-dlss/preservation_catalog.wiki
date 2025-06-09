@@ -23,25 +23,25 @@ distilled_ds = ds.map do |item|
 end
 
 # should get results along the lines of:
-[{job_class: "Replication::DeliveryDispatcherJob",
-  error_class: "ActiveRecord::RecordInvalid",
-  error_message: "Validation failed: Parts count must be greater than 0",
-  enqueued_at: "2025-05-30T16:56:24.454479193Z",
-  druid_version: ["mt918sz0497", 1]},
- {job_class: "Replication::S3EastDeliveryJob",
-  error_class: "Errno::ENOENT",
-  error_message: "No such file or directory @ rb_sysopen - /sdr-transfers/gw/973/nt/8759/gw973nt8759.v0005.zip.md5",
-  enqueued_at: "2025-06-05T10:56:32.268046235Z",
-  druid_version: ["gw973nt8759", 5]},
-  ...snip...
-]
+# [{job_class: "Replication::DeliveryDispatcherJob",
+#   error_class: "ActiveRecord::RecordInvalid",
+#   error_message: "Validation failed: Parts count must be greater than 0",
+#   enqueued_at: "2025-05-30T16:56:24.454479193Z",
+#   druid_version: ["mt918sz0497", 1]},
+#  {job_class: "Replication::S3EastDeliveryJob",
+#   error_class: "Errno::ENOENT",
+#   error_message: "No such file or directory @ rb_sysopen - /sdr-transfers/gw/973/nt/8759/gw973nt8759.v0005.zip.md5",
+#   enqueued_at: "2025-06-05T10:56:32.268046235Z",
+#   druid_version: ["gw973nt8759", 5]},
+#   ...snip...
+# ]
 
 druid_versions = distilled_ds.pluck(:druid_version).uniq
-["mt918sz0497", 1],
- ["gw973nt8759", 5],
- ["bd518kz0207", 5],
- ...snip...
-]
+# ["mt918sz0497", 1],
+#  ["gw973nt8759", 5],
+#  ["bd518kz0207", 5],
+#  ...snip...
+# ]
 
 zm_druid_version_zips = druid_versions.map do |druid, version|
   Replication::DruidVersionZip.new(druid, version, PreservedObject.find_by!(druid:).send(:moab_replication_storage_location))
