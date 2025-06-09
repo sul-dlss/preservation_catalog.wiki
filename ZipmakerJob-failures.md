@@ -37,6 +37,8 @@ end
 # ]
 
 druid_versions = distilled_ds.pluck(:druid_version).uniq
+
+# should get results along the lines of:
 # ["mt918sz0497", 1],
 #  ["gw973nt8759", 5],
 #  ["bd518kz0207", 5],
