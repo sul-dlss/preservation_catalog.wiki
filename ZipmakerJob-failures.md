@@ -49,6 +49,18 @@ zm_druid_version_zips = druid_versions.map do |druid, version|
   Replication::DruidVersionZip.new(druid, version, PreservedObject.find_by!(druid:).send(:moab_replication_storage_location))
 end
 
+# should get results like:
+# [#<Replication::DruidVersionZip:0x00007fde45835470
+#   @druid=#<DruidTools::Druid:0x00007fde458353a8 @base="/pres-01/sdr2objects", @druid="druid:mt918sz0497">,
+#   @storage_location="/pres-01/sdr2objects",
+#   @version=1>,
+#  #<Replication::DruidVersionZip:0x00007fde458307e0
+#   @druid=#<DruidTools::Druid:0x00007fde45830790 @base="/pres-03/sdr2objects", @druid="druid:gw973nt8759">,
+#   @storage_location="/pres-03/sdr2objects",
+#   @version=5>,
+#   ...snip...
+# ]
+
 bad_druid_version_zips = zm_druid_version_zips.map do |dvz|
   if File.exist?(dvz.file_path)
     if dvz.send(:zip_size_ok?)
