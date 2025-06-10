@@ -4,6 +4,8 @@ The below code can help to safely automate cleanup of failed `ZipmakerJob`s.  Si
 
 If one of these scenarios is at hand, and the zip file hasn't aged out of temp space, some manual cleanup may be needed.
 
+Do the work outlined in each of the sections below, in order.
+
 ## Collect a list of affected druid versions
 
 We'll want a list of druid versions that are affected.  This will allow us to clean up the bad zip files, along with any database records from the botched replication attempt.  Then we can re-trigger replication on the druids in question.
