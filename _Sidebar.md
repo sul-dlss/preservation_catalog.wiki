@@ -14,6 +14,7 @@
 * [[Audits (basic info)]]
 * [[Replication flow]]
 * [[Data model and DB schema]]
+* [[Zip Creation]]
 
 # Development
 
@@ -36,7 +37,6 @@
 * [[Audits (how to run as needed)]]
 * [[Extracting segmented zipfiles]]
 * [[AWS credentials, S3 configuration]]
-* [[Zip Creation]]
 * [[Storage Migration Additional Information]]
 * [[Useful ActiveRecord queries]]
 * [[IO against Ceph backed preservation storage is hanging indefinitely (steps to address IO problems, and follow on cleanup)]]
