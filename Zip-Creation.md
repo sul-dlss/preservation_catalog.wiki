@@ -1,6 +1,6 @@
 ## Use Case
 
-Our sole use case is atypical: uncompressed segmented files. Most people want compression: we don't. Given the criticality of long term archival preservation to this app, we also care more than most users about the stability of how the zipfiles are generated.  Ideally, the same binary output (thereby the same checksums) can be achieved by this app for *decades*.  
+Our sole use case is atypical: uncompressed segmented files. Most people want compression: we don't. Given the criticality of long term archival preservation to this app, we also care more than most users about the stability of how the zipfiles are generated.  Ideally, the same binary output (thereby the same checksums) can be achieved by this app for *decades*.  In practice, there is still metadata that is specific to the moment the zip file is created, making repeatable binary output an elusive goal.  But extraction in the far future may still be easier on uncompressed zip files, and disabling compression requires less CPU for zip creation.
 
 ## Zip Parts
 
