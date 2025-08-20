@@ -14,6 +14,7 @@
 * [Aws:S3:MultipartUploadError](Replication-errors)
 * [PartReplicationAuditJob(druid:xxx, [cloud]) 1 on [cloud]: not all ZippedMoabVersion parts are replicated yet](Replication-errors)
 * [ZipmakerJob repeatedly failing](ZipmakerJob-failures)
+  * also applies to [ActiveRecord::RecordInvalid in Replication::DeliveryDispatcherJob#perform](https://app.honeybadger.io/projects/54415/faults/120898625) -- `Validation failed: Parts count must be greater than 0` (see also https://github.com/sul-dlss/preservation_catalog/issues/2435)
 * [WARNING: S3 location already has content. Perhaps a failed replication was pruned from the database, but was not removed from the cloud. If so, prune this content from the database again...](S3-location-already-has-content.-Perhaps-a-failed-replication-was-pruned-from-the-database,-but-was-not-removed-from-the-cloud.-If-so,-prune-this-content-from-the-database-again...)
 
 #### Other
