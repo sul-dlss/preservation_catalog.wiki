@@ -1,6 +1,7 @@
-The below code can help to safely automate cleanup of failed `ZipmakerJob`s.  Since `ZipmakerJob` (via `DruidVersionZip`) attempts to delete any bad zip files it creates, this should rarely be necessary.  But some cases may require manual attention:
+The below code can help to safely automate cleanup of failed `ZipmakerJob`s, and some other failures later in the replication pipeline (e.g. this [zero-part count error](https://github.com/sul-dlss/preservation_catalog/issues/2435) when delivery jobs are dispatched).  Since `ZipmakerJob` (via `DruidVersionZip`) attempts to delete any bad zip files it creates, this should rarely be necessary.  But some cases may require manual attention:
 * the cleanup failed (e.g. the delete command for the bad zip file failed for some reason)
 * the `zip` command silently failed without raising an error.  In this case, `ZipmakerJob` detects an incomplete zip, alerts Honeybadger about the problem, exits in a way that Sidekiq does not interpret as failure, and (of course) does not trigger the rest of the replication pipeline to proceed for the druid version.
+* a later step in the pipeline failed, and it's easiest to just delete the possibly incomplete archive zips, and re-trigger the replication pipeline for a given druid.
 
 If one of these scenarios is at hand, and the zip file hasn't aged out of temp space, some manual cleanup may be needed.
 
