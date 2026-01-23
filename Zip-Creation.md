@@ -40,6 +40,4 @@ Basically, the stability, determinism and reproducibility of the common `zip` ex
 
 ### Details
 
-Zip files to be preserved are created by [`ZipmakerJob`](https://github.com/sul-dlss/preservation_catalog/blob/master/app/jobs/zipmaker_job.rb) calling `DruidVersionZip#create_zip!`.  
-
-We attacked performance issues by parallelizing zip creation via jobs/workers. Additionally, `ZipmakerJob`'s responsibilities are designed to be completely severable from the rest of the system.  I.E., the task itself does not require database access, and the worker could be replaced by an optimized implementation in any language that can talk to Resque/Redis.  
+Zip files to be preserved are created by `Replication::ReplicationVersionService` calling `DruidVersionZip#create_zip!`.  
