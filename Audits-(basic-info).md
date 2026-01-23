@@ -24,7 +24,6 @@ For each PreservedObject, ensures the prescat db has correct information for the
 ### What Triggers It
 
 - cron job specified in `schedule.rb`; C2M is triggered for every Moab found on storage roots.
-- if CV is triggered, and Moab passes CV (does not have `invalid_checksum` status), then C2M will be triggered.
 - can be triggered manually
 
 ## CV aka Checksum Validation
