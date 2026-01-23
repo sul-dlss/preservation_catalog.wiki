@@ -33,12 +33,15 @@ For each PreservedObject, ensures the prescat db has correct information for the
 
 Fixity checking of the Moab. Parse all `manifestInventory.xml` and most recent `signatureCatalog.xml` for stored checksums and verify against computed checksums.
 
-NOTE: if CV is triggered, and Moab passes CV (does not have `invalid_checksum` status), then C2M will be triggered.
+NOTE: If the Moab is not found, it will be marked as such in the DB.  If it is found and it passes checksum validation, it will be checked to see that the catalog's recorded version matches the version seen on disk.  (Similar to the checks done by C2M)
 
 ### What Triggers It
 
 - cron job specified in `schedule.rb`;  it looks for "expired" `last_checksum_validation` dates for CompleteMoabs and re-runs CV on them.
 - can be triggered manually
+  - by queuing `Audit::ChecksumValidationJob` or calling `MoabRecord#validate_checksums!`
+  - by synchronously running `Audit::ChecksumValidationService#validate_checksums` on a `MoabRecord` (can take quite a while for large objects).  This assumes the Moab is in the database.
+  - by synchronously running `Audit::ChecksumValidator#validate` on a Moab directory (can take quite a while for large objects.  This does not assume the Moab is in the database, and will not update the database.  It is useful for fixity checking uncataloged Moabs, as when confirming validity for a copy retrieved from cloud archives.
 
 ## Replication audit
 
