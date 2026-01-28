@@ -13,16 +13,19 @@ The problem here is that one or more of the files has been corrupted while being
 
 ### Context: How a moab is made and updated
 
-Remediating this issue requires cleaning up (deleting) some files from the preservation storage system, so it's worth reviewing how the files got there. The preservationIngestWF does the following to create a moab:
+Remediating this issue requires cleaning up (deleting) some files from the preservation storage system, so it's worth reviewing how the files got there. The `preservationIngestWF` does the following to create a Moab:
 
 - `transfer-object`: copies the files to be stored in the latest version of a druid from the `/dor/export/{druid}` folder in common-accessioning to the a `deposit` folder on the appropriate preservation mount (e.g. `/pres-##/deposit/{druid}`). The files in this folder are structured according to the BagIt specification.
 
 - `validate-bag`: runs BagIt validation to make sure that all files in the bag were copied correctly
 
-- `update-moab`: transforms the data contained in the bag (including some of the checksum info in the manifests) into the next moab version of the druid. At this point, data is copied from `/pres-##/deposit/{druid}` to the new version folder for the moab following this pattern `/pres-##/sdr2objects/{druidtree}/{druid}/v####`. This copy is made by hard linking the files in the deposit folder at `/pres-##/deposit/{druid}` to the new version folder in the moab at `/pres-##/sdr2objects/{druidtree}/{druid}/v####`.  
-<br>The intention seems to have been to carry out this operation as a "move", which doesn't involve writing new bytes, but the current preservation filesystem processes this operation as a "copy" and writes to the new location, making it necessary to validate the moab in the following step. A side effect of this hard linking seems to be that the files in `/pres-##/deposit/{druid}` get replaced with the data written to the moab folder, so if a file gets corrupted in this process, it's corrupted at both file paths since it's the same file.
+- `update-moab`: transforms the data contained in the bag (including some of the checksum info in the manifests) into the next moab version of the druid. At this point, data is copied from `/pres-##/deposit/{druid}` to the new version folder for the Moab following this pattern `/pres-##/sdr2objects/{druidtree}/{druid}/v####`.
 
-- `validate-moab`: validates that the files copied into the new moab version at `/pres-##/sdr2objects/{druidtree}/{druid}/v####` are valid using the checksums in the moab manifests. If the validation passes, the hard links between the `/pres-##/deposit/{druid}` and the moab folder and then the deposit folder is cleaned up.
+- `validate-moab`: validates that the files copied into the new moab version at `/pres-##/sdr2objects/{druidtree}/{druid}/v####` are valid using the checksums in the Moab manifests.
+
+- `update-catalog`: sends a message to preservation_catalog informing that it should update its DB to account for the new version, and mark it as having just passed checksum validation (since each version has successively passed `validate-moab`, and the Moab would not be versionable if it were failing scheduled checksum validation, because dor-services-app blocks versioning on preservation_catalog having `ok` status for the druid's Moab).
+
+- `complete-ingest`: the deposit folder is cleaned up (`/pres-##/deposit/{druid}`).
 
 ## Remediation
 
