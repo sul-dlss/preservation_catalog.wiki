@@ -17,9 +17,11 @@
 * `ReplicationJob` failures, `Audit::ReplicationAuditJob` failures
   * _Jan 2026 document failures and remediation techniques as they are discovered. These jobs are refactorings of the prior replication pipeline and replication audit functionality. We have not yet run into unexpected failures/errors in production._
 
-#### Other
+#### Other error messages and symptoms
 * [Errno::EACCES: Permission denied @ rb_file_s_size](Ceph-Errors)
-* [Problem with Moab validation run …”](Validate-moab-step-fails-during-preservationIngestWF) from failed validate-moab workflow step
+* [[validate‐moab or update‐moab step fails during preservationIngestWF]]
+  * "Problem with Moab validation run …" -- failed `validate-moab` workflow step (`preservationIngestWF`)
+  * `update-moab : No such file or directory @ rb_sysopen - /pres-04/sdr2objects/bc/123/df/4567/bc123df4567/v0001/manifests/versionInventory.xml`
 * [Long job queues](Job-queues)
 
 ## Other Resources
