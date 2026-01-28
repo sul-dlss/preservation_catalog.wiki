@@ -9,6 +9,10 @@ The `validate-moab` step stops at an error because one or more files in the most
 
 > "Problem with Moab validation run on preservation-catalog-prod-03.stanford.edu: [{"druid:gp362tm4122-v0001: version_additions: file_differences"=>{"digital_object_id"=>"druid:gp362tm4122|", "difference_count"=>1, "basis"=>"v1", "other"=>"/pres-03/sdr2objects/gp/362/tm/4122/gp362tm4122/v0001/data/content|/pres-03/sdr2objects/gp/362/tm/4122/gp362tm4122/v0001/data/metadata", "report_datetime"=>"2021-12-09T05:55:51Z", "group_differences"=>{"content"=>{"group_id"=>"content", "difference_count"=>1, "identical"=>4, "modified"=>1, "subsets"=>{"modified"=>{"change"=>"modified", "count"=>1, "files"=>{0=>{"change"=>"modified", "basis_path"=>"36105062472159-gb-jp2.zip", "other_path"=>"same", "signatures"=>{0=>{"size"=>376008908, "md5"=>"136e0ba1ad9aa1a3755a6a93fc389f0e", "sha1"=>"7098f91cec01490451398be324a2430256fb9be1", "sha256"=>"5737e26ab4c87dc347762d58aed5c0e3c8d347e1c6ab71e197e1d555baeacdc3"}, 1=>{"size"=>376008908, "md5"=>"8fe5db9211ea97dcbb05020afb316f06", "sha1"=>nil, "sha256"=>nil}}}}}}}, "metadata"=>{"group_id"=>"metadata", "difference_count"=>0, "identical"=>7}}}}]"
 
+Or, the `update-moab` step fails before validation is even reached:
+
+> `update-moab : No such file or directory @ rb_sysopen - /pres-04/sdr2objects/rg/547/tw/2936/rg547tw2936/v0001/manifests/versionInventory.xml`
+
 The problem here is that one or more of the files has been corrupted while being copied into the new moab version for that druid. When this has happened, it has corresponded to an issue with Ceph that required Ops to reboot one or more preservation-related servers.
 
 ### Context: How a moab is made and updated
@@ -31,21 +35,21 @@ Remediating this issue requires cleaning up (deleting) some files from the prese
 
 ### Remediating a single Moab
 
-What this means is that when `validate-moab` fails, it's because some files were corrupted when the new moab version was created. The corruption could be to one or more of the content files, the metadata files, or the manifest files. Unfortunately, the deposit folder bag is usually also corrupted at this point.  This should be very rare, but can happen when there are unrecoverable connection blips for the networked file systems involved in preservation ingest and storage, for example.
+What this means is that when `update-moab` or `validate-moab` fails, it's because some files were corrupted when the new moab version was created. The corruption could be to one or more of the content files, the metadata files, or the manifest files.  Or, files could fail to copy from the deposit area, or to be readable in the new Moab version. Unfortunately, the deposit folder bag is sometimes also corrupted (and may be the source of the problem updating the Moab).  This should be very rare, but can happen when there are transient but unrecoverable connection blips for the networked file systems involved in preservation ingest and storage, for example.
 
-Since the Moab is not valid and you generally can't trust the files in the bag either, remediating this issue means re-running the whole `preservationIngestWF` from the start, to re-copy the files from the `/dor/export/{druid}` folder, which should have been unaffected by any corruption in the preservation system.
+Since the Moab is not valid and you can't necessarily trust the files in the bag either, remediating this issue means re-running the whole `preservationIngestWF` from the start, to re-copy the files from the `/dor/export/{druid}` folder, which should have been unaffected by any blips in the preservation file systems.
 
-To do this, you first need to remove the invalid Moab version folder that failed the `update-moab` step. To do this:
+To do this, you first need to remove the invalid Moab version folder that failed the `update-moab` step:
 
 1. ssh into the `preservation-robots` VM. You have to use this server because it mounts the preservation system read-write. You can't use preservation_catalog because the mounts are read-only.
 
 2. cd into the Moab folder for the affected druid, for example 
 `cd /pres-0X/sdr2objects/yy/889/cc/1416/yy889cc1416/`
 
-3. Delete the folder for the invalid moab version. Be careful not to delete the whole Moab, just the one (the most recent) version that failed validation. This is a risky operation since it's just you typing `rm` commands, but there may not be a way to make it safer without updating the pres-robots code to handle this type of failure in a different way.  
+3. Delete the folder for the invalid Moab version. Be careful not to delete the whole Moab, just the one (the most recent) version that failed validation. This is a risky operation since it's just you typing `rm` commands, but there may not be a way to make it safer without updating the pres-robots code to handle this type of failure in a different way.  
 <br>E.g., if the failure happens when accessioning initially, the `v0001` folder is the one to delete. But if the version that failed at `update-moab` was version 3, then you'd remove only the `v0003` folder. The earlier version folders should be fine because that data was at rest when the problem occurred and should not have been corrupted. Only the in-flight data should be at risk during the `update-moab` step.
 
-4. Once the moab version has been cleaned up, SSH to a dor-services-app VM, pull up a Rails console to re-run `preservationIngestWF` from the beginning, by re-setting all steps to `waiting` and then running the workflow again. `transfer-object` will re-copy the data from `/dor/export/{druid}` and, assuming that data is still valid, the workflow should complete on its own.
+4. Once the Moab version has been cleaned up, SSH to a dor-services-app VM, and pull up a Rails console to re-run `preservationIngestWF` from the beginning, by re-setting all steps to `waiting` and then running the workflow again. `transfer-object` will re-copy the data from `/dor/export/{druid}` and, assuming that data is still valid, the workflow should complete on its own.
   * You can use an update statement like: `WorkflowStep.where(druid: druid, workflow: 'preservationIngestWF', version: version).update_all(status: 'waiting')` (where `druid` is the prefixed druid, and `version` is the version being remediated for the mid-ingest error)
   * Once you've run the database update, you'll need to get the workflow started.  The easiest way to do this is to pull up the druid in Argo, confirm that the `start-ingest` step of `preservationIngestWF` is `waiting`, and then hit "Set to completed" on that `start-ingest` step.  The `start-ingest` step is a no-op triggered when `accessionWF` hands off to `preservationIngestWF`, and marking it `completed` will kick off the rest of the workflow.  To do this programmatically, see the code in the [`workflow:step` rake task](https://github.com/sul-dlss/dor-services-app/blob/main/lib/tasks/workflow.rake) in the dor-services-app codebase.
 
