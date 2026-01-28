@@ -28,7 +28,7 @@
 * [[Deleting a Moab from PresCat]]
 * [[S3 Deletions]]
 
-# Legacy (not maintained)
+# Legacy (for historical context, not maintained)
 
 * [[ActiveRecord and Replication intro]]
 * [[2018 Work Cycle Documentation]]
