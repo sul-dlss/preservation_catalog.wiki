@@ -19,7 +19,6 @@
 # Development
 
 * [[DB migration checklist]]
-* [[Extract druids from Honeybadger alerts]]
 
 # Other operations
 
@@ -29,7 +28,6 @@
 
 # Legacy (for historical context, not maintained)
 
-* [[DB best practices]]
 * [[ActiveRecord and Replication intro]]
 * [[2018 Work Cycle Documentation]]
 * [[Fixing a stuck Moab]]
@@ -40,3 +38,5 @@
 * [[Storage Migration Additional Information]]
 * [[Useful ActiveRecord queries]]
 * [[IO against Ceph backed preservation storage is hanging indefinitely (steps to address IO problems, and follow on cleanup)]]
+* [[DB best practices]]
+* [[Extract druids from Honeybadger alerts]]
