@@ -18,7 +18,6 @@
 
 # Development
 
-* [[DB best practices]]
 * [[DB migration checklist]]
 * [[Extract druids from Honeybadger alerts]]
 
@@ -30,6 +29,7 @@
 
 # Legacy (for historical context, not maintained)
 
+* [[DB best practices]]
 * [[ActiveRecord and Replication intro]]
 * [[2018 Work Cycle Documentation]]
 * [[Fixing a stuck Moab]]
