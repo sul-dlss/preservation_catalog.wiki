@@ -1,7 +1,7 @@
 # Troubleshooting
 
 * [[Replication errors]]
-* [[Validate moab step fails during preservationIngestWF]]
+* [[validate‐moab or update‐moab step fails during preservationIngestWF]]
 * [[Moab Audit Failures]]
 * [[Ceph Errors]]
 * [[Job queues]]
