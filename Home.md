@@ -2,7 +2,9 @@
 
 ## Troubleshooting
 
-#### Moab auditing symptoms
+### Error messages and symptoms
+
+#### Moab auditing and `preservationIngestWF` symptoms
 
 * [Invalid checksum](Moab-Audit-Failures)
 * [Deposit bag was missing HB alert](Deposit-bag-was-missing)
@@ -12,10 +14,8 @@
 * [Aws:S3:Errors::Http500Error](Replication-errors)
 * [Aws:S3:Errors::InternalError](Replication-errors)
 * [Aws:S3:MultipartUploadError](Replication-errors)
-* [PartReplicationAuditJob(druid:xxx, [cloud]) 1 on [cloud]: not all ZippedMoabVersion parts are replicated yet](Replication-errors)
-* [ZipmakerJob repeatedly failing](ZipmakerJob-failures)
-  * also applies to [ActiveRecord::RecordInvalid in Replication::DeliveryDispatcherJob#perform](https://app.honeybadger.io/projects/54415/faults/120898625) -- `Validation failed: Parts count must be greater than 0` (see also https://github.com/sul-dlss/preservation_catalog/issues/2435)
-* [WARNING: S3 location already has content. Perhaps a failed replication was pruned from the database, but was not removed from the cloud. If so, prune this content from the database again...](S3-location-already-has-content.-Perhaps-a-failed-replication-was-pruned-from-the-database,-but-was-not-removed-from-the-cloud.-If-so,-prune-this-content-from-the-database-again...)
+* `ReplicationJob` failures, `Audit::ReplicationAuditJob` failures
+  * _Jan 2026 document failures and remediation techniques as they are discovered. These jobs are refactorings of the prior replication pipeline and replication audit functionality. We have not yet run into unexpected failures/errors in production._
 
 #### Other
 * [Errno::EACCES: Permission denied @ rb_file_s_size](Ceph-Errors)
