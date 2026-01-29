@@ -53,3 +53,6 @@ If, after auditing, there are any `ZippedMoabVersions` that need to be replicate
 ### What Triggers It
 
 - cron job via `whenever` gem, see `config/schedule.rb`;  it looks for "expired" `last_archive_audit` dates for PreservedObjects and re-runs replication audit on them.
+- can be triggered manually
+  - by calling `PreservedObject#populate_zipped_moab_versions!`, which queues `ReplicationAuditJob`.
+  - by calling `Replication::AuditService.call` synchronously.
