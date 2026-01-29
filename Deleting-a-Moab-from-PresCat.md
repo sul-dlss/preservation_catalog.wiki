@@ -16,7 +16,7 @@ You will need to do this from a preservation_robots VM, as they are the only mac
 
 Note that typically this will require making a single version stub Moab, _not_ completely deleting the Moab from the file system.
 
-Slightly more detail here: https://consul.stanford.edu/spaces/SDRdocs/pages/158250360/Expunge+content+from+SDR#ExpungecontentfromSDR-RemovalfromPreservationCore
+Slightly more detail here: https://consul.stanford.edu/spaces/SDRdocs/pages/158250360/Expunge+content+from+SDR#ExpungecontentfromSDR-RemovalfromSDRPreservation
 
 For more detail, consult the repository manager, who may have scripts/procedures for helping with this.
 
