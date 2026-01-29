@@ -27,7 +27,7 @@ RAILS_ENV=production bundle exec rake prescat:audit:m2c[root_name]
 
 ## Via Rails Console
 
-In console, first locate a `MoabStorageRoot`, then call `m2c_check!` to enqueue asynchronous executions via MoabToCatalogJob. Storage root information is available from settings.yml (shared_configs for deployments).
+In console, first locate a `MoabStorageRoot`, then call `m2c_check!` to enqueue asynchronous executions via MoabToCatalogJob. Storage root information is available from settings (shared_configs).
 
 ### Single Root
 ```ruby
@@ -61,7 +61,7 @@ Note: it should not typically be necessary to serialize a list of druids to CSV.
 
 # Catalog to Moab (C2M) existence/version check
 
-See [Audits (basic info) wiki](http://github.com/sul-dlss/preservation_catalog/wiki/[Validations-for-Moabs](https://github.com/sul-dlss/preservation_catalog/wiki/Audits-(basic-info)) for basic info about C2M validation.
+See [[Audits (basic info)]] for basic info about C2M validation.
 
 ## Rake task for Single Root
 
@@ -105,7 +105,7 @@ MoabStorageRoot.find_each { |msr| msr.c2m_check!(3.days.ago) }
 
 # Checksum Validation (CV)
 
-See [Audits (basic info) wiki](http://github.com/sul-dlss/preservation_catalog/wiki/[Validations-for-Moabs](https://github.com/sul-dlss/preservation_catalog/wiki/Audits-(basic-info)) for basic info about CV validation.
+See [[Audits (basic info)]] for basic info about CV validation.
 
 ## Rake task for Single Root
 
