@@ -1,4 +1,4 @@
-_NOTE: this procedure has not been run through exactly as-is since it was updated in *Jan 2026*. Please go through it extra carefully, and *update this doc as needed* if it diverges from reality. You may or may not want to remove this admonishment once you do._
+_NOTE: this procedure has not been run through exactly as-is since it was updated in **Jan 2026**. Please go through it extra carefully, and **update this doc as needed** if it diverges from reality. You may or may not want to remove this admonishment once you do._
 
 # This Is Meant To Be Hard
 
