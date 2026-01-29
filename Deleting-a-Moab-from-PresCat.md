@@ -20,7 +20,7 @@ Slightly more detail here: https://consul.stanford.edu/spaces/SDRdocs/pages/1582
 
 For more detail, consult the repository manager, who may have scripts/procedures for helping with this.
 
-❗️In production, it is strongly advised that you pair on this, and that the person typing talks through what they are doing as they do it, to reduce the chance of errant deletes.  There are at least cloud archives, if the local file system delete goes awry.
+❗️In production, it is strongly advised that you pair on this, and that the person typing talks through what they are doing as they do it, to reduce the chance of errant deletes.  There are at least cloud archives, if the local file system expungement goes awry.
 
 ## Delete the cloud archive zip files
 
