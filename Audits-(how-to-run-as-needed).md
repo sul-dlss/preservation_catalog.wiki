@@ -57,15 +57,13 @@ For a predetermined list of druids, a convenience wrapper for the above command 
 CatalogUtils.check_existence_for_druid_list('/file/path/to/your/csv/druid_list.csv')
 ```
 
-Note: it should not typically be necessary to serialize a list of druids to CSV.  Just iterate over them and use the "Single Druid" approach.
-
 # Catalog to Moab (C2M) existence/version check
 
 See [[Audits (basic info)]] for basic info about C2M validation.
 
 ## Rake task for Single Root
 
-- You need to know the `MoabStorageRoot` name, available from settings.yml (shared_configs for deployments)
+- You need to know the `MoabStorageRoot` name, available from `settings.yml` (shared_configs for deployments)
 - You do NOT need quotes for the root name.
 - You cannot provide a date threshold:  it will perform the validation for every MoabRecord prescat has for the root.
 - Checks will be run asynchronously via CatalogToMoabJob
@@ -109,7 +107,7 @@ See [[Audits (basic info)]] for basic info about CV validation.
 
 ## Rake task for Single Root
 
-- You need to know the MoabStorageRoot name, available from settings.yml (shared_configs for deployments)
+- You need to know the `MoabStorageRoot` name, available from `settings.yml` (shared_configs for deployments)
 - You do NOT need quotes for the root name.
 - It will perform checksum validation for *every* MoabRecord prescat has for the root, ignoring the "only older than fixity_ttl threshold" (which is currently 90 days)
 - Checks will be run asynchronously via ChecksumValidationJob
@@ -141,9 +139,7 @@ Synchronously, from Rails console (will take a long time for very large objects)
 Audit::ChecksumValidatorUtils.validate_druid(druid)
 ```
 
-If you're investigating a druid with a non-`ok` status, first, check in with the repository manager about the situation and get their sign-off to proceed with validation.  Then, in the Rails console, invoke the method mentioned above.
-
-If it passes, and the version matches the cocina in dor-services-app, things are probably good, but that's where repository manager opinion is helpful.  Running checksum validation should also clear the error status if things are indeed ok, since that's the most thorough check we have for Moabs, and it tries to update recorded status to match reality.
+If it passes, and the version matches the cocina in dor-services-app, things are probably good, but a second opinion is helpful when in doubt, especially from the repository manager.  Running checksum validation should also clear the error status if things are indeed ok, since that's the most thorough check we have for Moabs, and it will update the `MoabRecord` status to reflect the state it most recently found.
 
 If this detects errors, confer with the repository manager on next steps for investigation/remediation.
 
@@ -173,12 +169,9 @@ Audit::ChecksumValidatorUtils.validate_status_root(:validity_unknown, 'services-
 from rails console:
 
 ```ruby
-druid = 'vc647pg5260'
-po = PreservedObject.find_by(druid: druid)
-po # <-- use this to see the value for last_archive_audit -- is it recent enough?
-MoabReplicationAuditJob.perform_now(po)
+PreservedObject.find_by(druid: 'vc647pg5260').audit_moab_version_replication!
 ```
 
-And now you wait for it to run through the individual `PartReplicationAuditJob`s for the individual zip parts.  Watch Honeybadger for errors.
+And now you wait for it to run through the `ReplicationAuditJob`.  Watch Honeybadger for errors.
 
 If errors are detected, see https://github.com/sul-dlss/preservation_catalog/wiki/Replication-errors#troubleshooting
