@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 Information about how to run audits
 - Moab to Catalog (M2C) existence/version check
 - Catalog to Moab (C2M) existence/version check

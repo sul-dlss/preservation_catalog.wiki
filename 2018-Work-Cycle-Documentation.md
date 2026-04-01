@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 ## A list of docs we used heavily during the first development work cycle (besides the ones in this wiki space)
 
 **Our team drive:  

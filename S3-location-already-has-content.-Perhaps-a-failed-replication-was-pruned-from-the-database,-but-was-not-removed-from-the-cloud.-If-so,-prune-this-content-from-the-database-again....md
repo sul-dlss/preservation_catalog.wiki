@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 Full alert message:
 
 > WARNING: S3 location already has content. Perhaps a failed replication was pruned from the database, but was not removed from the cloud. If so, prune this content from the database again (there's a rake task), ask ops to delete the bad replicated content, and try again.

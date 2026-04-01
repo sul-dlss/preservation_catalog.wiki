@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 ### Basic database advice / pres cat specific guidelines
 
 Preservation Catalog uses PostgreSQL to store metadata about the last known state of all known copies of preserved SDR objects. It relies heavily on DB-level constraints for keeping data consistent.

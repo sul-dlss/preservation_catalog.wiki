@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 The prescat dashboard reports errors, but doesn't currently allow you to identify the relevant Druids for those errors. However you can use HoneyBadger's *export* feature to isolate a given set of errors. The first step is to find the error in HoneyBadger, and the click on *export* which will send a download URL to your email address. The data is in JSONL format (line-oriented-JSON) where each line is a valid JSON object. You can use your favorite scripting language or [jq](https://stedolan.github.io/jq/) to extract the Druids.
 
 ```sh

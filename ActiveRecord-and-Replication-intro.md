@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 # ActiveRecord Usage
 
 As an ORM for the Preservation Catalog's underlying Postgres SQL database, ActiveRecord combined with the Rails Console gives us a way to interact with Preservation Catalog (to do things like replicate Moabs to cloud archives).

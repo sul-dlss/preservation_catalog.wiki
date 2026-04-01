@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 ### Some useful ActiveRecord queries
 
 - useful for running from console for now, similar to the sorts of info that might be exposed via REST calls as development proceeds

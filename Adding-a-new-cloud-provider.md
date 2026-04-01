@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 We've only done this twice after the initial launch of preservation_catalog in 2018.
 
 * We added IBM in 2019.  See: [Set up IBM cloud endpoint](https://github.com/sul-dlss/preservation_catalog/pull/1136)

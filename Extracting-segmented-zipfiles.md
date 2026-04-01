@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 # Extracting Segmented / Multipart Zipfiles
 
 Druid-versions > 10g are archived into zip files segmented at the 10g boundary, using this command:

@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 # Fixing a Stuck Moab
 Problem: a new druid-version has been created by upstream processes, but prescat is not replicating it to archive endpoints.
 

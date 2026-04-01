@@ -1,3 +1,5 @@
+# No longer maintained and there will be no future updates to this page.
+
 # Restarting virtual machines to deal with indefinitely stuck Ceph IO; auditing for and remediating any resulting corruption
 
 Starting in late June 2022, we've experienced an issue where most reads and/or writes to Ceph-backed preservation storage will hang indefinitely, neither throwing errors nor completing.  See e.g. https://github.com/sul-dlss/preservation_catalog/issues/1896 and https://github.com/sul-dlss/operations-tasks/issues/3100
