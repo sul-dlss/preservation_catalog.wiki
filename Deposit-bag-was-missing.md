@@ -9,7 +9,7 @@ This will show up in Honeybadger, and in the Workflow info (the latter is visibl
 If you want to confirm that things are, indeed, fine:
 
 1. Verify that the Cocina stored in dor-services-app agrees with the preservation_catalog entry for the same druid. The former can be viewed via the Argo show page for the item (in either the overview at the top of the show page, or by expanding the actual Cocina JSON).  The latter can be viewed in the preservation_catalog dashboard's show page for the druid (search from the dashboard landing page).
-2. Run checksum validation.  The easiest way to do this is now from the preservation_catalog show page for the druid, which provides a button to queue the job.  If errors are detected, a Honeybadger alert will be sent and the catalog status for the druid will be updated.
+2. Run checksum validation.  The easiest way to do this is now from the preservation_catalog show page for the druid, which provides a button to queue the job.  If errors are detected, a Honeybadger alert will be sent. If the checksum validation passes, the catalog status for the druid will be updated to "ok".
 
 
 ### Other ways to get troubleshooting info:
