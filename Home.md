@@ -3,7 +3,7 @@
 ## Documentation and Status Resources
 
 ### preservation_catalog dashboard
-[PresCat Dashboard](https://preservation-catalog-web-prod-01.stanford.edu/dashboard) -- The front page of this dashboard will show summary info about the health of preservation_catalog, with some guidance about how to interpret the numbers.  It will also allow launching the two most useful object audits.  For more detail, see [[Application management GUIs]].
+[PresCat Dashboard](https://preservation-catalog-web-prod-01.stanford.edu/dashboard) -- The front page of this dashboard will show summary info about the health of preservation_catalog, with some guidance about how to interpret the numbers.  The object show page also provides buttons for auditing the object.  For more detail, see [[Application management GUIs]].
 
 ### Async jobs dashboard
 [Sidekiq Dashboard](https://preservation-catalog-web-prod-01.stanford.edu/queues) -- For more detail, and for usage and planned outage advice, see [[Application management GUIs]].
