@@ -1,6 +1,6 @@
 # App status and management at a glance
 
-[[GUIs for status info and application management]]
+* [[GUIs for status info and application management]]
 
 # Troubleshooting
 
