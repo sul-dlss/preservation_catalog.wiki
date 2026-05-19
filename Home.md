@@ -2,24 +2,15 @@
 
 ## Documentation and Status Resources
 
-### GUIs for status info and application management
+### preservation_catalog dashboard
+[PresCat Dashboard](https://preservation-catalog-web-prod-01.stanford.edu/dashboard) -- The front page of this dashboard will show summary info about the health of preservation_catalog, with some guidance about how to interpret the numbers.  It will also allow launching the two most useful object audits.  For more detail, see [[Application management GUIs]].
 
-#### preservation_catalog dashboard
-[PresCat Dashboard](https://preservation-catalog-web-prod-01.stanford.edu/dashboard)
-
-The front page of this dashboard will show summary info about the health of preservation_catalog, with some guidance about how to interpret the numbers.  It will also allow launching the two most useful object audits.  For more detail, see [[Application management GUIs]].
-
-#### Async jobs dashboard
-[Sidekiq Dashboard](https://preservation-catalog-web-prod-01.stanford.edu/queues)
-
-For more detail, and for usage and planned outage advice, see [[Application management GUIs]].
+### Async jobs dashboard
+[Sidekiq Dashboard](https://preservation-catalog-web-prod-01.stanford.edu/queues) -- For more detail, and for usage and planned outage advice, see [[Application management GUIs]].
 
 ### Docs
 
-See hand-written table of contents (sidebar) and error message triage guide below for highlighted wiki pages, and also:
-
-* [README](https://github.com/sul-dlss/preservation_catalog/blob/main/README.md)
-* [DevOpsDocs](https://github.com/sul-dlss/DevOpsDocs/tree/master/projects/preservation)
+See hand-written table of contents (sidebar) and error message triage guide below for the most commonly used wiki pages.  See also the [README](https://github.com/sul-dlss/preservation_catalog/blob/main/README.md), and [DevOpsDocs](https://github.com/sul-dlss/DevOpsDocs/tree/master/projects/preservation)
 
 ## Troubleshooting
 
