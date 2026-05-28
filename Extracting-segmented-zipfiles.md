@@ -5,7 +5,7 @@ Druid-versions > 10g are archived into zip files segmented at the 10g boundary, 
 zip -r0X -s 10g (destination file) druid/v0001
 ```
 
-This results in several zip files with predictable names: e.g. if zy140tm9333 v1 is 60 GB, we get zy140tm9333.v0001.[z01..z05], plus zy140tm9333.v0001.zip (the .zip file is the final segment).
+This results in several zip files with predictable names: e.g. if zy140tm9333 v1 is 60 GB, we get `zy140tm9333.v0001.[z01..z05]`, plus `zy140tm9333.v0001.zip` (the .zip file is the final segment).
 
 ## The Easy Way
 Use p7zip.  It's installed on the prod, stage, and QA VMs.  It's easy to install via Homebrew, apt, yum, etc.  It works reliably for both single-segment and multi-segment archive zips.  It's what our cloud fixity check script uses to inflate all archive zips.
